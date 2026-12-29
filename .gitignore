@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+build/
+dist/
+# Run state and large data stay on the PC
+state/
+data/raw/
+# The forecast record lives on the `records` branch (checked out here as a worktree)
+records/
