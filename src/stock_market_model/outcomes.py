@@ -67,7 +67,7 @@ def outcome(
     today: date,
     text_of: Callable[[str], str],
 ) -> tuple[int | None, str]:
-    """(1, why) closed, (0, why) broke or ran far past its deadline, (None, why) not known."""
+    """(1, why) closed, (0, why) broke, (None, why) not known."""
     unclear = []
     after = [f for f in filings if f.filed >= since]
     news = [(f, f.items.split(",")) for f in after if f.form.startswith("8-K")]
@@ -86,5 +86,6 @@ def outcome(
     if unclear:
         return None, "a person should check: " + "; ".join(unclear[:6])
     if today > deadline + timedelta(days=GRACE_DAYS):
-        return 0, f"still open {GRACE_DAYS} days after its deadline"
+        # Deadlines are often extended, so the calendar alone proves nothing.
+        return None, f"a person should check: no news {GRACE_DAYS} days after its deadline"
     return None, "still open"

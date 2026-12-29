@@ -64,6 +64,10 @@ def main(argv: list[str] | None = None) -> int:
     say = sub.add_parser("answer", help="say yes or no to a suggested paper trade")
     say.add_argument("id")
     say.add_argument("reply", choices=["yes", "no"])
+    settle = sub.add_parser("settle", help="a person decides a deal the code couldn't")
+    settle.add_argument("id")
+    settle.add_argument("result", choices=["closed", "broke", "void"])
+    settle.add_argument("reason", help="why, with a link to the filing")
     args = parser.parse_args(argv)
     try:
         if args.command == "demo":
@@ -84,9 +88,9 @@ def main(argv: list[str] | None = None) -> int:
             report = daily.run(date.today()) | {"answered": answered}
             report["problems"] += alerts.send()
             print(json.dumps(report, indent=1))
-            sent = daily.publish() if args.publish else "sent"
+            sent = daily.publish() if args.publish else "saved here, not published"
             print(f"record: {sent}")
-            return 0 if report["record"] == "intact" and sent == "sent" else 1
+            return 0 if report["record"] == "intact" and (sent == "sent" or not args.publish) else 1
         elif args.command == "waiting":
             print(
                 json.dumps(
@@ -97,6 +101,9 @@ def main(argv: list[str] | None = None) -> int:
             print("\n".join(alerts.collect(date.today())) or "nothing new")
         elif args.command == "answer":
             print(daily.answer(args.id, args.reply == "yes", date.today()))
+        elif args.command == "settle":
+            ledger.close(args.id, {"closed": 1, "broke": 0, "void": None}[args.result], f"by a person: {args.reason}")
+            print("recorded")
         elif args.command == "import-old":
             print(f"{ledger.import_old(args.csv)} entries added")
     except (LookupError, RuntimeError, pricing.Refused, ledger.LedgerError) as e:

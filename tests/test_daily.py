@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from stock_market_model import alerts, daily, ledger, llm, odds, prices, sec, trade
+from stock_market_model.cli import main
 from stock_market_model.sec import Filing
 
 TODAY = date(2027, 1, 4)
@@ -27,7 +28,7 @@ def world(monkeypatch):
     filing = Filing("ABC", 1, "DEFM14A", TODAY, "", "https://www.sec.gov/Archives/edgar/data/1/0001-27-000001.txt")
     monkeypatch.setattr(sec, "new_filings", lambda form, after, until: [filing])
     monkeypatch.setattr(sec, "get", lambda url: type("R", (), {"content": b"text"})())
-    monkeypatch.setattr(sec, "filings", lambda t: [])
+    monkeypatch.setattr(sec, "filings", lambda *a: [])
     monkeypatch.setattr(prices, "last_close", lambda t: 48.0)
     monkeypatch.setattr(
         daily.pipeline.reader, "read",
@@ -83,7 +84,7 @@ def test_a_failing_filing_is_tried_three_times_then_left(world, monkeypatch):
 def test_a_finished_deal_is_graded(world, monkeypatch):
     go()
     eight_k = Filing("ABC", 1, "8-K", TODAY, "2.01,9.01", "https://www.sec.gov/x")
-    monkeypatch.setattr(sec, "filings", lambda t: [eight_k])
+    monkeypatch.setattr(sec, "filings", lambda *a: [eight_k])
     monkeypatch.setattr(sec, "text_of", lambda url: "Birch Holdings completed the previously announced merger.")
     assert "graded 1" in go()["graded"][0] and ledger.forecasts()[0]["outcome"] == 1
 
@@ -91,8 +92,8 @@ def test_a_finished_deal_is_graded(world, monkeypatch):
 def test_a_vanished_ticker_is_not_taken_as_proof(world, monkeypatch):
     go()
 
-    def gone(t):
-        raise LookupError(t)
+    def gone(*a):
+        raise LookupError
 
     monkeypatch.setattr(sec, "filings", gone)
     assert "a person should check" in go()["graded"][0] and ledger.forecasts()[0]["status"] == "open"
@@ -162,3 +163,37 @@ def test_n8n_being_down_is_reported_and_the_alert_waits(world, monkeypatch):
     go()
     assert "not sent" in alerts.send()[0] and "could not fetch" in alerts.collect(TODAY)[0]
     assert not next(iter(daily.load("suggestions.json", {}).values())).get("sent")
+
+
+def test_an_old_price_is_never_used_for_a_later_forecast(world, monkeypatch):
+    model = daily.config.root() / "data" / "odds_model.json"
+    saved = model.read_text(encoding="utf-8")
+    model.unlink()
+    go()
+    model.write_text(saved, encoding="utf-8")
+    monkeypatch.setattr(prices, "last_close", lambda t: 49.0)
+    go(TODAY + timedelta(days=3))
+    assert ledger.forecasts()[0]["p_market_raw"] == 0.9
+
+
+def test_no_bill_rate_stops_forecasts_but_not_the_run(world):
+    def down():
+        raise RuntimeError("no Treasury bill rate")
+
+    report = daily.run(TODAY, bill_rate=down)
+    assert "no forecasts today" in report["problems"][0] and ledger.forecasts() == []
+    assert len(go()["waiting"]) == 1
+
+
+def test_a_run_that_stopped_after_recording_does_not_repeat_the_forecast(world):
+    key = go()["waiting"][0]["id"]
+    deals = daily.load("deals.json", {})
+    del deals[key]["forecast"]
+    daily.save("deals.json", deals)
+    assert go()["problems"] == [] and len(ledger.forecasts()) == 1
+
+
+def test_a_person_can_settle_an_unclear_deal(world):
+    key = go()["waiting"][0]["id"]
+    assert main(["settle", key, "broke", "https://www.sec.gov/x"]) == 0
+    assert ledger.forecasts()[0]["outcome"] == 0 and ledger.verify() == []

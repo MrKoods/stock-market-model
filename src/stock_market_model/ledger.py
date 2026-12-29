@@ -4,8 +4,7 @@ Each entry holds the fingerprint (hash) of the entry before it, so changing, rem
 breaks every later link. A void or an outcome is a new entry, never an edit.
 
 What this proves, and what it doesn't: `verify` catches any change that doesn't rebuild the whole chain. The owner
-could still rebuild it. Proof against that needs the latest hash stamped by an outside time service, which is planned
-for when live forecasts restart (docs/decisions.md).
+could still rebuild it. The records branch on GitHub refuses force pushes, which makes that harder, not impossible.
 """
 
 from __future__ import annotations

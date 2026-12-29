@@ -17,6 +17,8 @@ Newest last. A changed decision gets a new entry, not an edit.
 | 11 | 2026-12-28 | A third, stronger model settles disputes, and only by agreeing in full with one of the first two | Most disputes were one model's slip. On filings already seen, accepted readings rose from 32 to 48 of 73 | Costs more on disputed filings |
 | 12 | 2026-12-28 | Test filings are drawn, labeled and scored under rules committed first | Tuning on the test would make the score meaningless | A test set can be used cleanly once |
 | 13 | 2026-12-28 | No hidden reasoning when reading | It tripled the cost and changed almost no answers on nine filings | |
+| 14 | 2026-12-29 | A deal past its deadline is not graded as broken | Deadlines are often extended. An earlier version graded it broken after 60 days | A person has to look |
+| 15 | 2026-12-29 | n8n carries alerts and answers, and decides nothing | The rules stay in tested code. A phone message can't do more than answer one waiting question | One more program to run, so it is optional |
 
 **Closest published work:** Jajal et al., [Global Merger-Arbitrage Forecasting with Language
 Models](https://arxiv.org/abs/2607.09921) (July 2026), report that their system beat corrected market odds on more than

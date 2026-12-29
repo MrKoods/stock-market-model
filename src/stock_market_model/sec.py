@@ -82,9 +82,9 @@ def cik_of(ticker: str) -> int:
     raise LookupError(f"SEC has no company with ticker {ticker} (it may no longer trade)")
 
 
-def filings(ticker: str) -> list[Filing]:
-    """A company's recent filings, newest first."""
-    cik = cik_of(ticker)
+def filings(ticker: str, cik: int | None = None) -> list[Filing]:
+    """A company's recent filings, newest first. SEC drops a ticker once the company is bought, but keeps its number."""
+    cik = cik or cik_of(ticker)
     r = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
     if r is None:
         return []

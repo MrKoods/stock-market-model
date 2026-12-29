@@ -42,6 +42,7 @@ def test_a_sentence_about_the_future_decides_nothing():
     assert outcome("8.01", text)[0] is None
 
 
-def test_far_past_the_deadline_counts_as_not_closed():
-    assert outcome("", "", "10-Q")[0] is None
-    assert outcome("", "", "10-Q", today=date(2027, 11, 15))[0] == 0
+def test_far_past_the_deadline_goes_to_a_person():
+    assert outcome("", "", "10-Q")[1] == "still open"
+    late = outcome("", "", "10-Q", today=date(2027, 11, 15))
+    assert late[0] is None and "a person should check" in late[1]

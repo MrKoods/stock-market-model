@@ -14,7 +14,6 @@ from datetime import date, datetime, timedelta
 from typing import Any
 
 from . import config, ledger, odds, outcomes, pipeline, prices, sec, trade
-from .pricing import Refused
 
 FORM = "DEFM14A"
 MAX_TRIES = 3
@@ -50,7 +49,7 @@ def find(today: date, deals: dict[str, Any], since: date) -> int:
     return new
 
 
-def read_one(d: dict[str, Any]) -> None:
+def read_one(d: dict[str, Any], today: date) -> None:
     if not d["ticker"]:
         d.update(status="skipped", why="no US ticker")
         return
@@ -60,7 +59,8 @@ def read_one(d: dict[str, Any]) -> None:
     text = sec.main_document(r.content.decode("utf-8", "replace"), FORM)
     got = pipeline.assess(d["ticker"], FORM, text, prices.last_close, d["ticker"])
     d.update(status=got["status"], why=got["refused"] or "; ".join(got["problems"]), terms=got["terms"],
-             sources=got["sources"], market=got["market"], buyer=got["terms"].get("acquirer_name"))  # fmt: skip
+             sources=got["sources"], market=got["market"], buyer=got["terms"].get("acquirer_name"),
+             priced=str(today))  # fmt: skip
 
 
 def forecast_one(key: str, d: dict[str, Any], today: date, bill_rate: float) -> dict[str, Any] | None:
@@ -68,15 +68,25 @@ def forecast_one(key: str, d: dict[str, Any], today: date, bill_rate: float) -> 
     models = odds.load()
     if models is None or not d.get("market") or d.get("forecast"):
         return None
+    if key in {f["id"] for f in ledger.forecasts()}:  # recorded, but the run stopped before noting it here
+        d["forecast"] = True
+        return None
+    if d.get("priced") != str(today):
+        # Never set old prices against today's date.
+        again = pipeline.priced(d["terms"], d["ticker"], prices.last_close)
+        if not again["market"]:
+            d["why"] = again["refused"]
+            return None
+        d.update(market=again["market"], priced=str(today))
     market, ours, m = models["market"], models["ours"], d["market"]
     deadline = date.fromisoformat(d["terms"]["outside_date"])
     if deadline <= today:
         d["why"] = "past its deadline"
         return None
     row = odds.facts(d["terms"], m["price"], m.get("buyer_price"), today)
-    p_market, p_ours = float(market.predict([row[:1]])[0]), float(ours.predict([row])[0])
+    p_market, p_ours = (min(0.999, max(0.001, float(p[0]))) for p in (market.predict([row[:1]]), ours.predict([row])))
     ledger.add_forecast({
-        "id": key, "ticker": d["ticker"], "question": "holders get the agreed deal or better",
+        "id": key, "ticker": d["ticker"], "cik": d["cik"], "question": "holders get the agreed deal or better",
         "p_model": round(p_ours, 4),
         "p_market": round(p_market, 4), "p_market_raw": m["odds"], "event_utc": f"{deadline}T21:00:00Z",
         "buyer": d["buyer"], "deadline": str(deadline), "filing": d["url"], "model": models["name"],
@@ -104,7 +114,7 @@ def grade(today: date) -> list[str]:
             continue
         since = date.fromisoformat(f["made_utc"][:10])
         try:
-            happened, why = outcomes.outcome(sec.filings(f["ticker"]), f["buyer"], since,
+            happened, why = outcomes.outcome(sec.filings(f["ticker"], f.get("cik")), f["buyer"], since,
                                              date.fromisoformat(f["deadline"]), today, sec.text_of)  # fmt: skip
         except LookupError:  # its ticker is gone, which is what happens when a deal closes, but that isn't proof
             happened, why = None, "a person should check: the ticker no longer exists"
@@ -147,17 +157,22 @@ def run(today: date, bill_rate: Callable[[], float] = prices.bill_rate) -> dict[
         if d["status"] in ("new", "error") and d["tries"] < MAX_TRIES:
             d["tries"] += 1
             try:
-                read_one(d)
+                read_one(d, today)
             except Exception as e:  # one bad filing must not stop the rest
                 d.update(status="error", why=repr(e)[:200])
                 report["problems"].append(f"{d['ticker'] or d['cik']}: {d['why']}")
             save("deals.json", deals)
-    rate = bill_rate() if odds.load() is not None else 0.0
-    for key, d in deals.items():
+    rate, ready = 0.0, False
+    if odds.load() is not None:
+        try:
+            rate, ready = bill_rate(), True
+        except Exception as e:  # no rate today: grade as usual, forecast on the next run
+            report["problems"].append(f"no forecasts today: {e!r}"[:200])
+    for key, d in deals.items() if ready else ():
         try:
             if idea := forecast_one(key, d, today, rate):
                 asked[key] = idea
-        except (Refused, ledger.LedgerError, ValueError) as e:
+        except Exception as e:  # one bad deal must not stop the grading
             report["problems"].append(f"{d['ticker']}: {e}")
     for s in asked.values():
         if s["answer"] == "waiting" and (today - date.fromisoformat(s["asked"])).days > ANSWER_DAYS:

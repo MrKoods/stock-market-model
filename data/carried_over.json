@@ -2,41 +2,49 @@
  "a0c4abb521a714cc": {
   "ticker": "ADT",
   "buyer": "Abode Parent, LLC",
-  "deadline": "2027-07-29"
+  "deadline": "2027-07-29",
+  "cik": 1703056
  },
  "b667166fe3ecdbcb": {
   "ticker": "CSR",
   "buyer": "Independence Realty Trust, Inc.",
-  "deadline": "2027-06-30"
+  "deadline": "2027-06-30",
+  "cik": 798359
  },
  "52b2edf5eb3b5e75": {
   "ticker": "OPCH",
   "buyer": "Onyx Bidco LLC",
-  "deadline": "2027-10-05"
+  "deadline": "2027-10-05",
+  "cik": 1014739
  },
  "588d75aa93d24218": {
   "ticker": "PAG",
   "buyer": "Motown Acquisition Corp.",
-  "deadline": "2027-10-15"
+  "deadline": "2027-10-15",
+  "cik": 1019849
  },
  "358d3b62b72791df": {
   "ticker": "RXO",
   "buyer": "C.H. Robinson Worldwide, Inc.",
-  "deadline": "2027-07-04"
+  "deadline": "2027-07-04",
+  "cik": 1929561
  },
  "d4f2351e55f3f79c": {
   "ticker": "SAFT",
   "buyer": "MAPFRE U.S.A. Corp.",
-  "deadline": "2027-07-23"
+  "deadline": "2027-07-23",
+  "cik": 1172052
  },
  "a294aeeb7ba7fc0c": {
   "ticker": "SLAB",
   "buyer": "Texas Instruments Incorporated",
-  "deadline": "2027-02-04"
+  "deadline": "2027-02-04",
+  "cik": 1038074
  },
  "2b34c96dbdff8e8b": {
   "ticker": "WTRG",
   "buyer": "American Water Works Company, Inc.",
-  "deadline": "2027-04-26"
+  "deadline": "2027-04-26",
+  "cik": 78128
  }
 }
