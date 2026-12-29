@@ -21,23 +21,29 @@
   "cash_fraction": null,
   "stock_issuer": "acquirer",
   "acquirer_ratio": null,
-  "unaffected_price": 40.57,
-  "cvr": false,
-  "announce_date": "2026-02-26",
+  "price_before_announcement": 40.57,
+  "unaffected_price": null,
+  "premium_percent": null,
+  "recent_price": 44.82,
+  "recent_price_date": "2026-05-21",
+  "acquirer_recent_price": 104.79,
+  "signed_date": "2026-02-26",
   "outside_date": "2027-02-26",
-  "expected_close": "by the end of the first quarter of 2027",
-  "termination_fee_target": 145000000,
-  "reverse_termination_fee": 175000000,
+  "expected_close": null,
+  "termination_fee_target": null,
+  "reverse_termination_fee": null,
   "regulatory_approvals": [
-   "HSR",
-   "state money transmitter licenses"
+   "antitrust",
+   "investment screening",
+   "Money Transmitter Requirement Approvals"
   ],
   "financing_condition": false,
-  "shareholder_votes": [
-   "target",
-   "buyer"
-  ],
-  "go_shop": false
+  "quotes": {
+   "cash_per_share": "holders of NCR Atleos Common Stock will receive (i) an amount in cash equal to $30.00, without interest (the \"Cash Consideration\")",
+   "stock_ratio": "0.1574 shares of Brink's Common Stock (the \"Exchange Ratio,\" such shares, the \"Stock Consideration\"",
+   "before": "February 25, 2026 $129.58 $40.57 $50.40",
+   "outside_date": "if the First Effective Time does not occur on or prior to the \"Outside Date,\" which will be February 26, 2027"
+  }
  },
  "reading_b": {
   "is_target": true,
@@ -50,22 +56,28 @@
   "cash_fraction": null,
   "stock_issuer": "acquirer",
   "acquirer_ratio": null,
-  "unaffected_price": 40.57,
-  "cvr": false,
-  "announce_date": "2026-02-26",
+  "price_before_announcement": 40.57,
+  "unaffected_price": null,
+  "premium_percent": null,
+  "recent_price": 44.82,
+  "recent_price_date": "2026-05-21",
+  "acquirer_recent_price": 104.79,
+  "signed_date": "2026-02-26",
   "outside_date": "2027-02-26",
-  "expected_close": "end of first quarter of 2027",
-  "termination_fee_target": 145000000,
-  "reverse_termination_fee": 175000000,
+  "expected_close": null,
+  "termination_fee_target": null,
+  "reverse_termination_fee": null,
   "regulatory_approvals": [
-   "HSR",
-   "money transmitter licenses"
+   "antitrust law",
+   "investment screening law",
+   "Money Transmitter Requirement Approvals"
   ],
   "financing_condition": false,
-  "shareholder_votes": [
-   "target: majority of all votes entitled to be cast",
-   "buyer: majority of votes cast"
-  ],
-  "go_shop": false
+  "quotes": {
+   "cash_per_share": "an amount in cash equal to $30.00",
+   "stock_ratio": "0.1574 shares of Brink's Common Stock",
+   "before": "February 25, 2026 $129.58 $40.57 $50.40",
+   "outside_date": "February 26, 2027"
+  }
  }
 }

@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "reader": "reader-v4",
+ "reader": "reader-v5",
  "cases": 10,
  "fully_right": {
   "sonnet": 10,
@@ -115,7 +115,8 @@
    "status": "disputed",
    "wrong": {
     "sonnet": [],
-    "haiku": []
+    "haiku": [],
+    "opus": []
    },
    "problems": [
     "no deadline found"

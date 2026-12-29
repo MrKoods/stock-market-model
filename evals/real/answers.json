@@ -1,0 +1,3922 @@
+{
+ "1350567": {
+  "company": "Rockies Region Private LP",
+  "is_target": {
+   "value": true,
+   "quote": "DP 2004 Merger Sub, LLC, a Delaware limited liability company, which we refer to as the merger sub, desires to acquire the partnership."
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "your limited partnership units will be converted into the right to receive cash in an amount equal to $6,603 per limited partnership unit, plus the sum of the amounts withheld from per unit cash distributions by the partnership from October 1, 2010 through February 28, 2011"
+  },
+  "cash_per_share": {
+   "value": 6603,
+   "quote": "your limited partnership units will be converted into the right to receive cash in an amount equal to $6,603 per limited partnership unit, plus the sum of the amounts withheld from per unit cash distributions by the partnership from October 1, 2010 through February 28, 2011"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "your limited partnership units will be converted into the right to receive cash in an amount equal to $6,603 per limited partnership unit, plus the sum of the amounts withheld from per unit cash distributions by the partnership from October 1, 2010 through February 28, 2011"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2010-11-16",
+   "quote": "Agreement and Plan of Merger, dated as of November 16, 2010"
+  },
+  "outside_date": {
+   "value": "2011-04-30",
+   "quote": "closing has not occurred by April 30, 2011; provided that if the SEC’s proxy disclosure review process has not been completed"
+  },
+  "note": "Buyout of the outside investors' limited partnership units by the managing general partner (PDC); the partnership is the company being bought. Units have no public trading market, so there are no market prices or premium. $6,603 is the base amount per unit; it is increased by distributions withheld Oct 1, 2010 to Feb 28, 2011 for the refracturing plan and reduced by distributions made after Feb 28, 2011. Outside date is extended to August 31, 2011 if SEC proxy review is not complete."
+ },
+ "1010788": {
+  "company": "ZOMAX INC /MN/",
+  "is_target": {
+   "value": true,
+   "quote": "a proposal to approve the acquisition of Zomax by Inomax, LLC, a Delaware limited liability company"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "you will be entitled to receive $2.09 in cash, without interest, for each share of common stock you own"
+  },
+  "cash_per_share": {
+   "value": 2.09,
+   "quote": "you will be entitled to receive $2.09 in cash, without interest, for each share of common stock you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "you will be entitled to receive $2.09 in cash, without interest, for each share of common stock you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 1.43,
+   "quote": "The closing sale price of a Common Share on August 8, 2006, which was the last trading day before the announcement of the execution of the merger agreement, was $1.43 per share."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 46,
+   "quote": "represents a premium of approximately 46% over the closing price of our Common Shares on August 8, 2006, the last trading day before we announced the merger"
+  },
+  "recent_price": {
+   "value": 2.02,
+   "quote": "On September 8, 2006, the closing sale price of a Common Share was $2.02 per share."
+  },
+  "recent_price_date": {
+   "value": "2006-09-08",
+   "quote": "On September 8, 2006, the closing sale price of a Common Share was $2.02 per share."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2006-08-08",
+   "quote": "Agreement and Plan of Merger dated as of August 8, 2006 among Inomax"
+  },
+  "outside_date": {
+   "value": "2006-12-31",
+   "quote": "if the Merger shall not have been consummated by December 31, 2006 (the “ Outside Date ”)"
+  },
+  "note": "Premium is stated as 'approximately 46%'. The banker's 41.2% is over an earlier close ($1.48 on August 3, 2006), not the last pre-announcement close. Outside date can extend to no later than February 15, 2007 for an HSR second request."
+ },
+ "1027183": {
+  "company": "FIRST SOUTH BANCORP INC /VA/",
+  "is_target": {
+   "value": true,
+   "quote": "First South will be merged with and into Carolina Financial, with Carolina Financial as the surviving corporation."
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "each outstanding share of First South common stock will be exchanged for 0.5200 shares of Carolina Financial common stock"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "each outstanding share of First South common stock will be exchanged for 0.5200 shares of Carolina Financial common stock"
+  },
+  "stock_ratio": {
+   "value": 0.52,
+   "quote": "each outstanding share of First South common stock will be exchanged for 0.5200 shares of Carolina Financial common stock"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "each outstanding share of First South common stock will be exchanged for 0.5200 shares of Carolina Financial common stock"
+  },
+  "price_before_announcement": {
+   "value": 14.6,
+   "quote": "The closing sales price of First South common stock as of June 9, 2017, the last trading day before the merger agreement was announced, was $14.60."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 17.47,
+   "quote": "On August 28, 2017, the latest practicable trading day before the date of this joint proxy statement/prospectus, the closing price per share of Carolina Financial common stock was $34.15 and the closing price per share of First South common stock was $17.47."
+  },
+  "recent_price_date": {
+   "value": "2017-08-28",
+   "quote": "On August 28, 2017, the latest practicable trading day before the date of this joint proxy statement/prospectus, the closing price per share of Carolina Financial common stock was $34.15 and the closing price per share of First South common stock was $17.47."
+  },
+  "acquirer_recent_price": {
+   "value": 34.15,
+   "quote": "On August 28, 2017, the latest practicable trading day before the date of this joint proxy statement/prospectus, the closing price per share of Carolina Financial common stock was $34.15 and the closing price per share of First South common stock was $17.47."
+  },
+  "signed_date": {
+   "value": "2017-06-09",
+   "quote": "Agreement and Plan of Merger and Reorganization, dated as of June 9, 2017"
+  },
+  "outside_date": {
+   "value": "2018-03-31",
+   "quote": "the merger has not been consummated by March 31, 2018"
+  },
+  "note": "The 0.5200 ratio is fixed, but it is cut automatically if the buyer's average closing price is above $35.14 and it has beaten the NASDAQ Bank Index by more than 15%; below $25.98 plus 15% underperformance First South can terminate unless the buyer raises the ratio or adds cash. Treated as a fixed ratio with a double-trigger adjustment, not a collar. No premium over the market price is stated."
+ },
+ "1104891": {
+  "company": "SUPERCLICK INC",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub will be merged with and into Superclick, upon the terms and conditions of the merger agreement, with Superclick surviving as a wholly owned subsidiary of AT&T."
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "you will be entitled to receive $0.268 in cash, without interest, for each share of Superclick common stock you own"
+  },
+  "cash_per_share": {
+   "value": 0.268,
+   "quote": "you will be entitled to receive $0.268 in cash, without interest, for each share of Superclick common stock you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "you will be entitled to receive $0.268 in cash, without interest, for each share of Superclick common stock you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 0.24,
+   "quote": "The closing sale price of Superclick common stock on OTCBB on September 23, 2011, the last trading day prior to the announcement of the merger, was $0.24."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 0.26,
+   "quote": "On November 28, 2011, the last trading day before the date of this proxy statement, the closing sale price of Superclick common stock on the OTCBB was $0.26 per share."
+  },
+  "recent_price_date": {
+   "value": "2011-11-28",
+   "quote": "On November 28, 2011, the last trading day before the date of this proxy statement, the closing sale price of Superclick common stock on the OTCBB was $0.26 per share."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2011-09-23",
+   "quote": "Agreement and Plan of Merger, dated as of September 23, 2011"
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "Outside date is only given as a period: nine months after September 23, 2011. The only one-day premium stated is 16.5% over the $0.23 close on September 22, 2011; the last close before the announcement was $0.24 on September 23, 2011 and no premium over that is stated, so premium is null."
+ },
+ "41499": {
+  "company": "GILLETTE CO",
+  "is_target": {
+   "value": true,
+   "quote": "Aquarium Acquisition Corp., a wholly owned subsidiary of Procter & Gamble, and Gillette and approve the merger contemplated by the merger agreement"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "Gillette shareholders will receive, for each share of Gillette common stock, 0.975 shares of Procter & Gamble common stock."
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "Gillette shareholders will receive, for each share of Gillette common stock, 0.975 shares of Procter & Gamble common stock."
+  },
+  "stock_ratio": {
+   "value": 0.975,
+   "quote": "Gillette shareholders will receive, for each share of Gillette common stock, 0.975 shares of Procter & Gamble common stock."
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "Gillette shareholders will receive, for each share of Gillette common stock, 0.975 shares of Procter & Gamble common stock."
+  },
+  "price_before_announcement": {
+   "value": 45.85,
+   "quote": "Gillette Common Procter & Gamble Gillette Common Stock per share Date Common Stock Stock Equivalent January 27, 2005 $ 55.32 $ 45.85 $ 53.94"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 18,
+   "quote": "including a 18% premium over the closing price of Gillette’s common stock on January 27, 2005, the last trading day prior to the public announcement of the merger agreement"
+  },
+  "recent_price": {
+   "value": 53.57,
+   "quote": "January 27, 2005 $ 55.32 $ 45.85 $ 53.94 May 24, 2005 $ 56.00 $ 53.57 54.60"
+  },
+  "recent_price_date": {
+   "value": "2005-05-24",
+   "quote": "January 27, 2005 $ 55.32 $ 45.85 $ 53.94 May 24, 2005 $ 56.00 $ 53.57 54.60"
+  },
+  "acquirer_recent_price": {
+   "value": 56.0,
+   "quote": "January 27, 2005 $ 55.32 $ 45.85 $ 53.94 May 24, 2005 $ 56.00 $ 53.57 54.60"
+  },
+  "signed_date": {
+   "value": "2005-01-27",
+   "quote": "Agreement and Plan of Merger, dated as of January 27, 2005"
+  },
+  "outside_date": {
+   "value": "2005-11-30",
+   "quote": "if the Closing shall not have occurred on or before November 30, 2005 (the “Termination Date”"
+  },
+  "note": "Price table columns are P&G, Gillette, Gillette equivalent. The bankers' 20.1% premium uses January 26, 2005 prices ($45.00 close), one day before the last pre-announcement close; the 18% figure is over the January 27 close. Outside date extends automatically to February 28, 2006 if only regulatory conditions are open."
+ },
+ "9346": {
+  "company": "Protective Insurance Corp",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub will be merged with and into the Company, with the Company surviving the merger as an indirect, wholly owned subsidiary of Parent"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "each such Company common share, $23.30 in cash, without interest and less any required withholding taxes"
+  },
+  "cash_per_share": {
+   "value": 23.3,
+   "quote": "each such Company common share, $23.30 in cash, without interest and less any required withholding taxes"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "each such Company common share, $23.30 in cash, without interest and less any required withholding taxes"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 16.25,
+   "quote": "The closing price of Company Class A shares on Nasdaq on February 12, 2021 was $16.25 per share."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 43.4,
+   "quote": "a premium of 43.4% to the closing share price of the Company’s Class A shares on February 12, 2021, the last trading day prior to announcing the transaction"
+  },
+  "recent_price": {
+   "value": 23.0,
+   "quote": "On March 23, 2021, the most recent practicable date prior to the date of this proxy statement, the closing price of Company Class A shares on Nasdaq was $23.00 per share."
+  },
+  "recent_price_date": {
+   "value": "2021-03-23",
+   "quote": "On March 23, 2021, the most recent practicable date prior to the date of this proxy statement, the closing price of Company Class A shares on Nasdaq was $23.00 per share."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2021-02-14",
+   "quote": "dated as of February 14, 2021, is by and among The Progressive Corporation"
+  },
+  "outside_date": {
+   "value": "2021-11-14",
+   "quote": "the merger has not been consummated by the “outside termination date” of November 14, 2021"
+  },
+  "note": "Two listed classes get the same $23.30. Prices and premium here are for the voting Class A shares. Class B: $15.01 before announcement, 55.2% premium, $23.01 on March 23, 2021. An earlier third-party share purchase agreement (April 2020) was public, but the filing does not say it moved the stock. Either party can extend the outside date to February 14, 2022 for regulatory approvals."
+ },
+ "861361": {
+  "company": "B/E AEROSPACE INC",
+  "is_target": {
+   "value": true,
+   "quote": "with B/E Aerospace thereupon becoming a wholly owned subsidiary of Rockwell Collins as the surviving corporation"
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "will receive $34.10 in cash, without interest, and a fraction of a validly issued, fully paid and non-assessable share of Rockwell Collins common stock with a value of $27.90, subject to adjustment"
+  },
+  "cash_per_share": {
+   "value": 34.1,
+   "quote": "will receive $34.10 in cash, without interest, and a fraction of a validly issued, fully paid and non-assessable share of Rockwell Collins common stock with a value of $27.90, subject to adjustment"
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "will receive $34.10 in cash, without interest, and a fraction of a validly issued, fully paid and non-assessable share of Rockwell Collins common stock with a value of $27.90, subject to adjustment"
+  },
+  "price_before_announcement": {
+   "value": 50.61,
+   "quote": "Rockwell Collins Common Stock B/E Aerospace Common Stock Implied Per Share Value of Merger Consideration October 21, 2016 $ 84.46 $ 50.61 $ 62.00"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 23.3,
+   "quote": "a premium of approximately 23.3% over B/E Aerospace's closing stock price on October 21, 2016, the last trading day before the public announcement of the merger"
+  },
+  "recent_price": {
+   "value": 61.72,
+   "quote": "January 26, 2017 $ 91.26 $ 61.72 $ 62.40"
+  },
+  "recent_price_date": {
+   "value": "2017-01-26",
+   "quote": "January 26, 2017 $ 91.26 $ 61.72 $ 62.40"
+  },
+  "acquirer_recent_price": {
+   "value": 91.26,
+   "quote": "January 26, 2017 $ 91.26 $ 61.72 $ 62.40"
+  },
+  "signed_date": {
+   "value": "2016-10-23",
+   "quote": "Agreement and Plan of Merger, dated as of October 23, 2016"
+  },
+  "outside_date": {
+   "value": "2017-10-21",
+   "quote": "the Merger shall not have been consummated on or before 5:00 p.m. (New York time) on October 21, 2017"
+  },
+  "note": "Stock part is worth $27.90 with a two-way collar: the ratio floats with Rockwell Collins' average price, fixed at 0.3101 above $89.97 and 0.3604 below $77.41, so stock_ratio is null. The stated 23.3% premium over the last pre-announcement close uses the $62.40 value at the January 26, 2017 buyer price; the bankers' 22.4% is over the October 20, 2016 close of $50.65. Price table columns are Rockwell Collins, B/E Aerospace, implied value."
+ },
+ "718916": {
+  "company": "BURLINGTON COAT FACTORY WAREHOUSE CORP",
+  "is_target": {
+   "value": true,
+   "quote": "BCFWC Acquisition, Inc., a Delaware corporation, has agreed to acquire the Company in a cash merger."
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "you will receive $45.50 in cash, without interest, for each share of the Company’s common stock you own"
+  },
+  "cash_per_share": {
+   "value": 45.5,
+   "quote": "you will receive $45.50 in cash, without interest, for each share of the Company’s common stock you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "you will receive $45.50 in cash, without interest, for each share of the Company’s common stock you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 44.58,
+   "quote": "On January 17, 2006, which was the last trading day before we announced the Merger Agreement, the Company common stock closed at $44.58 per share."
+  },
+  "unaffected_price": {
+   "value": 36.04,
+   "quote": "On June 24, 2005, which was the trading day immediately prior to the date on which we announced that the Board of Directors was exploring possible strategic alternatives for the Company to enhance stockholder value, the Company common stock closed at $36.04 per share."
+  },
+  "premium_percent": {
+   "value": 26.2,
+   "quote": "Pre-June 27, 2005 announcement $ 36.04 26.2 %"
+  },
+  "recent_price": {
+   "value": 45.2,
+   "quote": "On March 9, 2006, which was the last trading day before this proxy statement was printed, the closing price per share of Company common stock on the NYSE was $45.20."
+  },
+  "recent_price_date": {
+   "value": "2006-03-09",
+   "quote": "On March 9, 2006, which was the last trading day before this proxy statement was printed, the closing price per share of Company common stock on the NYSE was $45.20."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2006-01-18",
+   "quote": "Agreement and Plan of Merger, dated as of January 18, 2006"
+  },
+  "outside_date": {
+   "value": "2006-06-30",
+   "quote": "if the Merger has not been consummated by June 30, 2006"
+  },
+  "note": "The company announced on June 27, 2005 that it was exploring strategic alternatives; the filing measures its premium from the close before that news ($36.04 on June 24, 2005), used here as the unaffected price, though it does not say outright that the news moved the stock. The filing also cites $29.92 on May 20, 2005, before an unexplained rise in trading volume (52.1% premium). No premium over the $44.58 close before the merger announcement is stated. Outside date can extend 45 days to August 14, 2006."
+ },
+ "1003022": {
+  "company": "ZORAN CORP \\DE\\",
+  "is_target": {
+   "value": true,
+   "quote": "Zeiss Merger Sub, Inc. will merge with and into Zoran, with Zoran surviving the merger as a wholly owned subsidiary of CSR plc"
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "a combination of $6.26 in cash in United States dollars, without interest, plus 0.14725 of an American Depositary Share of CSR (“CSR ADS”) (which will be equivalent to 0.589 CSR ordinary shares) for each share of Zoran common stock"
+  },
+  "cash_per_share": {
+   "value": 6.26,
+   "quote": "a combination of $6.26 in cash in United States dollars, without interest, plus 0.14725 of an American Depositary Share of CSR (“CSR ADS”) (which will be equivalent to 0.589 CSR ordinary shares) for each share of Zoran common stock"
+  },
+  "stock_ratio": {
+   "value": 0.589,
+   "quote": "a combination of $6.26 in cash in United States dollars, without interest, plus 0.14725 of an American Depositary Share of CSR (“CSR ADS”) (which will be equivalent to 0.589 CSR ordinary shares) for each share of Zoran common stock"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "a combination of $6.26 in cash in United States dollars, without interest, plus 0.14725 of an American Depositary Share of CSR (“CSR ADS”) (which will be equivalent to 0.589 CSR ordinary shares) for each share of Zoran common stock"
+  },
+  "price_before_announcement": {
+   "value": 9.32,
+   "quote": "Closing Sales Price of CSR Ordinary Shares Closing Sales Price of Zoran Common Stock Zoran Ordinary Share Price Equivalent Value February 18, 2011 £ 4.34 $ 7.05 $ 9.32 $ 10.41"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 8.44,
+   "quote": "July 20, 2011 £ 2.90 $ 4.69 $ 8.44 $ 9.02"
+  },
+  "recent_price_date": {
+   "value": "2011-07-20",
+   "quote": "July 20, 2011 £ 2.90 $ 4.69 $ 8.44 $ 9.02"
+  },
+  "acquirer_recent_price": {
+   "value": 4.69,
+   "quote": "July 20, 2011 £ 2.90 $ 4.69 $ 8.44 $ 9.02"
+  },
+  "signed_date": {
+   "value": "2011-02-20",
+   "quote": "entered into a merger agreement as of February 20, 2011, which is referred to herein as the “original merger agreement.”"
+  },
+  "outside_date": {
+   "value": "2011-12-31",
+   "quote": "if the Effective Time has not occurred prior to 11:59 p.m. (New York City time) on December 31, 2011 (the “ Outside Date ”)"
+  },
+  "note": "Terms were cut: the original all-stock agreement of February 20, 2011 was amended and restated June 16, 2011. stock_ratio is in CSR ordinary shares (0.589) to match the CSR ordinary share price; holders actually receive 0.14725 of a CSR ADS (1 ADS = 4 ordinary shares), so 0.14725 is the same deal. CSR close was GBP 2.904, shown as $4.69. price_before_announcement is before the original announcement; Zoran closed at $7.20 on June 16, 2011, before the amended deal. The stated premium of 27.6% (about 28%) is over that $7.20, not over $9.32, so premium is null. Outside date can extend 60 days."
+ },
+ "819050": {
+  "company": "VICAL INC",
+  "is_target": {
+   "value": false,
+   "quote": "Victory Subsidiary, Inc., a wholly owned subsidiary of Vical, will merge with and into Brickell, with Brickell surviving as a wholly owned subsidiary of Vical, and Vical common stock will be issued to the former Brickell securityholders"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "will be automatically converted solely into the right to receive a number of shares of Vical common stock calculated using an exchange ratio formula described in the Merger Agreement"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "will be automatically converted solely into the right to receive a number of shares of Vical common stock calculated using an exchange ratio formula described in the Merger Agreement"
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "will be automatically converted solely into the right to receive a number of shares of Vical common stock calculated using an exchange ratio formula described in the Merger Agreement"
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": 0.78,
+   "quote": "The closing price of Vical common stock on July 11, 2019, as reported on Nasdaq, was $0.78 per share."
+  },
+  "signed_date": {
+   "value": "2019-06-02",
+   "quote": "Agreement and Plan of Merger and Reorganization, dated as of June 2, 2019"
+  },
+  "outside_date": {
+   "value": "2019-11-15",
+   "quote": "if the Contemplated Transactions have not been consummated by November 15, 2019"
+  },
+  "note": "Reverse merger: Vical (the filer) is the legal buyer and issues shares to holders of private Brickell Biotech, who end up with about 60%. The target is private, so there are no target prices or premium. Consideration describes what a Brickell share gets. The ratio is a formula adjusted for net cash and working capital (2.3035 is only a pro forma assumption), so null. Vical's own close was $1.15 on May 31, 2019, before the announcement; $0.78 is Vical's close on July 11, 2019."
+ },
+ "82473": {
+  "company": "INNSUITES HOSPITALITY TRUST",
+  "is_target": {
+   "value": false,
+   "quote": "Approval of the issuance of our Shares of Beneficial Interest as consideration for our acquisition of 51% of the partnership interests of Fort Worth/Dallas Suite Hospitality Partnership operating a hotel in the Fort Worth/Dallas area known as Hotel Trinity"
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2014-03-24",
+   "quote": "Partnership Interests Purchase Agreement, dated as of March 24, 2014"
+  },
+  "outside_date": {
+   "value": "2014-07-31",
+   "quote": "if the acquisition is not closed by July 31, 2014, then, subject to certain conditions set forth in the Purchase Agreement, either we or the Seller may withdraw from the Purchase Agreement"
+  },
+  "note": "Annual meeting proxy. The filer is the buyer: it is issuing about 530,791 of its own shares ($847,992 at the January 2014 average closing price of $1.5976, which is an average and not a close) to an affiliate of its chairman for 51% of a private hotel partnership. There is no public target share, so per-share terms and target prices do not apply. No recent closing price of the filer is stated. outside_date: if not closed by July 31, 2014 either side may withdraw on 30 days' notice, subject to conditions. The agreement annex has page numbers only, no text."
+ },
+ "66649": {
+  "company": "MINES MANAGEMENT INC",
+  "is_target": {
+   "value": true,
+   "quote": "pursuant to which Merger Sub will merge with and into Mines Management with Mines Management surviving the merger as a wholly-owned subsidiary of Hecla"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "If the merger is completed, Mines Management stockholders will have the right to receive 0.2218 of a share of Hecla common stock for each share of Mines Management common stock."
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "If the merger is completed, Mines Management stockholders will have the right to receive 0.2218 of a share of Hecla common stock for each share of Mines Management common stock."
+  },
+  "stock_ratio": {
+   "value": 0.2218,
+   "quote": "If the merger is completed, Mines Management stockholders will have the right to receive 0.2218 of a share of Hecla common stock for each share of Mines Management common stock."
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "If the merger is completed, Mines Management stockholders will have the right to receive 0.2218 of a share of Hecla common stock for each share of Mines Management common stock."
+  },
+  "price_before_announcement": {
+   "value": 0.64,
+   "quote": "Date High Low Close High Low Close May 23, 2016 $ 4.33 $ 4.09 $ 4.24 $ 0.67 $ 0.62 $ 0.64"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 1.48,
+   "quote": "On August 8, 2016, the closing price of Mines Management’s common stock was $1.48 on the NYSE MKT"
+  },
+  "recent_price_date": {
+   "value": "2016-08-08",
+   "quote": "August 8, 2016, the latest practicable trading day before the date of this proxy statement/prospectus"
+  },
+  "acquirer_recent_price": {
+   "value": 6.78,
+   "quote": "August 8, 2016 $ 6.90 $ 6.56 $ 6.78 $ 1.52 $ 1.45 $ 1.48"
+  },
+  "signed_date": {
+   "value": "2016-05-23",
+   "quote": "have entered into an Agreement and Plan of Merger, dated as of May 23, 2016, as amended on June 29, 2016 and July 29, 2016"
+  },
+  "outside_date": {
+   "value": "2016-09-30",
+   "quote": "Amendment No. 2 extended the termination date from August 15, 2016 to September 30, 2016."
+  },
+  "note": "All stock, fixed ratio; cash only for fractional shares. The outside date was extended from August 15, 2016 to September 30, 2016 by Amendment No. 2; the original agreement in the annex still shows August 15. The premium of the final 0.2218 ratio over the May 23, 2016 close is not stated: the 41% and 87% figures belong to earlier proposals valued at $1.00 per share, measured against other dates. In the price table the first three prices are Hecla's (high, low, close) and the last three Mines Management's."
+ },
+ "1292900": {
+  "company": "INTERLINE BRANDS, INC./DE",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub will be merged with and into the Company (the \"merger\") with the Company surviving as a wholly owned subsidiary of Parent"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "will be converted into the right to receive $25.50 in cash (the \"per share merger consideration\"), without interest and less applicable withholding taxes"
+  },
+  "cash_per_share": {
+   "value": 25.5,
+   "quote": "will be converted into the right to receive $25.50 in cash (the \"per share merger consideration\"), without interest and less applicable withholding taxes"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "will be converted into the right to receive $25.50 in cash (the \"per share merger consideration\"), without interest and less applicable withholding taxes"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 17.94,
+   "quote": "were $18.14 and $17.84 per share, respectively, and the closing sale price on that date was $17.94."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 42,
+   "quote": "represents a premium of approximately 42% relative to the Company's closing stock price on May 25, 2012, the last trading day before the announcement of the transaction"
+  },
+  "recent_price": {
+   "value": 25.4,
+   "quote": "were $25.40 and $25.38 per share, respectively, and the closing sale price on that date was $25.40."
+  },
+  "recent_price_date": {
+   "value": "2012-07-26",
+   "quote": "On July 26, 2012, the last trading day for which information was available prior to the date of the printing of this Proxy Statement"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2012-05-29",
+   "quote": "adopt an Agreement and Plan of Merger, dated as of May 29, 2012"
+  },
+  "outside_date": {
+   "value": "2012-11-29",
+   "quote": "the Merger shall not have been consummated by November 29, 2012 (the \" Termination Date \")"
+  },
+  "note": "All-cash buyout by GS Capital Partners and P2 Capital Partners. The filing gives May 25, 2012 as the last trading day before the announcement. No rumor or leak is mentioned."
+ },
+ "1095480": {
+  "company": "NETRATINGS INC",
+  "is_target": {
+   "value": true,
+   "quote": "NTRT Acquisition Sub, Inc. will merge with and into NetRatings, Inc., which will result in all of our outstanding shares of common stock being wholly-owned by The Nielsen Company B.V. and its subsidiaries"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "will have the right to receive $21.00 in cash, without interest, for each share of NetRatings, Inc. common stock held immediately prior to completion of the merger"
+  },
+  "cash_per_share": {
+   "value": 21,
+   "quote": "will have the right to receive $21.00 in cash, without interest, for each share of NetRatings, Inc. common stock held immediately prior to completion of the merger"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "will have the right to receive $21.00 in cash, without interest, for each share of NetRatings, Inc. common stock held immediately prior to completion of the merger"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 18.05,
+   "quote": "On February 2, 2007, the last full trading day prior to the announcement of the merger agreement, the last reported sales price per share of our common stock was $18.05."
+  },
+  "unaffected_price": {
+   "value": 14.57,
+   "quote": "Premium to unaff e cted price ($14.57)"
+  },
+  "premium_percent": {
+   "value": 44.1,
+   "quote": "$21.00 per share in cash represents a 44.1% premium over our closing price on October 6, 2006 (the last day of trading before the public announcement of Nielsen’s proposal)"
+  },
+  "recent_price": {
+   "value": 20.84,
+   "quote": "On May 23, 2007, the most recent practicable trading day prior to the date of this proxy statement, the last reported sales price per share was $20.84."
+  },
+  "recent_price_date": {
+   "value": "2007-05-23",
+   "quote": "On May 23, 2007, the most recent practicable trading day prior to the date of this proxy statement, the last reported sales price per share was $20.84."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2007-02-05",
+   "quote": "Agreement and Plan of Merger, dated as of February 5, 2007"
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "Buyout of the minority by its 60% owner, Nielsen. Nielsen's public $16.00 proposal became public on October 9, 2006, so the unaffected close is October 6, 2006 ($14.57). The premium over the February 2, 2007 close of $18.05 is 16.3%. The outside date is given only as eight months from the February 5, 2007 agreement date."
+ },
+ "1619954": {
+  "company": "Inovalon Holdings, Inc.",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub will merge with and into the Company (the “ Merger ”), with the Company surviving the Merger as a wholly owned subsidiary of Parent"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "Inovalon stockholders will receive $41.00 per share in cash without interest"
+  },
+  "cash_per_share": {
+   "value": 41,
+   "quote": "Inovalon stockholders will receive $41.00 per share in cash without interest"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "Inovalon stockholders will receive $41.00 per share in cash without interest"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 37.22,
+   "quote": "the closing price of the Company common stock of $37.22 as of August 18, 2021"
+  },
+  "unaffected_price": {
+   "value": 32.71,
+   "quote": "The closing price of the Shares on July 26, 2021, the last trading day before the public report of a rumored sale of the Company to Nordic Capital X, was $32.71 per share"
+  },
+  "premium_percent": {
+   "value": 25.3,
+   "quote": "representing a premium of 25.3% over the closing price of Company Class A Common Stock on July 26, 2021, the last unaffected trading day prior to media speculation regarding a potential transaction"
+  },
+  "recent_price": {
+   "value": 40.7,
+   "quote": "the closing price for the Shares on the Nasdaq was $40.70 per share of Company Class A Common Stock"
+  },
+  "recent_price_date": {
+   "value": "2021-10-13",
+   "quote": "On October 13, 2021, the most recent practicable date before this proxy statement was distributed to our stockholders, the closing price for the Shares on the Nasdaq was $40.70"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2021-08-19",
+   "quote": "Agreement and Plan of Merger, dated as of August 19, 2021"
+  },
+  "outside_date": {
+   "value": "2022-01-16",
+   "quote": "if the Merger is not consummated by January 16, 2022. We refer to January 16, 2022 as the End Date"
+  },
+  "note": "Going-private deal led by Nordic Capital. Some insiders roll shares over; ordinary public holders of Class A and Class B get cash. Bloomberg reported the talks on July 27, 2021, so the unaffected close is July 26, 2021. The deal was announced before the open on August 19, 2021. The end date extends automatically to April 16, 2022 if only HSR or CFIUS clearance is outstanding."
+ },
+ "1593222": {
+  "company": "City Office REIT, Inc.",
+  "is_target": {
+   "value": true,
+   "quote": "the Company will merge with and into Merger Sub (the “Merger”), with Merger Sub surviving the Merger as a wholly owned subsidiary of Parent"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "will be converted automatically into the right to receive $7.00 per share in cash, without interest"
+  },
+  "cash_per_share": {
+   "value": 7,
+   "quote": "will be converted automatically into the right to receive $7.00 per share in cash, without interest"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "will be converted automatically into the right to receive $7.00 per share in cash, without interest"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 26.0,
+   "quote": "represents a premium of approximately 26.0% over the closing price of our Common Stock on July 23, 2025, the last trading day prior to the announcement of the Merger Agreement"
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2025-07-23",
+   "quote": "Agreement and Plan of Merger, dated as of July 23, 2025"
+  },
+  "outside_date": {
+   "value": "2026-01-19",
+   "quote": "the closing has not occurred on or before January 19, 2026 (the “Outside Date”)"
+  },
+  "note": "Common stock only; the preferred stock is treated separately. The July 23, 2025 closing price (last trading day before the announcement) is not given in dollars, only the 26.0% premium over it. The $5.49 close shown in Raymond James's analysis is July 22, 2025, one day earlier (27.5% premium). JLL uses an 'unaffected share price as of July 21, 2025', but the filing reports no leak or rumor and gives no dollar figure. No recent closing price is stated."
+ },
+ "1839412": {
+  "company": "Roth CH Acquisition III Co",
+  "is_target": {
+   "value": false,
+   "quote": "Roth CH Acquisition III Co., a Delaware corporation (“ ROCR ” or “ Buyer ”)"
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": 9.92,
+   "quote": "As of January 21, 2022, the latest practicable date prior to the date of this proxy statement, the closing price for the ROCR Common Stock, Units and Warrants was $9.92, $10.01 and $0.74, respectively."
+  },
+  "signed_date": {
+   "value": "2021-06-16",
+   "quote": "(the “ Business Combination Agreement ”) dated as of June 16, 2021"
+  },
+  "outside_date": {
+   "value": "2022-02-16",
+   "quote": "The Business Combination Agreement may be terminated by either ROCR or QualTek if the Closing has not occurred by February 16, 2022"
+  },
+  "note": "SPAC merger. The filer is the buyer of QualTek, a private company, so there is no public target share: per-share terms and target prices do not apply. QualTek's owners receive only shares of the filer and units, no cash. The filer's own stock closed at $9.73 on June 15, 2021, the last trading day before the announcement, and at $9.92 on January 21, 2022 (recorded as acquirer_recent_price). March 5, 2023 is the SPAC's own liquidation deadline, not the deal's outside date."
+ },
+ "1032346": {
+  "company": "IONA TECHNOLOGIES PLC",
+  "is_target": {
+   "value": true,
+   "quote": "IONA will, indirectly, become a wholly owned subsidiary of Progress"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "you will receive $4.05 in cash, without interest and less any applicable withholding taxes and ADR cancellation fees, for each IONA ADR that you own"
+  },
+  "cash_per_share": {
+   "value": 4.05,
+   "quote": "you will receive $4.05 in cash, without interest and less any applicable withholding taxes and ADR cancellation fees, for each IONA ADR that you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "you will receive $4.05 in cash, without interest and less any applicable withholding taxes and ADR cancellation fees, for each IONA ADR that you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": 2.75,
+   "quote": "47.3 per cent. over $2.75, being the Closing Price of an IONA ADR on 7 February 2008, the last Business Day prior to the commencement of the Offer Period"
+  },
+  "premium_percent": {
+   "value": 47.3,
+   "quote": "47.3 per cent. over $2.75, being the Closing Price of an IONA ADR on 7 February 2008, the last Business Day prior to the commencement of the Offer Period"
+  },
+  "recent_price": {
+   "value": 3.95,
+   "quote": "22 July 2008 3.95 2.39"
+  },
+  "recent_price_date": {
+   "value": "2008-07-22",
+   "quote": "“Latest Practicable Date” 22 July 2008 being the latest practicable date prior to publication of this document"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2008-06-25",
+   "quote": "IMPLEMENTATION AGREEMENT (the “ Agreement ”), dated as of June 25, 2008"
+  },
+  "outside_date": {
+   "value": "2008-12-15",
+   "quote": "all of the Conditions are not satisfied or waived by 11.59 p.m., United States Eastern time, on December 15, 2008"
+  },
+  "note": "Irish scheme of arrangement; the buyer is a subsidiary of Progress Software. Prices are the US dollar Nasdaq ADR closes; the filing applies the $4.05 per share price directly to the ADR price. On February 8, 2008 IONA announced an unsolicited approach from another party, so the unaffected close is February 7, 2008; Lehman's $2.64 is a market-adjusted figure, not a close. The deal was announced before the open on June 25, 2008 and the June 24 close is not stated. The outside date may be moved later by agreement."
+ },
+ "1339553": {
+  "company": "HealthSpring, Inc.",
+  "is_target": {
+   "value": true,
+   "quote": "with HealthSpring surviving the merger as an indirect wholly-owned subsidiary of Cigna"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "HealthSpring stockholders will have the right to receive $55.00 in cash, without interest and less any applicable withholding taxes, for each share of common stock"
+  },
+  "cash_per_share": {
+   "value": 55,
+   "quote": "HealthSpring stockholders will have the right to receive $55.00 in cash, without interest and less any applicable withholding taxes, for each share of common stock"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "HealthSpring stockholders will have the right to receive $55.00 in cash, without interest and less any applicable withholding taxes, for each share of common stock"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 40.16,
+   "quote": "represents a 37% premium over $40.16, the closing price per share of HealthSpring common stock on October 21, 2011, the last trading day before the public announcement of the merger agreement"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 37,
+   "quote": "represents a 37% premium over $40.16, the closing price per share of HealthSpring common stock on October 21, 2011, the last trading day before the public announcement of the merger agreement"
+  },
+  "recent_price": {
+   "value": 54.37,
+   "quote": "The closing price of HealthSpring common stock on the NYSE on December 8, 2011 was $54.37 per share."
+  },
+  "recent_price_date": {
+   "value": "2011-12-08",
+   "quote": "The closing price of HealthSpring common stock on the NYSE on December 8, 2011 was $54.37 per share."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2011-10-24",
+   "quote": "Agreement and Plan of Merger, dated as of October 24, 2011"
+  },
+  "outside_date": {
+   "value": "2012-06-24",
+   "quote": "the merger is not consummated on or before June 24, 2012 (the “initial outside date”)"
+  },
+  "note": "All cash from Cigna; earlier Cigna proposals that included stock were superseded. Industry speculation in mid-2011 is mentioned, but the filing does not say it moved the stock and gives no unaffected price. Either side may extend the initial outside date to August 24, 2012 for regulatory approvals; the agreement itself states the dates as eight and ten months after signing."
+ },
+ "23019": {
+  "company": "COMPUTER HORIZONS CORP",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": null,
+   "quote": null
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "Not a sale of the company: two asset sales (the Chimes subsidiary to an Axium affiliate, agreement dated as of October 18, 2006; the Commercial Services business to an Allegis/TEKsystems affiliate, agreement dated as of November 7, 2006) followed by complete liquidation and dissolution. No merger terms exist. Estimated liquidation distributions of $4.68 to $4.81 per share are not a deal price. signed_date and outside_date are null because there are two separate agreements."
+ },
+ "894738": {
+  "company": "EASYLINK SERVICES INTERNATIONAL CORP",
+  "is_target": {
+   "value": true,
+   "quote": "each share of class A common stock of the Company issued and outstanding immediately prior to the effective time of the merger, other than certain shares described below, will be converted into the right to receive $7.25 in cash"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "each share of class A common stock of the Company issued and outstanding immediately prior to the effective time of the merger, other than certain shares described below, will be converted into the right to receive $7.25 in cash"
+  },
+  "cash_per_share": {
+   "value": 7.25,
+   "quote": "each share of class A common stock of the Company issued and outstanding immediately prior to the effective time of the merger, other than certain shares described below, will be converted into the right to receive $7.25 in cash"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "each share of class A common stock of the Company issued and outstanding immediately prior to the effective time of the merger, other than certain shares described below, will be converted into the right to receive $7.25 in cash"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 6.36,
+   "quote": "The closing price of Company common stock on NASDAQ on May 1, 2012, the last trading day prior to the public announcement of the merger agreement, was $6.36 per share"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 14,
+   "quote": "represents a premium of approximately 14% over the closing price per share of class A common stock of the Company on May 1, 2012"
+  },
+  "recent_price": {
+   "value": 7.17,
+   "quote": "On June 1, 2012, the most recent practicable date before this proxy statement was first mailed to stockholders, the closing price for Company common stock on NASDAQ was $7.17 per share"
+  },
+  "recent_price_date": {
+   "value": "2012-06-01",
+   "quote": "On June 1, 2012, the most recent practicable date before this proxy statement was first mailed to stockholders, the closing price for Company common stock on NASDAQ was $7.17 per share"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2012-05-01",
+   "quote": "dated as of May 1, 2012, by and among Open Text Corporation, a Canadian corporation (“Open Text”)"
+  },
+  "outside_date": {
+   "value": "2012-10-31",
+   "quote": "if the Effective Time shall not have occurred on or before October 31, 2012 (the “ Outside Date ”"
+  },
+  "note": ""
+ },
+ "1578845": {
+  "company": "Allergan plc",
+  "is_target": {
+   "value": true,
+   "quote": "Acquirer Sub will acquire Allergan (referred to as the “acquisition” or the “transaction”) pursuant to a scheme of arrangement"
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "(i) $120.30 in cash and (ii) 0.8660 of a newly issued share of AbbVie common stock, par value $0.01 per share (the “AbbVie common stock”), in exchange for each Allergan ordinary share held by such Allergan shareholders"
+  },
+  "cash_per_share": {
+   "value": 120.3,
+   "quote": "(i) $120.30 in cash and (ii) 0.8660 of a newly issued share of AbbVie common stock, par value $0.01 per share (the “AbbVie common stock”), in exchange for each Allergan ordinary share held by such Allergan shareholders"
+  },
+  "stock_ratio": {
+   "value": 0.866,
+   "quote": "(i) $120.30 in cash and (ii) 0.8660 of a newly issued share of AbbVie common stock, par value $0.01 per share (the “AbbVie common stock”), in exchange for each Allergan ordinary share held by such Allergan shareholders"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "(i) $120.30 in cash and (ii) 0.8660 of a newly issued share of AbbVie common stock, par value $0.01 per share (the “AbbVie common stock”), in exchange for each Allergan ordinary share held by such Allergan shareholders"
+  },
+  "price_before_announcement": {
+   "value": 129.57,
+   "quote": "Based on the closing share price of $129.57 per Allergan Share on June 24, 2019, being the last trading day before the announcement by AbbVie"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 162.37,
+   "quote": "24-Jun-19 $ 78.45 $ 129.57 9-Sep-19 $ 66.70 $ 162.37"
+  },
+  "recent_price_date": {
+   "value": "2019-09-09",
+   "quote": "disclosure date means September 9, 2019, being the latest practicable date before the posting of this proxy statement"
+  },
+  "acquirer_recent_price": {
+   "value": 66.7,
+   "quote": "Based on the closing share price of $66.70 per AbbVie Share on September 9, 2019, being the last practicable date before the posting of this proxy statement"
+  },
+  "signed_date": {
+   "value": "2019-06-25",
+   "quote": "Transaction Agreement, dated as of June 25, 2019, by and among Allergan, AbbVie and Acquirer Sub"
+  },
+  "outside_date": {
+   "value": "2020-06-25",
+   "quote": "“ End Date ” means June 25, 2020; provided"
+  },
+  "note": "Irish scheme of arrangement. The 0.8660 ratio is fixed but would be cut, with more cash, if AbbVie would otherwise issue more than 19.99% of its shares. The only stated one-day premium (about 44.1%) is over the June 21, 2019 close of $130.81, not the June 24 close of $129.57 (last trading day before the June 25 announcement), so premium_percent is null. End date extends automatically to 2020-09-25 if only antitrust conditions are open."
+ },
+ "828916": {
+  "company": "WEINGARTEN REALTY INVESTORS /TX/",
+  "is_target": {
+   "value": true,
+   "quote": "the merger of WRI with and into Kimco (which we refer to as the “Merger”), with Kimco continuing as the surviving corporation of the Merger"
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "each WRI common shareholder will have the right to receive 1.408 (which we refer to as the “exchange ratio”) newly issued shares of common stock, par value $0.01 per share, of Kimco (which we refer to as “Kimco common stock”) plus $2.89 in cash"
+  },
+  "cash_per_share": {
+   "value": 2.89,
+   "quote": "each WRI common shareholder will have the right to receive 1.408 (which we refer to as the “exchange ratio”) newly issued shares of common stock, par value $0.01 per share, of Kimco (which we refer to as “Kimco common stock”) plus $2.89 in cash"
+  },
+  "stock_ratio": {
+   "value": 1.408,
+   "quote": "each WRI common shareholder will have the right to receive 1.408 (which we refer to as the “exchange ratio”) newly issued shares of common stock, par value $0.01 per share, of Kimco (which we refer to as “Kimco common stock”) plus $2.89 in cash"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "each WRI common shareholder will have the right to receive 1.408 (which we refer to as the “exchange ratio”) newly issued shares of common stock, par value $0.01 per share, of Kimco (which we refer to as “Kimco common stock”) plus $2.89 in cash"
+  },
+  "price_before_announcement": {
+   "value": 27.34,
+   "quote": "Kimco Common Stock (Close) WRI Common Shares (Close) WRI Common Shares (adjusted by Merger consideration) (Close) April 14, 2021 $19.48 $27.34 $30.32 June 16, 2021 $21.25 $32.64 $32.81"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 11,
+   "quote": "represents a premium of approximately 11%, based on the closing prices per share of WRI common shares and Kimco common stock on April 14, 2021"
+  },
+  "recent_price": {
+   "value": 32.64,
+   "quote": "Kimco Common Stock (Close) WRI Common Shares (Close) WRI Common Shares (adjusted by Merger consideration) (Close) April 14, 2021 $19.48 $27.34 $30.32 June 16, 2021 $21.25 $32.64 $32.81"
+  },
+  "recent_price_date": {
+   "value": "2021-06-16",
+   "quote": "Kimco Common Stock (Close) WRI Common Shares (Close) WRI Common Shares (adjusted by Merger consideration) (Close) April 14, 2021 $19.48 $27.34 $30.32 June 16, 2021 $21.25 $32.64 $32.81"
+  },
+  "acquirer_recent_price": {
+   "value": 21.25,
+   "quote": "Kimco Common Stock (Close) WRI Common Shares (Close) WRI Common Shares (adjusted by Merger consideration) (Close) April 14, 2021 $19.48 $27.34 $30.32 June 16, 2021 $21.25 $32.64 $32.81"
+  },
+  "signed_date": {
+   "value": "2021-04-15",
+   "quote": "agreement and plan of merger, dated as of April 15, 2021 (which we refer to, as it may be amended or supplemented from time to time, as the “Merger Agreement”"
+  },
+  "outside_date": {
+   "value": "2022-01-15",
+   "quote": "if the Merger shall not have been consummated by 5:00 p.m., New York time, on January 15, 2022 (which we refer to as the “outside date”"
+  },
+  "note": "Terms may be adjusted for a special pre-closing distribution by WRI. Filing is a joint proxy statement of Kimco and WRI."
+ },
+ "1373525": {
+  "company": "FIRST CAPITAL BANCORP, INC.",
+  "is_target": {
+   "value": true,
+   "quote": "If the merger is completed, First Capital will be merged with and into Park Sterling, with Park Sterling as the surviving entity"
+  },
+  "consideration": {
+   "value": "election",
+   "quote": "no more than 30% of the shares of First Capital common stock will be paid in cash, with the remaining 70% to be paid in shares of Park Sterling common stock"
+  },
+  "cash_per_share": {
+   "value": 5.54,
+   "quote": "each outstanding share of First Capital common stock will be exchanged for either $5.54 in cash or 0.7748 shares of Park Sterling common stock"
+  },
+  "stock_ratio": {
+   "value": 0.7748,
+   "quote": "each outstanding share of First Capital common stock will be exchanged for either $5.54 in cash or 0.7748 shares of Park Sterling common stock"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "each outstanding share of First Capital common stock will be exchanged for either $5.54 in cash or 0.7748 shares of Park Sterling common stock"
+  },
+  "price_before_announcement": {
+   "value": 4.78,
+   "quote": "At September 30, 2015 $ 6.80 $ 4.78 $ 5.35 At November 24, 2015 $ 7.54 $ 5.56 $ 5.75"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 5.56,
+   "quote": "At September 30, 2015 $ 6.80 $ 4.78 $ 5.35 At November 24, 2015 $ 7.54 $ 5.56 $ 5.75"
+  },
+  "recent_price_date": {
+   "value": "2015-11-24",
+   "quote": "At September 30, 2015 $ 6.80 $ 4.78 $ 5.35 At November 24, 2015 $ 7.54 $ 5.56 $ 5.75"
+  },
+  "acquirer_recent_price": {
+   "value": 7.54,
+   "quote": "At September 30, 2015 $ 6.80 $ 4.78 $ 5.35 At November 24, 2015 $ 7.54 $ 5.56 $ 5.75"
+  },
+  "signed_date": {
+   "value": "2015-09-30",
+   "quote": "Agreement and Plan of Merger, dated as of September 30, 2015, by and between Park Sterling Corporation and First Capital Bancorp, Inc."
+  },
+  "outside_date": {
+   "value": "2016-08-01",
+   "quote": "if the merger has not been completed by August 1, 2016, unless the failure to complete the merger by that date is due to the terminating party’s failure to abide by the merger agreement"
+  },
+  "note": "Cash or stock at the holder's choice, prorated to 30% cash and 70% stock. The advisor's 18.7% premium to trading price uses a $5.46 deal value and does not name a closing date, so premium_percent is null."
+ },
+ "1059790": {
+  "company": "POZEN INC /NC",
+  "is_target": {
+   "value": false,
+   "quote": "Upon completion, the merger and the arrangement do not constitute a change of control of Pozen"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "each outstanding Tribute common share will be exchanged for 0.1455 Parent Shares"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "each outstanding Tribute common share will be exchanged for 0.1455 Parent Shares"
+  },
+  "stock_ratio": {
+   "value": 0.1455,
+   "quote": "each outstanding Tribute common share will be exchanged for 0.1455 Parent Shares"
+  },
+  "stock_issuer": {
+   "value": "new_parent",
+   "quote": "current Pozen stockholders will own approximately 64% of the outstanding Parent Shares, and current Tribute shareholders will own approximately 36% of the outstanding Parent Shares"
+  },
+  "price_before_announcement": {
+   "value": 1.05,
+   "quote": "Date Pozen Closing Price Tribute Closing Price on OTCQX(1) Tribute Closing Price on TSXV(2) June 5, 2015 $ 7.55 $ 1.05 $ 1.30 June 8, 2015 $ 8.98 $ 1.17 $ 1.50 December 8, 2015 $ 7.19 $ 0.95 $ 1.33 December 23, 2015 $ 7.02 $ 0.92 $ 1.28 (1) Price in U.S. dollars. (2) Price in Canadian dollars."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 5,
+   "quote": "represented a premium of 5% to the $1.30 (CAD) closing price of Tribute common shares on June 5, 2015"
+  },
+  "recent_price": {
+   "value": 0.92,
+   "quote": "Date Pozen Closing Price Tribute Closing Price on OTCQX(1) Tribute Closing Price on TSXV(2) June 5, 2015 $ 7.55 $ 1.05 $ 1.30 June 8, 2015 $ 8.98 $ 1.17 $ 1.50 December 8, 2015 $ 7.19 $ 0.95 $ 1.33 December 23, 2015 $ 7.02 $ 0.92 $ 1.28 (1) Price in U.S. dollars. (2) Price in Canadian dollars."
+  },
+  "recent_price_date": {
+   "value": "2015-12-23",
+   "quote": "Date Pozen Closing Price Tribute Closing Price on OTCQX(1) Tribute Closing Price on TSXV(2) June 5, 2015 $ 7.55 $ 1.05 $ 1.30 June 8, 2015 $ 8.98 $ 1.17 $ 1.50 December 8, 2015 $ 7.19 $ 0.95 $ 1.33 December 23, 2015 $ 7.02 $ 0.92 $ 1.28 (1) Price in U.S. dollars. (2) Price in Canadian dollars."
+  },
+  "acquirer_recent_price": {
+   "value": 7.02,
+   "quote": "Date Pozen Closing Price Tribute Closing Price on OTCQX(1) Tribute Closing Price on TSXV(2) June 5, 2015 $ 7.55 $ 1.05 $ 1.30 June 8, 2015 $ 8.98 $ 1.17 $ 1.50 December 8, 2015 $ 7.19 $ 0.95 $ 1.33 December 23, 2015 $ 7.02 $ 0.92 $ 1.28 (1) Price in U.S. dollars. (2) Price in Canadian dollars."
+  },
+  "signed_date": {
+   "value": "2015-06-08",
+   "quote": "and Pozen, dated as of June 8, 2015 (the \"original merger agreement"
+  },
+  "outside_date": {
+   "value": "2016-04-30",
+   "quote": "the closing does not occur on or before April 30, 2016, as may be extended (the \"outside date\""
+  },
+  "note": "Filer Pozen is the buyer in substance: it is the accounting acquirer, its holders keep about 64%, and the filing says there is no change of control of Pozen. The target is Tribute Pharmaceuticals Canada, so per-share facts are Tribute's. Both companies go under a new parent (Aralez); Pozen holders swap 1 for 1. Tribute prices are the US dollar OTCQX closes; the TSXV closes were C$1.30 (June 5, 2015) and C$1.28 (Dec 23, 2015). The 5% premium is stated over the C$1.30 close of the same day. acquirer_recent_price is Pozen's. The outside date was January 31, 2016 before Amendment No. 2."
+ },
+ "1003638": {
+  "company": "TEXTAINER EQUIPMENT INCOME FUND VI LP",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2004-11-30",
+   "quote": "THIS ASSET SALE AGREEMENT is entered into on November 30, 2004 (the “Execution Date”"
+  },
+  "outside_date": {
+   "value": "2005-05-10",
+   "quote": "will be paid in cash on the closing date of the Asset Sale, which, unless extended by agreement, must be no later than May 10, 2005"
+  },
+  "note": "Not a merger: sale of substantially all assets (container fleet) to RFH, Ltd. for cash, then dissolution of the partnership. Units have no quoted price in the filing. Estimated total distributions are $7.80 to $8.80 per unit, which is not a fixed deal price. outside_date is the latest closing date; separately, either side may terminate after April 30, 2005 if limited partner approval has not been obtained."
+ },
+ "1207074": {
+  "company": "VIRTUSA CORP",
+  "is_target": {
+   "value": true,
+   "quote": "the merger of the merger subsidiary with and into the Company, with the Company surviving as a wholly owned subsidiary of Parent"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "you will be entitled to receive $51.35 in cash, without interest and less any applicable withholding taxes, for each share of Virtusa common stock that you own"
+  },
+  "cash_per_share": {
+   "value": 51.35,
+   "quote": "you will be entitled to receive $51.35 in cash, without interest and less any applicable withholding taxes, for each share of Virtusa common stock that you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "you will be entitled to receive $51.35 in cash, without interest and less any applicable withholding taxes, for each share of Virtusa common stock that you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 27,
+   "quote": "represents a premium of approximately 27% over the Company’s closing stock price on September 9, 2020 (the last full trading day before the announcement of the transactions"
+  },
+  "recent_price": {
+   "value": 50.25,
+   "quote": "On October 19, 2020, the latest practicable trading date before the filing of this proxy statement, the reported closing price for the common stock was $50.25"
+  },
+  "recent_price_date": {
+   "value": "2020-10-19",
+   "quote": "On October 19, 2020, the latest practicable trading date before the filing of this proxy statement, the reported closing price for the common stock was $50.25"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2020-09-09",
+   "quote": "Agreement and Plan of Merger, dated as of September 9, 2020 (as it may be amended, supplemented or otherwise modified from time to time, referred to as the “merger agreement”"
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "The September 9, 2020 close (last trading day before announcement) is not given in dollars; only the September 8 close of $39.86 is. The 27% premium is over the September 9 close; the 29% premium is over the September 8 close. The filing mentions market rumors in late August 2020 but does not say they moved the stock. The outside date is given only as nine months after the September 9, 2020 agreement, with one automatic three-month extension."
+ },
+ "745981": {
+  "company": "MIDSOUTH BANCORP INC",
+  "is_target": {
+   "value": true,
+   "quote": "MidSouth will merge with and into Hancock Whitney (which we refer to as the “merger”), with Hancock Whitney as the surviving corporation in the merger"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "will be converted into the right to receive 0.2952 shares (which we refer to as the “conversion ratio,” and we refer to such shares as the “merger consideration”) of common stock, par value $3.33 per share, of Hancock Whitney"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "will be converted into the right to receive 0.2952 shares (which we refer to as the “conversion ratio,” and we refer to such shares as the “merger consideration”) of common stock, par value $3.33 per share, of Hancock Whitney"
+  },
+  "stock_ratio": {
+   "value": 0.2952,
+   "quote": "will be converted into the right to receive 0.2952 shares (which we refer to as the “conversion ratio,” and we refer to such shares as the “merger consideration”) of common stock, par value $3.33 per share, of Hancock Whitney"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "will be converted into the right to receive 0.2952 shares (which we refer to as the “conversion ratio,” and we refer to such shares as the “merger consideration”) of common stock, par value $3.33 per share, of Hancock Whitney"
+  },
+  "price_before_announcement": {
+   "value": 11.87,
+   "quote": "On April 30, 2019, the last trading day before the public announcement of the merger agreement, the closing sale price of shares MidSouth common stock as reported on the NYSE was $11.87"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 10.67,
+   "quote": "On August 12, 2019, the last practicable trading day before the date of this proxy statement/prospectus, the closing sale price of shares of MidSouth common stock as reported on the NYSE was $10.67"
+  },
+  "recent_price_date": {
+   "value": "2019-08-12",
+   "quote": "On August 12, 2019, the last practicable trading day before the date of this proxy statement/prospectus, the closing sale price of shares of MidSouth common stock as reported on the NYSE was $10.67"
+  },
+  "acquirer_recent_price": {
+   "value": 36.22,
+   "quote": "On August 12, 2019, the last practicable trading day before the date of this proxy statement/prospectus, the closing sale price of shares of Hancock Whitney common stock as reported on the NASDAQ was $36.22"
+  },
+  "signed_date": {
+   "value": "2019-04-30",
+   "quote": "Agreement and Plan of Merger, dated as of April 30, 2019, by and between MidSouth and Hancock Whitney Corporation"
+  },
+  "outside_date": {
+   "value": "2020-04-30",
+   "quote": "if the merger has not been completed on or before April 30, 2020 (which we refer to as the “termination date”"
+  },
+  "note": "The only stated market premium (7.3%, from the financial advisor) is over the April 29, 2019 close of $11.88, not the April 30 close, so premium_percent is null."
+ },
+ "54507": {
+  "company": "WESTAR ENERGY INC /KS",
+  "is_target": {
+   "value": true,
+   "quote": "Westar Energy will merge with and into King Energy, Inc., a direct wholly-owned subsidiary of Monarch Energy, with Westar Energy to continue as the surviving corporation"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "for each share of Westar Energy common stock held, Westar Energy shareholders will receive one validly issued, fully paid and nonassessable share of common stock of Monarch Energy"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "for each share of Westar Energy common stock held, Westar Energy shareholders will receive one validly issued, fully paid and nonassessable share of common stock of Monarch Energy"
+  },
+  "stock_ratio": {
+   "value": 1,
+   "quote": "for each share of Westar Energy common stock held, Westar Energy shareholders will receive one validly issued, fully paid and nonassessable share of common stock of Monarch Energy"
+  },
+  "stock_issuer": {
+   "value": "new_parent",
+   "quote": "the combination of the two companies under a new holding company named Monarch Energy Holding, Inc."
+  },
+  "price_before_announcement": {
+   "value": 53.13,
+   "quote": "Lazard compared the values above to Westar Energy’s share price of $53.13 and 20-day VWAP of $53.28, both as of July 7, 2017"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2016-05-29",
+   "quote": "amends and restates in its entirety the original merger agreement among Great Plains Energy, Westar Energy and GP Star, Inc., dated May 29, 2016"
+  },
+  "outside_date": {
+   "value": "2018-07-09",
+   "quote": "if the mergers are not completed by July 9, 2018 (referred to as the “end date”"
+  },
+  "note": "Merger of equals under a new holding company (Monarch Energy). Westar becomes its subsidiary but is the accounting acquirer; Great Plains Energy holders get 0.5981 share. The agreement dated July 9, 2017 amends and restates the original of May 29, 2016, a $60 mostly cash sale to Great Plains that regulators rejected; signed_date follows the original, as the rules ask. price_before_announcement is for the 2017 deal (July 7, 2017). unaffected_price is null because the only undisturbed price given ($44.08 on March 9, 2016, before a press article) and its 36.1% premium belong to the 2016 $60 deal. No premium is stated for the current terms. Only a high/low range is given for October 2017, so recent prices are null. The end date may be extended to January 9, 2019 by either side."
+ },
+ "1159427": {
+  "company": "SOUTHERN COMMUNITY FINANCIAL CORP",
+  "is_target": {
+   "value": true,
+   "quote": "Southern Community will be acquired by Capital Bank Financial Corp. through the merger of a wholly owned subsidiary of Capital Bank Financial with Southern Community"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "$3.11 in cash, without interest and less any applicable withholding taxes (other than shares of Southern Community common stock held by Capital Bank Financial or Southern Community, which will be cancelled without payment); · one non-transferable contingent value right"
+  },
+  "cash_per_share": {
+   "value": 3.11,
+   "quote": "$3.11 in cash, without interest and less any applicable withholding taxes (other than shares of Southern Community common stock held by Capital Bank Financial or Southern Community, which will be cancelled without payment); · one non-transferable contingent value right"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "$3.11 in cash, without interest and less any applicable withholding taxes (other than shares of Southern Community common stock held by Capital Bank Financial or Southern Community, which will be cancelled without payment); · one non-transferable contingent value right"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 1.96,
+   "quote": "March 26, 2012 $ 33,045,257 $ 1.96 June 25, 2012 $ 45,010,927 $ 2.67 July 23, 2012 $ 52,923,994 $ 3.14"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 58.7,
+   "quote": "represents a premium of approximately 58.7% to the closing sale price on March 26, 2012"
+  },
+  "recent_price": {
+   "value": 3.14,
+   "quote": "March 26, 2012 $ 33,045,257 $ 1.96 June 25, 2012 $ 45,010,927 $ 2.67 July 23, 2012 $ 52,923,994 $ 3.14"
+  },
+  "recent_price_date": {
+   "value": "2012-07-23",
+   "quote": "March 26, 2012 $ 33,045,257 $ 1.96 June 25, 2012 $ 45,010,927 $ 2.67 July 23, 2012 $ 52,923,994 $ 3.14"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2012-03-26",
+   "quote": "Agreement and Plan of Merger, dated as of March 26, 2012 and amended as of June 25, 2012"
+  },
+  "outside_date": {
+   "value": "2012-09-26",
+   "quote": "the merger has not been completed by September 26, 2012 (if the failure to complete the merger by that date is not caused by the terminating party's breach of the merger agreement"
+  },
+  "note": "Each share also gets a contingent value right (up to $1.30) and possibly extra cash if the Treasury sells its preferred stock at a discount; neither is in cash_per_share. Terms were amended June 25, 2012 from $2.875 in cash or stock to $3.11 all cash. The price before announcement and the premium use March 26, 2012, before the original deal; over the June 25, 2012 close of $2.67 the premium is 16.5%."
+ },
+ "702644": {
+  "company": "REAL ESTATE ASSOCIATES LTD V",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2009-06-25",
+   "quote": "On June 25, 2009 (the “Effective Date”), the Seller entered into a Purchase and Sale Agreement with the Buyer for the Property."
+  },
+  "outside_date": {
+   "value": "2010-06-30",
+   "quote": "in no event later than June 30, 2010 (the “Closing Date”); provided, Buyer has the right to extend closing for an additional thirty (30) days"
+  },
+  "note": "Asset sale, not a merger: consent solicitation for the sale of an apartment property (Three Rivers Retirement Apartments) by a local partnership the filer owns 99% of, to a nonprofit for $1,800,000, plus partnership agreement amendments. No company is being bought and there is no public market price, so per-share deal facts are null (the estimated $43 per Interest distribution is not a merger price). signed_date is the property Purchase and Sale Agreement (later amended three times); outside_date is its latest closing date, which the buyer may extend by 30 days."
+ },
+ "314808": {
+  "company": "Ensco plc",
+  "is_target": {
+   "value": false,
+   "quote": "Ensco has agreed to acquire the entire issued and to be issued ordinary share capital of Rowan"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "If the transaction is completed, eligible Rowan shareholders will be entitled to receive 2.215 Class A ordinary shares, nominal value $0.10 per share, of Ensco (the \"Ensco ordinary shares\") for each Class A ordinary share, nominal value of $0.125 per share, of Rowan"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "If the transaction is completed, eligible Rowan shareholders will be entitled to receive 2.215 Class A ordinary shares, nominal value $0.10 per share, of Ensco (the \"Ensco ordinary shares\") for each Class A ordinary share, nominal value of $0.125 per share, of Rowan"
+  },
+  "stock_ratio": {
+   "value": 2.215,
+   "quote": "If the transaction is completed, eligible Rowan shareholders will be entitled to receive 2.215 Class A ordinary shares, nominal value $0.10 per share, of Ensco (the \"Ensco ordinary shares\") for each Class A ordinary share, nominal value of $0.125 per share, of Rowan"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "If the transaction is completed, eligible Rowan shareholders will be entitled to receive 2.215 Class A ordinary shares, nominal value $0.10 per share, of Ensco (the \"Ensco ordinary shares\") for each Class A ordinary share, nominal value of $0.125 per share, of Rowan"
+  },
+  "price_before_announcement": {
+   "value": 18.78,
+   "quote": "Rowan's closing share price on October 5, 2018 of $18.78"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2018-10-07",
+   "quote": "Ensco and Rowan have entered into a Transaction Agreement, dated as of October 7, 2018"
+  },
+  "outside_date": {
+   "value": "2019-10-07",
+   "quote": "the transaction shall not have been consummated on or prior to October 7, 2019 (the \"End Date\")"
+  },
+  "note": "Joint proxy; the filer (Ensco) is the buyer and the target is Rowan Companies plc. All prices are for the target, Rowan. 2.215 is before Ensco's proposed 4-to-1 reverse split. No premium is stated: the ratio was set at the October 5, 2018 closing prices (an at-market deal). No recent Rowan close is given, so recent_price, its date and acquirer_recent_price are null; the only later buyer price is Ensco's $6.15 close on December 3, 2018, used in the pro formas (the $13.62 there is the implied deal value, not Rowan's price). End date can be extended to April 7, 2020 per the proxy body; the agreement annex says twelve months, extendable to sixteen months after signing."
+ },
+ "1044082": {
+  "company": "Georgia-Carolina Bancshares, Inc",
+  "is_target": {
+   "value": true,
+   "quote": "pursuant to which STBZ has agreed to acquire GECR"
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "In the merger, each share of GECR common stock will be converted into $8.85 in cash and a number of shares of STBZ common stock equal to the exchange ratio specified in the Agreement and Plan of Merger"
+  },
+  "cash_per_share": {
+   "value": 8.85,
+   "quote": "In the merger, each share of GECR common stock will be converted into $8.85 in cash and a number of shares of STBZ common stock equal to the exchange ratio specified in the Agreement and Plan of Merger"
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "In the merger, each share of GECR common stock will be converted into $8.85 in cash and a number of shares of STBZ common stock equal to the exchange ratio specified in the Agreement and Plan of Merger"
+  },
+  "price_before_announcement": {
+   "value": 13.71,
+   "quote": "The last reported sale price of GECR Financial common stock on June 23, 2014, the last full trading day prior to announcement of the execution of the merger agreement was $13.71, and the last reported sales price on October 30, 2014, the most recent practicable trading day prior to the date of this document, was $24.50."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 24.5,
+   "quote": "The last reported sale price of GECR Financial common stock on June 23, 2014, the last full trading day prior to announcement of the execution of the merger agreement was $13.71, and the last reported sales price on October 30, 2014, the most recent practicable trading day prior to the date of this document, was $24.50."
+  },
+  "recent_price_date": {
+   "value": "2014-10-30",
+   "quote": "The last reported sale price of GECR Financial common stock on June 23, 2014, the last full trading day prior to announcement of the execution of the merger agreement was $13.71, and the last reported sales price on October 30, 2014, the most recent practicable trading day prior to the date of this document, was $24.50."
+  },
+  "acquirer_recent_price": {
+   "value": 17.8,
+   "quote": "On October 30, 2014, the last practicable trading day before the date of this proxy statement/prospectus, the closing share price of STBZ common stock was $17.80 per share"
+  },
+  "signed_date": {
+   "value": "2014-06-23",
+   "quote": "Agreement and Plan of Merger, dated as of June 23, 2014"
+  },
+  "outside_date": {
+   "value": "2015-02-28",
+   "quote": "the Merger shall not have been consummated by February 28, 2015"
+  },
+  "note": "stock_ratio is null because it floats with a collar: 0.794 if the 20-day average STBZ price is at or above $17.00, $13.50 divided by that price between $14.00 and $17.00, and 0.964 at or below $14.00 (also adjusted so stock is at least 40% of the total). Target prices are stated as last reported sale prices (OTCQB). No premium over a market price is stated. The fairness opinion letter dates the agreement June 19, 2014; the agreement itself says June 23, 2014."
+ },
+ "764579": {
+  "company": "CAS MEDICAL SYSTEMS INC",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub will merge with and into Edwards, with CASMED continuing as the surviving company and a wholly-owned subsidiary of Edwards"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "If the merger is completed, you will be entitled to receive $2.45 in cash, without interest or dividend thereon and less any applicable withholding taxes, for each share of CASMED common stock you own"
+  },
+  "cash_per_share": {
+   "value": 2.45,
+   "quote": "If the merger is completed, you will be entitled to receive $2.45 in cash, without interest or dividend thereon and less any applicable withholding taxes, for each share of CASMED common stock you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "If the merger is completed, you will be entitled to receive $2.45 in cash, without interest or dividend thereon and less any applicable withholding taxes, for each share of CASMED common stock you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 1.57,
+   "quote": "The closing sale price of CASMED common stock on the NASDAQ Capital Market on February 11, 2019, the last trading day prior to announcement of the execution of the merger agreement, was $1.57 per share."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 56.1,
+   "quote": "a premium of approximately 56.1% over the closing sale price of $1.57 on the NASDAQ Capital Market on February 11, 2019, the last trading day prior to announcement of the merger agreement"
+  },
+  "recent_price": {
+   "value": 2.42,
+   "quote": "On March 12, 2019, which is the most recent practicable date prior to the date of this proxy statement, the closing sale price of CASMED common stock was $2.42 per share"
+  },
+  "recent_price_date": {
+   "value": "2019-03-12",
+   "quote": "On March 12, 2019, which is the most recent practicable date prior to the date of this proxy statement, the closing sale price of CASMED common stock was $2.42 per share"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2019-02-11",
+   "quote": "Agreement and Plan of Merger, dated as of February 11, 2019"
+  },
+  "outside_date": {
+   "value": "2019-11-08",
+   "quote": "if the Merger shall not have been consummated on or before 5:00 P.M. (New York City time) on November 8, 2019"
+  },
+  "note": ""
+ },
+ "928421": {
+  "company": "MATTSON TECHNOLOGY INC",
+  "is_target": {
+   "value": true,
+   "quote": "the Company will become an indirect subsidiary of Parent"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "If the Merger is completed, you will be entitled to receive $3.80 in cash, without interest, for each share of the Company’s common stock that you own"
+  },
+  "cash_per_share": {
+   "value": 3.8,
+   "quote": "If the Merger is completed, you will be entitled to receive $3.80 in cash, without interest, for each share of the Company’s common stock that you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "If the Merger is completed, you will be entitled to receive $3.80 in cash, without interest, for each share of the Company’s common stock that you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 3.1,
+   "quote": "The closing sale price of our common stock on NASDAQ on December 1, 2015, which was the last trading day before we announced the execution of the Merger Agreement, was $3.10, compared to which the Per Share Merger Consideration represents a premium of approximately 23%."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 23,
+   "quote": "The closing sale price of our common stock on NASDAQ on December 1, 2015, which was the last trading day before we announced the execution of the Merger Agreement, was $3.10, compared to which the Per Share Merger Consideration represents a premium of approximately 23%."
+  },
+  "recent_price": {
+   "value": 3.53,
+   "quote": "On February 16, 2016, the latest practicable trading day before the printing of this proxy statement, the closing price for the Company’s common stock on NASDAQ was $3.53 per share."
+  },
+  "recent_price_date": {
+   "value": "2016-02-16",
+   "quote": "On February 16, 2016, the latest practicable trading day before the printing of this proxy statement, the closing price for the Company’s common stock on NASDAQ was $3.53 per share."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2015-12-01",
+   "quote": "DATED AS OF DECEMBER 1, 2015"
+  },
+  "outside_date": {
+   "value": "2016-06-01",
+   "quote": "the Effective Time shall not have occurred on or before June 1, 2016"
+  },
+  "note": "The agreement annex sets the termination date as the six-month anniversary of signing; the proxy body gives it as June 1, 2016. It can be extended by up to two months."
+ },
+ "1638381": {
+  "company": "Intec Pharma Ltd.",
+  "is_target": {
+   "value": false,
+   "quote": "As a result of the Merger, Decoy will become a wholly owned subsidiary of Intec Parent."
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "will be converted into shares of Intec Parent Common Stock, based on the exchange ratio as described below"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "will be converted into shares of Intec Parent Common Stock, based on the exchange ratio as described below"
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": "new_parent",
+   "quote": "all Intec Israel ordinary shares, having no par value per share (the “Intec Israel Shares”), outstanding immediately prior to the Domestication Merger will convert, on a one-for-one basis, into shares of common stock of Intec Parent"
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": 4.35,
+   "quote": "the closing price of Intec Israel’s ordinary shares on May 11, 2021 was $4.35 per share"
+  },
+  "signed_date": {
+   "value": "2021-03-15",
+   "quote": "the Merger Agreement (including the certificate of merger), dated as of March 15, 2021"
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "Reverse merger. The filer (Intec) is the legal acquirer; the target is Decoy Biosystems, a private company, so all target price facts are null. Decoy holders are expected to own about 75% afterwards. Intec first becomes a subsidiary of a new Delaware company, Intec Parent, which issues its stock to both sides' holders (Intec holders one-for-one), hence new_parent. stock_ratio is null because it is a formula that depends on each side's net cash (illustrative estimate 11.18). acquirer_recent_price is Intec's own close on May 11, 2021 (its close before the announcement was $4.59 on March 12, 2021). outside_date is null: it is 155 days after delivery of Decoy's audited financial statements, extendable, with no calendar date given."
+ },
+ "799088": {
+  "company": "CARMIKE CINEMAS INC",
+  "is_target": {
+   "value": true,
+   "quote": "Carmike will be acquired by AMC"
+  },
+  "consideration": {
+   "value": "election",
+   "quote": "Each Carmike stockholder will have an opportunity to make an election to receive the cash consideration or to receive the stock consideration for each share of Carmike common stock they own. This election is subject to proration so that 70% of the total issued and outstanding shares of Carmike common stock will be converted into the right to receive the cash consideration"
+  },
+  "cash_per_share": {
+   "value": 33.06,
+   "quote": "will be converted into the right to receive $33.06 in cash without interest, referred to as the \"cash consideration,\" or 1.0819 shares of AMC Class A common stock, referred to as the \"stock consideration.\""
+  },
+  "stock_ratio": {
+   "value": 1.0819,
+   "quote": "will be converted into the right to receive $33.06 in cash without interest, referred to as the \"cash consideration,\" or 1.0819 shares of AMC Class A common stock, referred to as the \"stock consideration.\""
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "will be converted into the right to receive $33.06 in cash without interest, referred to as the \"cash consideration,\" or 1.0819 shares of AMC Class A common stock, referred to as the \"stock consideration.\""
+  },
+  "price_before_announcement": {
+   "value": 25.11,
+   "quote": "32% to the $25.11 closing price per share of Carmike common stock on March 3, 2016, the last date prior to the announcement of the original merger agreement with AMC"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 32,
+   "quote": "32% to the $25.11 closing price per share of Carmike common stock on March 3, 2016, the last date prior to the announcement of the original merger agreement with AMC"
+  },
+  "recent_price": {
+   "value": 33.01,
+   "quote": "AMC Class A Common Stock (Close) Carmike Common Stock (Close) Equivalent Per Share Value July 22, 2016 $ 30.60 $ 31.13 $ 33.11 October 5, 2016 $ 31.94 $ 33.01 $ 34.56"
+  },
+  "recent_price_date": {
+   "value": "2016-10-05",
+   "quote": "AMC Class A Common Stock (Close) Carmike Common Stock (Close) Equivalent Per Share Value July 22, 2016 $ 30.60 $ 31.13 $ 33.11 October 5, 2016 $ 31.94 $ 33.01 $ 34.56"
+  },
+  "acquirer_recent_price": {
+   "value": 31.94,
+   "quote": "AMC Class A Common Stock (Close) Carmike Common Stock (Close) Equivalent Per Share Value July 22, 2016 $ 30.60 $ 31.13 $ 33.11 October 5, 2016 $ 31.94 $ 33.01 $ 34.56"
+  },
+  "signed_date": {
+   "value": "2016-03-03",
+   "quote": "\"Original merger agreement\" means the Agreement and Plan of Merger, dated as of March 3, 2016"
+  },
+  "outside_date": {
+   "value": "2016-12-05",
+   "quote": "the Merger has not been consummated on or before December 5, 2016 (the \" End Date \")"
+  },
+  "note": "Raised deal: the original March 3, 2016 agreement paid $30.00 cash; the July 24, 2016 amended and restated agreement pays $33.06 cash or 1.0819 AMC shares, prorated to 70% cash and 30% stock. price_before_announcement is the close before the ORIGINAL announcement ($25.11); the filing also shows $31.13 on July 22, 2016, before the amended deal, which was already affected by the first offer. unaffected_price is null: a Reuters report on March 13, 2015 concerned earlier talks that ended in April 2015, about a year before this deal. End date can be extended by up to 90 days."
+ },
+ "931784": {
+  "company": "CAPTARIS INC",
+  "is_target": {
+   "value": true,
+   "quote": "Captaris would become 100% owned by Open Text, Inc."
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "will receive $4.80 in cash, without interest and subject to any required withholding of taxes, for each share of Captaris common stock owned by them"
+  },
+  "cash_per_share": {
+   "value": 4.8,
+   "quote": "will receive $4.80 in cash, without interest and subject to any required withholding of taxes, for each share of Captaris common stock owned by them"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "will receive $4.80 in cash, without interest and subject to any required withholding of taxes, for each share of Captaris common stock owned by them"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 3.74,
+   "quote": "a premium of approximately 28% over the $3.74 closing price of Captaris common stock on September 3, 2008, the last trading day before the merger agreement was publicly announced"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 28,
+   "quote": "a premium of approximately 28% over the $3.74 closing price of Captaris common stock on September 3, 2008, the last trading day before the merger agreement was publicly announced"
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2008-09-03",
+   "quote": "the agreement and plan of merger, dated as of September 3, 2008"
+  },
+  "outside_date": {
+   "value": "2009-01-01",
+   "quote": "if the Merger shall not have occurred on or prior to January 1, 2009"
+  },
+  "note": "A different bidder (Vector) publicly offered $4.75 per share on March 17, 2008, and the banker calls the price one day before that 'unaffected' with an implied 37.5% premium, but the filing never states that price in dollars, so unaffected_price is null and premium_percent is the stated 28% over the September 3, 2008 close. The filing also gives about 31% over the September 2, 2008 close. No recent price is stated. The termination date can be extended to January 31, 2009."
+ },
+ "941548": {
+  "company": "CAMERON INTERNATIONAL CORP",
+  "is_target": {
+   "value": true,
+   "quote": "with Cameron surviving the merger as a direct wholly-owned subsidiary of Schlumberger US"
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "holders of Cameron common stock will be entitled to receive 0.716 shares of Schlumberger common stock and $14.44 in cash, without interest, together with cash in lieu of fractional shares, which we refer to as the merger consideration, for each share of Cameron common stock that they own"
+  },
+  "cash_per_share": {
+   "value": 14.44,
+   "quote": "holders of Cameron common stock will be entitled to receive 0.716 shares of Schlumberger common stock and $14.44 in cash, without interest, together with cash in lieu of fractional shares, which we refer to as the merger consideration, for each share of Cameron common stock that they own"
+  },
+  "stock_ratio": {
+   "value": 0.716,
+   "quote": "holders of Cameron common stock will be entitled to receive 0.716 shares of Schlumberger common stock and $14.44 in cash, without interest, together with cash in lieu of fractional shares, which we refer to as the merger consideration, for each share of Cameron common stock that they own"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "holders of Cameron common stock will be entitled to receive 0.716 shares of Schlumberger common stock and $14.44 in cash, without interest, together with cash in lieu of fractional shares, which we refer to as the merger consideration, for each share of Cameron common stock that they own"
+  },
+  "price_before_announcement": {
+   "value": 42.47,
+   "quote": "representing a 56.3% premium to Cameron’s closing stock price of $42.47 on August 25, 2015"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 56.3,
+   "quote": "representing a 56.3% premium to Cameron’s closing stock price of $42.47 on August 25, 2015"
+  },
+  "recent_price": {
+   "value": 66.7,
+   "quote": "Schlumberger Closing Price Cameron Closing Price Equivalent Per Share Value August 25, 2015 $ 72.52 $ 42.47 $ 66.36 November 13, 2015 $ 76.14 $ 66.70 $ 68.96"
+  },
+  "recent_price_date": {
+   "value": "2015-11-13",
+   "quote": "Schlumberger Closing Price Cameron Closing Price Equivalent Per Share Value August 25, 2015 $ 72.52 $ 42.47 $ 66.36 November 13, 2015 $ 76.14 $ 66.70 $ 68.96"
+  },
+  "acquirer_recent_price": {
+   "value": 76.14,
+   "quote": "Schlumberger Closing Price Cameron Closing Price Equivalent Per Share Value August 25, 2015 $ 72.52 $ 42.47 $ 66.36 November 13, 2015 $ 76.14 $ 66.70 $ 68.96"
+  },
+  "signed_date": {
+   "value": "2015-08-25",
+   "quote": "Agreement and Plan of Merger, dated as of August 25, 2015"
+  },
+  "outside_date": {
+   "value": "2016-08-25",
+   "quote": "the Merger shall not have been consummated by August 25, 2016"
+  },
+  "note": "The termination date can be extended to November 25, 2016."
+ },
+ "930364": {
+  "company": "RIDGEWOOD ELECTRIC POWER TRUST IV",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2010-07-26",
+   "quote": "have entered into an Interest Purchase Agreement, dated July 26, 2010, with MIP II Biopower LLC"
+  },
+  "outside_date": {
+   "value": "2010-12-31",
+   "quote": "If the Sale does not close by December 31, 2010 either Buyer or the Managing Shareholder could terminate the Interest Purchase Agreement."
+  },
+  "note": "Asset sale followed by liquidation: Ridgewood trusts sell their landfill-gas businesses (membership interests in RILG and Brea) to MIP II Biopower LLC (Macquarie), then dissolve. The trust itself is not being bought, so per-share deal facts are null. signed_date and outside_date come from the Interest Purchase Agreement."
+ },
+ "1157806": {
+  "company": "ENCANA CORP",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2019-10-31",
+   "quote": "THIS ARRANGEMENT AND REORGANIZATION AGREEMENT is dated as of October 31, 2019"
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "Not an acquisition: internal corporate reorganization / redomiciliation. A newly formed subsidiary (Ovintiv) becomes the parent and moves to Delaware; same holders own the company, with a 1-for-5 share consolidation (holders end up with one Ovintiv share per five Encana shares). The filing says there is no effective change of control. No buyer, no target, so all deal-price facts are null; signed_date is the date of the internal Arrangement and Reorganization Agreement. No outside date in the agreement summary or annex."
+ },
+ "1395848": {
+  "company": "ADESTO TECHNOLOGIES Corp",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub will merge with and into Adesto (the \"Merger\"), with Adesto surviving the Merger as a wholly owned direct or indirect subsidiary of Dialog"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "each share of Adesto Common Stock that you own as of immediately prior to the effective time of the Merger will be converted into the right to receive $12.55 in cash, without interest"
+  },
+  "cash_per_share": {
+   "value": 12.55,
+   "quote": "each share of Adesto Common Stock that you own as of immediately prior to the effective time of the Merger will be converted into the right to receive $12.55 in cash, without interest"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "each share of Adesto Common Stock that you own as of immediately prior to the effective time of the Merger will be converted into the right to receive $12.55 in cash, without interest"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 7.99,
+   "quote": "On February 19, 2020, the last full trading day before the public announcement of the Merger, the closing price for Adesto Common Stock was $7.99 per share, and on March 26, 2020, the latest practicable trading day before the filing of this proxy statement, the closing price for Adesto Common Stock was $11.29 per share"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 11.29,
+   "quote": "On February 19, 2020, the last full trading day before the public announcement of the Merger, the closing price for Adesto Common Stock was $7.99 per share, and on March 26, 2020, the latest practicable trading day before the filing of this proxy statement, the closing price for Adesto Common Stock was $11.29 per share"
+  },
+  "recent_price_date": {
+   "value": "2020-03-26",
+   "quote": "On February 19, 2020, the last full trading day before the public announcement of the Merger, the closing price for Adesto Common Stock was $7.99 per share, and on March 26, 2020, the latest practicable trading day before the filing of this proxy statement, the closing price for Adesto Common Stock was $11.29 per share"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2020-02-20",
+   "quote": "dated as of February 20, 2020, by and among Dialog Semiconductor plc"
+  },
+  "outside_date": {
+   "value": "2020-08-20",
+   "quote": "by either Parent or the Company if the Merger shall not have been consummated by 11:59 p.m. (California time) on August 20, 2020 (the \" End Date \")"
+  },
+  "note": "premium_percent null: the filing's stated 63.6% premium is over the February 18, 2020 close of $7.67 (the last trading day before board approval), not over the February 19 close of $7.99 that is the last close before announcement; no premium over $7.99 is stated. Outside date can be extended by notice to November 20, 2020 for CFIUS approval."
+ },
+ "1320947": {
+  "company": "Diamond Foods Inc",
+  "is_target": {
+   "value": true,
+   "quote": "Diamond will become a wholly owned subsidiary of Snyder’s-Lance"
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "they will be entitled to receive (i) $12.50 in cash, without interest, (ii) 0.775 of a share of Snyder’s-Lance common stock, par value $0.83-1/3 per share, and (iii) cash payable in lieu of any fractional shares"
+  },
+  "cash_per_share": {
+   "value": 12.5,
+   "quote": "they will be entitled to receive (i) $12.50 in cash, without interest, (ii) 0.775 of a share of Snyder’s-Lance common stock, par value $0.83-1/3 per share, and (iii) cash payable in lieu of any fractional shares"
+  },
+  "stock_ratio": {
+   "value": 0.775,
+   "quote": "they will be entitled to receive (i) $12.50 in cash, without interest, (ii) 0.775 of a share of Snyder’s-Lance common stock, par value $0.83-1/3 per share, and (iii) cash payable in lieu of any fractional shares"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "they will be entitled to receive (i) $12.50 in cash, without interest, (ii) 0.775 of a share of Snyder’s-Lance common stock, par value $0.83-1/3 per share, and (iii) cash payable in lieu of any fractional shares"
+  },
+  "price_before_announcement": {
+   "value": 34.89,
+   "quote": "The closing price per share of Diamond common stock as of October 27, 2015, the last trading date before the public announcement of the merger agreement, was $34.89"
+  },
+  "unaffected_price": {
+   "value": 30.67,
+   "quote": "the closing price of the Diamond common stock was $30.67 per share on September 23, 2015, the last trading day prior to published rumors regarding a potential sale of Diamond"
+  },
+  "premium_percent": {
+   "value": 33.0,
+   "quote": "a 33.0% premium over the closing price of Diamond common stock on September 23, 2015 (the last trading day prior to the publication by Mergermarket that Diamond was engaged in a sale process)"
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2015-10-27",
+   "quote": "Agreement and Plan of Merger and Reorganization dated as of October 27, 2015"
+  },
+  "outside_date": {
+   "value": "2016-05-27",
+   "quote": "the proposed merger has not been completed on or before 11:59 p.m. Eastern Time on May 27, 2016"
+  },
+  "note": "Joint proxy with buyer Snyder's-Lance. Mergermarket reported a possible sale after the close on September 23, 2015, so the unaffected close is September 23. The 33.0% premium over that close uses the buyer's October 23, 2015 close for the stock part. recent_price and acquirer_recent_price null: for January 26, 2016 the filing gives only high/low prices (Diamond $39.50/$38.94; Snyder's-Lance $35.24/$34.45) and an implied deal value of $39.73, not either company's close. Outside date can be extended by either party by up to five months."
+ },
+ "1997350": {
+  "company": "Accelerant Holdings",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub will merge with and into the Company (the “Merger”), the separate existence of Merger Sub will thereupon cease and the Company will continue as the surviving company (the “Surviving Company”) and become a wholly owned subsidiary of Parent"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "will be converted automatically into the right to receive (A) $20.25 in cash per Share without interest (the “Merger Consideration”)"
+  },
+  "cash_per_share": {
+   "value": 20.25,
+   "quote": "will be converted automatically into the right to receive (A) $20.25 in cash per Share without interest (the “Merger Consideration”)"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "will be converted automatically into the right to receive (A) $20.25 in cash per Share without interest (the “Merger Consideration”)"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 13.61,
+   "quote": "On August 12, 2026, the last trading day immediately prior to the Company’s announcement that it had signed the Merger Agreement, the reported closing price of our Shares on NYSE was $13.61 per Share"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 49,
+   "quote": "The Merger Consideration of $20.25 per Share represents a premium of 49% over the closing price of $13.61 per Share on August 12, 2026"
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2026-08-13",
+   "quote": "dated as of August 13, 2026, by and among Cherry Tree BidCo"
+  },
+  "outside_date": {
+   "value": "2027-08-13",
+   "quote": "if the Merger shall not have been consummated on or prior to 11:59 p.m. (New York City time) on August 13, 2027 (the “ Initial Termination Date ”"
+  },
+  "note": "Going-private by Thoma Bravo; some holders (ACP, management) roll over. Public holders may also get a ticking amount of $0.00333 per share per day if closing is delayed for insurance approvals; not included in cash_per_share. recent_price and recent_price_date null: for November 30, 2026 the filing gives only the day's high and low ($19.95 / $19.92), not a close. Outside date extends automatically to November 13, 2027 if only regulatory approvals are missing."
+ },
+ "1412109": {
+  "company": "Simplicity Bancorp, Inc.",
+  "is_target": {
+   "value": true,
+   "quote": "Simplicity will merge with and into HomeStreet with HomeStreet as the surviving corporation"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "Simplicity stockholders will be entitled to receive one share of HomeStreet common stock for each share of Simplicity common stock they own at the effective time, subject to certain adjustments"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "Simplicity stockholders will be entitled to receive one share of HomeStreet common stock for each share of Simplicity common stock they own at the effective time, subject to certain adjustments"
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "Simplicity stockholders will be entitled to receive one share of HomeStreet common stock for each share of Simplicity common stock they own at the effective time, subject to certain adjustments"
+  },
+  "price_before_announcement": {
+   "value": 16.5,
+   "quote": "On September 26, 2014, the business day immediately preceding the entry into the merger agreement, the closing price of Simplicity’s common stock as reported on Nasdaq was $16.50 per share. On December 31, 2014, the closing price was $17.15 per share."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 17.15,
+   "quote": "On September 26, 2014, the business day immediately preceding the entry into the merger agreement, the closing price of Simplicity’s common stock as reported on Nasdaq was $16.50 per share. On December 31, 2014, the closing price was $17.15 per share."
+  },
+  "recent_price_date": {
+   "value": "2014-12-31",
+   "quote": "On September 26, 2014, the business day immediately preceding the entry into the merger agreement, the closing price of Simplicity’s common stock as reported on Nasdaq was $16.50 per share. On December 31, 2014, the closing price was $17.15 per share."
+  },
+  "acquirer_recent_price": {
+   "value": 17.41,
+   "quote": "the closing price of HomeStreet’s common stock as reported on Nasdaq was $16.62 per share. On December 31, 2014, the closing price was $17.41 per share"
+  },
+  "signed_date": {
+   "value": "2014-09-27",
+   "quote": "This AGREEMENT AND PLAN OF MERGER, dated as of September 27, 2014"
+  },
+  "outside_date": {
+   "value": "2015-06-30",
+   "quote": "By HomeStreet or Simplicity, in the event that the Mergers are not consummated by June 30, 2015"
+  },
+  "note": "Joint proxy with buyer HomeStreet. stock_ratio null because of a collar: 1.0 HomeStreet share while its average price is $15 to $20; above $20 the ratio is $20 / average price; below $15 HomeStreet may raise it to $15 / average price or Simplicity may terminate. price_before_announcement is the September 26, 2014 close; the deal was signed Saturday September 27 and announced after the close on Monday September 29, and the filing does not give the September 29 close. premium_percent null: the only figure (HomeStreet's adviser, 'Market Premium 6.3%') is based on a 10-day average HomeStreet price at September 22, 2014."
+ },
+ "1043561": {
+  "company": "IMPROVENET INC",
+  "is_target": {
+   "value": true,
+   "quote": "pursuant to which ImproveNet will be acquired by and become a wholly-owned subsidiary of ServiceMagic"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "In the proposed merger, you will receive, subject to certain adjustments, approximately $0.12 in cash, without interest and less any applicable withholding tax, for each of your shares of ImproveNet common stock"
+  },
+  "cash_per_share": {
+   "value": 0.12,
+   "quote": "In the proposed merger, you will receive, subject to certain adjustments, approximately $0.12 in cash, without interest and less any applicable withholding tax, for each of your shares of ImproveNet common stock"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "In the proposed merger, you will receive, subject to certain adjustments, approximately $0.12 in cash, without interest and less any applicable withholding tax, for each of your shares of ImproveNet common stock"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 0.1,
+   "quote": "On June 22, 2005, which was the last trading day before announcement of the merger, the high and low sale prices for ImproveNet were both $0.10 per share, and the closing sale price on that date was $0.10 per share"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 20,
+   "quote": "The per share merger consideration represents a premium of approximately 20% to the closing price of ImproveNet common stock on the Over-The-Counter Bulletin Board on June 22, 2005"
+  },
+  "recent_price": {
+   "value": 0.1,
+   "quote": "On July 15 , 2005, the last trading day for which information was available prior to the date of the first mailing of this proxy statement, the high and low sale prices for ImproveNet common stock as reported on the Over-The-Counter Bulletin Board were both $0.10 per share, and the closing sale price on that date was $0.10"
+  },
+  "recent_price_date": {
+   "value": "2005-07-15",
+   "quote": "On July 15 , 2005, the last trading day for which information was available prior to the date of the first mailing of this proxy statement, the high and low sale prices for ImproveNet common stock as reported on the Over-The-Counter Bulletin Board were both $0.10 per share, and the closing sale price on that date was $0.10"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2005-06-22",
+   "quote": "Agreement and Plan of Merger, dated as of June 22, 2005"
+  },
+  "outside_date": {
+   "value": "2005-10-31",
+   "quote": "the Merger has not been consummated by October 31, 2005 (the “ Outside Date ”)"
+  },
+  "note": "Cash price is approximate ($0.12) and can be cut for excess D&O insurance premiums and transaction fees. The adviser's table shows a different premium (34.4%, measured from June 15, 2005 prices); the 20% figure is the one over the June 22, 2005 close."
+ },
+ "1484769": {
+  "company": "fuboTV Inc. /FL",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2025-01-06",
+   "quote": "BUSINESS COMBINATION AGREEMENT dated as of January 6, 2025"
+  },
+  "outside_date": {
+   "value": "2026-04-06",
+   "quote": "the Closing Date shall not have occurred on or before April 6, 2026 (such date or such later date, if any, as is provided in the proviso of this Section 9.02(a) , the “ Outside Date ”)"
+  },
+  "note": "Not a buyout: Fubo and Disney's Hulu + Live TV business are combined in a joint venture (Newco, 70% Hulu / 30% Fubo) and Hulu gets new vote-only shares worth 70% of Fubo's votes. It is a change of control, but Fubo holders are not paid and do not swap into a buyer; they keep their shares, which become Class A shares one for one and stay listed. So is_target and the per-share deal terms are null. Fubo's own closes, for reference: $1.44 on January 3, 2025 (last trading day before announcement) and $3.74 on August 6, 2025. Outside date extends automatically to July 6 and then October 6, 2026."
+ },
+ "1110805": {
+  "company": "NuStar Energy L.P.",
+  "is_target": {
+   "value": true,
+   "quote": "pursuant to which Sunoco will acquire NuStar in an all-equity transaction by means of a merger of Merger Sub with and into NuStar"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "will be converted into and represent the right to receive 0.400 of a common unit (the “ Exchange Ratio ”) of Sunoco (the “ Sunoco Common Units ”) and, if applicable, cash in lieu of fractional units"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "will be converted into and represent the right to receive 0.400 of a common unit (the “ Exchange Ratio ”) of Sunoco (the “ Sunoco Common Units ”) and, if applicable, cash in lieu of fractional units"
+  },
+  "stock_ratio": {
+   "value": 0.4,
+   "quote": "will be converted into and represent the right to receive 0.400 of a common unit (the “ Exchange Ratio ”) of Sunoco (the “ Sunoco Common Units ”) and, if applicable, cash in lieu of fractional units"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "will be converted into and represent the right to receive 0.400 of a common unit (the “ Exchange Ratio ”) of Sunoco (the “ Sunoco Common Units ”) and, if applicable, cash in lieu of fractional units"
+  },
+  "price_before_announcement": {
+   "value": 18.03,
+   "quote": "Sunoco Common Units NuStar Common Units Equivalent Market Value per NuStar Common Unit January 19, 2024 $ 59.46 $ 18.03 $ 23.78"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 33.1,
+   "quote": "represented approximately $24.00 in value for each NuStar Common Unit, which represented a premium of approximately 33.1% to the closing price per NuStar Common Unit on January 19, 2024"
+  },
+  "recent_price": {
+   "value": 23.21,
+   "quote": "Sunoco Common Units NuStar Common Units Equivalent Market Value per NuStar Common Unit January 19, 2024 $ 59.46 $ 18.03 $ 23.78 April 2, 2024 $ 60.13 $ 23.21 $ 24.05"
+  },
+  "recent_price_date": {
+   "value": "2024-04-02",
+   "quote": "Sunoco Common Units NuStar Common Units Equivalent Market Value per NuStar Common Unit January 19, 2024 $ 59.46 $ 18.03 $ 23.78 April 2, 2024 $ 60.13 $ 23.21 $ 24.05"
+  },
+  "acquirer_recent_price": {
+   "value": 60.13,
+   "quote": "Based on the closing price of Sunoco Common Units on the NYSE of $60.13 on April 2, 2024, the latest practicable date before the date of this proxy statement/prospectus"
+  },
+  "signed_date": {
+   "value": "2024-01-22",
+   "quote": "AGREEMENT AND PLAN OF MERGER (this “ Agreement ”), dated as of January 22, 2024"
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "Partnership units, not shares. Merger consideration is all units (0.400 Sunoco unit). Separately, NuStar itself pays its holders a special cash distribution of $0.212 per unit before closing; it is not part of the merger consideration, so cash_per_share is 0. The stated 33.1% premium includes that distribution. outside_date null: given only as nine months after the January 22, 2024 agreement (extendable twice by three months)."
+ },
+ "1329799": {
+  "company": "SQUARE 1 FINANCIAL INC",
+  "is_target": {
+   "value": true,
+   "quote": "pursuant to which Square 1 will merge with and into PacWest, with PacWest as the surviving corporation"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "each share of Square 1 common stock, excluding certain specified shares, will be converted into the right to receive 0.5997 of a share of PacWest common stock, par value $0.01 per share, with cash paid in lieu of fractional shares of PacWest common stock"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "each share of Square 1 common stock, excluding certain specified shares, will be converted into the right to receive 0.5997 of a share of PacWest common stock, par value $0.01 per share, with cash paid in lieu of fractional shares of PacWest common stock"
+  },
+  "stock_ratio": {
+   "value": 0.5997,
+   "quote": "each share of Square 1 common stock, excluding certain specified shares, will be converted into the right to receive 0.5997 of a share of PacWest common stock, par value $0.01 per share, with cash paid in lieu of fractional shares of PacWest common stock"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "each share of Square 1 common stock, excluding certain specified shares, will be converted into the right to receive 0.5997 of a share of PacWest common stock, par value $0.01 per share, with cash paid in lieu of fractional shares of PacWest common stock"
+  },
+  "price_before_announcement": {
+   "value": 27.68,
+   "quote": "PacWest Common Stock Square 1 Common Stock Equivalent Market Value per Share of Square 1 Common Stock February 27, 2015 $ 45.84 $ 27.68 $ 27.49"
+  },
+  "unaffected_price": {
+   "value": 23.26,
+   "quote": "On January 30, 2015, the closing trading price of Square 1 common stock was $23.26. Starting around the beginning of February, Square 1 common stock experienced occasional increases in trading volume and trading price"
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 27.48,
+   "quote": "PacWest Common Stock Square 1 Common Stock Equivalent Market Value per Share of Square 1 Common Stock February 27, 2015 $ 45.84 $ 27.68 $ 27.49 June 18, 2015 $ 47.04 $ 27.48 $ 28.21"
+  },
+  "recent_price_date": {
+   "value": "2015-06-18",
+   "quote": "PacWest Common Stock Square 1 Common Stock Equivalent Market Value per Share of Square 1 Common Stock February 27, 2015 $ 45.84 $ 27.68 $ 27.49 June 18, 2015 $ 47.04 $ 27.48 $ 28.21"
+  },
+  "acquirer_recent_price": {
+   "value": 47.04,
+   "quote": "PacWest Common Stock Square 1 Common Stock Equivalent Market Value per Share of Square 1 Common Stock February 27, 2015 $ 45.84 $ 27.68 $ 27.49 June 18, 2015 $ 47.04 $ 27.48 $ 28.21"
+  },
+  "signed_date": {
+   "value": "2015-03-01",
+   "quote": "Agreement and Plan of Merger, dated as of March 1, 2015"
+  },
+  "outside_date": {
+   "value": "2016-03-31",
+   "quote": "in the event that the Merger is not consummated by March 31, 2016 (the \" End Date \")"
+  },
+  "note": "The offer value ($27.49) was below the last close before announcement ($27.68). unaffected_price is a judgment call: the filing gives the January 30, 2015 close, says unexplained price increases started around the beginning of February, and says the board and its adviser believed recent trading reflected market speculation about a deal; it names no specific leak or date. premium_percent null: no premium over the January 30 or February 27 close is stated; the 19.3% '30-day Market Premium' is over the January 27, 2015 close."
+ },
+ "1634447": {
+  "company": "Jensyn Acquisition Corp.",
+  "is_target": {
+   "value": false,
+   "quote": "As a result of the Share Exchange, Peck Electric will become a wholly owned subsidiary of Jensyn"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "the Stockholders of Peck Electric will exchange their shares of capital stock in Peck Electric for 3,234,501 shares of our common stock"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "the Stockholders of Peck Electric will exchange their shares of capital stock in Peck Electric for 3,234,501 shares of our common stock"
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "the Stockholders of Peck Electric will exchange their shares of capital stock in Peck Electric for 3,234,501 shares of our common stock"
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2019-02-26",
+   "quote": "SHARE EXCHANGE AGREEMENT (this “Agreement”), dated as of February 26, 2019"
+  },
+  "outside_date": {
+   "value": "2019-07-02",
+   "quote": "shall not have been consummated on or prior to July 2, 2019 (the “Outside Date”)"
+  },
+  "note": "SPAC (blank-check company) buying Peck Electric, a private company, so the filer is the buyer and there are no target share prices. stock_ratio null: the filing gives only a total of 3,234,501 Jensyn shares for all of Peck (plus an earnout of up to 898,473), not a per-share ratio. Jensyn's own close before announcement was $10.05 (February 28, 2019), which is the buyer's price, not the target's; no recent Jensyn close is given."
+ },
+ "95304": {
+  "company": "SUNOCO INC",
+  "is_target": {
+   "value": true,
+   "quote": "have entered into a merger agreement that provides for Sunoco to become a subsidiary of ETP"
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "In the merger, Sunoco shareholders will receive, for each Sunoco common share they own as of immediately prior to the merger, a combination of $25.00 in cash and 0.5245 of an ETP common unit (which we refer to as the “standard mix of consideration”)."
+  },
+  "cash_per_share": {
+   "value": 25.0,
+   "quote": "In the merger, Sunoco shareholders will receive, for each Sunoco common share they own as of immediately prior to the merger, a combination of $25.00 in cash and 0.5245 of an ETP common unit (which we refer to as the “standard mix of consideration”)."
+  },
+  "stock_ratio": {
+   "value": 0.5245,
+   "quote": "In the merger, Sunoco shareholders will receive, for each Sunoco common share they own as of immediately prior to the merger, a combination of $25.00 in cash and 0.5245 of an ETP common unit (which we refer to as the “standard mix of consideration”)."
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "In the merger, Sunoco shareholders will receive, for each Sunoco common share they own as of immediately prior to the merger, a combination of $25.00 in cash and 0.5245 of an ETP common unit (which we refer to as the “standard mix of consideration”)."
+  },
+  "price_before_announcement": {
+   "value": 40.91,
+   "quote": "ETP Common Units Sunoco Common Stock Equivalent Sunoco Value per Share (Assuming Unit Election) Equivalent Sunoco Value per Share (Assuming Standard Mix of Consideration) April 27, 2012 $ 47.92 $ 40.91 $ 50.27 $ 50.13 August 27, 2012 $ 42.09 $ 46.81 $ 44.15 $ 47.08"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 22.5,
+   "quote": "based upon the closing price of ETP common units on April 27, 2012 (the last trading date before the date of the merger agreement), represented a premium of: • 22.5% to the closing price of Sunoco common stock on the same date"
+  },
+  "recent_price": {
+   "value": 46.81,
+   "quote": "ETP Common Units Sunoco Common Stock Equivalent Sunoco Value per Share (Assuming Unit Election) Equivalent Sunoco Value per Share (Assuming Standard Mix of Consideration) April 27, 2012 $ 47.92 $ 40.91 $ 50.27 $ 50.13 August 27, 2012 $ 42.09 $ 46.81 $ 44.15 $ 47.08"
+  },
+  "recent_price_date": {
+   "value": "2012-08-27",
+   "quote": "ETP Common Units Sunoco Common Stock Equivalent Sunoco Value per Share (Assuming Unit Election) Equivalent Sunoco Value per Share (Assuming Standard Mix of Consideration) April 27, 2012 $ 47.92 $ 40.91 $ 50.27 $ 50.13 August 27, 2012 $ 42.09 $ 46.81 $ 44.15 $ 47.08"
+  },
+  "acquirer_recent_price": {
+   "value": 42.09,
+   "quote": "ETP Common Units Sunoco Common Stock Equivalent Sunoco Value per Share (Assuming Unit Election) Equivalent Sunoco Value per Share (Assuming Standard Mix of Consideration) April 27, 2012 $ 47.92 $ 40.91 $ 50.27 $ 50.13 August 27, 2012 $ 42.09 $ 46.81 $ 44.15 $ 47.08"
+  },
+  "signed_date": {
+   "value": "2012-04-29",
+   "quote": "Agreement and Plan of Merger dated as of April 29, 2012 as amended by Amendment No. 1 thereto dated as of June 15, 2012"
+  },
+  "outside_date": {
+   "value": "2012-12-31",
+   "quote": "if the Merger shall not have been consummated on or prior to December 31, 2012 (the “ End Date ”)"
+  },
+  "note": "Default package is the standard mix ($25.00 cash plus 0.5245 ETP unit). Holders may instead elect $50.00 cash or 1.0490 ETP units, prorated so the total equals everyone taking the standard mix; recorded as cash_and_stock because the filing calls the mix the standard package. Stock paid is ETP common units. End date extension conflicts: the summary and the merger agreement say up to March 31, 2013, the body summary says December 31, 2013; the date before extension is December 31, 2012 everywhere."
+ },
+ "892482": {
+  "company": "Qumu Corp",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2014-04-24",
+   "quote": "pursuant to an asset purchase agreement dated as of April 24, 2014 between Equus Holdings, Inc. as Parent, Redwood Acquisition, Inc. as Buyer and Qumu Corporation as Seller"
+  },
+  "outside_date": {
+   "value": "2014-07-31",
+   "quote": "by us or Redwood Acquisition and Equus Holdings if the closing does not occur on or before July 31, 2014"
+  },
+  "note": "Asset sale, not a merger: Qumu sells its disc publishing business to Equus Holdings / Redwood Acquisition and stays public. Shareholders are not paid out and no company is bought, so is_target and all per-share facts are null. The dates are those of the asset purchase agreement."
+ },
+ "1005387": {
+  "company": "GENSYM CORP",
+  "is_target": {
+   "value": true,
+   "quote": "If the merger is completed, Gensym will become a wholly owned subsidiary of Versata Enterprises, and you will be entitled to receive $2.35 in cash, without interest, for each share of Gensym common stock that you own."
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "If the merger is completed, Gensym will become a wholly owned subsidiary of Versata Enterprises, and you will be entitled to receive $2.35 in cash, without interest, for each share of Gensym common stock that you own."
+  },
+  "cash_per_share": {
+   "value": 2.35,
+   "quote": "If the merger is completed, Gensym will become a wholly owned subsidiary of Versata Enterprises, and you will be entitled to receive $2.35 in cash, without interest, for each share of Gensym common stock that you own."
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "If the merger is completed, Gensym will become a wholly owned subsidiary of Versata Enterprises, and you will be entitled to receive $2.35 in cash, without interest, for each share of Gensym common stock that you own."
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 2.1,
+   "quote": "August 10, 2007, the last full trading day before the public announcement of the proposed merger, and September 10, 2007, the latest practicable date before the printing of this proxy statement: August 10, 2007 $ 2.10 September 10, 2007 $ 2.26"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 11.9,
+   "quote": "represents a premium of 11.9% over the closing price of our common stock on August 10, 2007 (the last trading day before the public announcement of the merger)"
+  },
+  "recent_price": {
+   "value": 2.26,
+   "quote": "August 10, 2007, the last full trading day before the public announcement of the proposed merger, and September 10, 2007, the latest practicable date before the printing of this proxy statement: August 10, 2007 $ 2.10 September 10, 2007 $ 2.26"
+  },
+  "recent_price_date": {
+   "value": "2007-09-10",
+   "quote": "August 10, 2007, the last full trading day before the public announcement of the proposed merger, and September 10, 2007, the latest practicable date before the printing of this proxy statement: August 10, 2007 $ 2.10 September 10, 2007 $ 2.26"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2007-08-13",
+   "quote": "Agreement and Plan of Merger, dated as of August 13, 2007, by and among Versata Enterprises, Inc., GN Acquisition, Inc. and Gensym Corporation"
+  },
+  "outside_date": {
+   "value": "2008-02-13",
+   "quote": "if the Merger shall not have been consummated by February 13, 2008 (the “Outside Date"
+  },
+  "note": "A public proposal came first: on June 27, 2007 a Schedule 13D/A disclosed Gedda Holding's $2.50 offer and Gensym confirmed a strategic review. The filing gives a 56.6% premium over the June 26, 2007 close but never states that close in dollars, so unaffected_price is null and premium_percent is the stated 11.9% over the August 10, 2007 close in price_before_announcement. Stock trades on the Pink Sheets."
+ },
+ "1285551": {
+  "company": "CLEARWIRE CORP",
+  "is_target": {
+   "value": true,
+   "quote": "the Sprint WiMAX Business will be treated as the acquirer and Clearwire will be treated as the “acquired” company for financial reporting purposes"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "Such Clearwire stockholders will be entitled to receive one share of New Clearwire Class A Common Stock in exchange for each share of Clearwire Class A Common Stock they hold as of the closing."
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "Such Clearwire stockholders will be entitled to receive one share of New Clearwire Class A Common Stock in exchange for each share of Clearwire Class A Common Stock they hold as of the closing."
+  },
+  "stock_ratio": {
+   "value": 1,
+   "quote": "Such Clearwire stockholders will be entitled to receive one share of New Clearwire Class A Common Stock in exchange for each share of Clearwire Class A Common Stock they hold as of the closing."
+  },
+  "stock_issuer": {
+   "value": "new_parent",
+   "quote": "Such Clearwire stockholders will be entitled to receive one share of New Clearwire Class A Common Stock in exchange for each share of Clearwire Class A Common Stock they hold as of the closing."
+  },
+  "price_before_announcement": {
+   "value": 16.46,
+   "quote": "Clearwire Class A Common Stock May 6, 2008 $ 16.46 October 16, 2008 $ 7.50"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 7.5,
+   "quote": "Clearwire Class A Common Stock May 6, 2008 $ 16.46 October 16, 2008 $ 7.50"
+  },
+  "recent_price_date": {
+   "value": "2008-10-16",
+   "quote": "Clearwire Class A Common Stock May 6, 2008 $ 16.46 October 16, 2008 $ 7.50"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2008-05-07",
+   "quote": "the Transaction Agreement, dated as of May 7, 2008, by and among Clearwire, Sprint Nextel Corporation"
+  },
+  "outside_date": {
+   "value": "2009-05-29",
+   "quote": "the Closing has not occurred by May 29, 2009, which we refer to as the Termination Date"
+  },
+  "note": "Combination of Clearwire with Sprint's WiMAX business plus $3.2 billion from outside investors under a new holding company, New Clearwire; each share is swapped one for one. Recorded as target because holders swap into the new parent, Sprint ends with about 51%, and the filing treats Clearwire as the acquired company. Published reports preceded the deal (last day before them: March 25, 2008), but only averages and ranges are given, not that day's close, so unaffected_price is null. No stated premium to a one-day close. New Clearwire shares did not trade yet, so acquirer_recent_price is null. The $17.00 to $23.00 price is what investors pay, not holders' consideration. The agreement gives the deadline as the last business day of the month 12 months after signing; the proxy states it as May 29, 2009."
+ },
+ "1176334": {
+  "company": "MARTIN MIDSTREAM PARTNERS L.P.",
+  "is_target": {
+   "value": true,
+   "quote": "the merger of Merger Sub with and into the Partnership, with the Partnership surviving as a wholly owned subsidiary of Parent (the “Merger”)"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "will be converted into the right to receive $4.02 in cash without any interest (the “Merger Consideration”)"
+  },
+  "cash_per_share": {
+   "value": 4.02,
+   "quote": "will be converted into the right to receive $4.02 in cash without any interest (the “Merger Consideration”)"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "will be converted into the right to receive $4.02 in cash without any interest (the “Merger Consideration”)"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 3.79,
+   "quote": "The last reported sale price of Common Units on the Nasdaq on October 2, 2024, the last trading day before the Partnership entered into the Merger Agreement, was $3.79 per unit."
+  },
+  "unaffected_price": {
+   "value": 3.0,
+   "quote": "to the unaffected unit price for the Partnership of $3.00 (closing trading price on May 23, 2024)"
+  },
+  "premium_percent": {
+   "value": 34.0,
+   "quote": "The Merger Consideration represents a 34.00% premium to the $3.00 closing price per Common Unit on the last trading day prior to Parent’s initial offer made on May 24, 2024"
+  },
+  "recent_price": {
+   "value": 3.99,
+   "quote": "The last reported sale price of Common Units on the Nasdaq on November 26, 2024, the last trading day before the filing of this proxy statement, was $3.99 per unit."
+  },
+  "recent_price_date": {
+   "value": "2024-11-26",
+   "quote": "The last reported sale price of Common Units on the Nasdaq on November 26, 2024, the last trading day before the filing of this proxy statement, was $3.99 per unit."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2024-10-03",
+   "quote": "Agreement and Plan of Merger, dated as of October 3, 2024 (the “Merger Agreement”)"
+  },
+  "outside_date": {
+   "value": "2025-03-31",
+   "quote": "if the Closing shall not have been consummated on or before March 31, 2025 (the “ Outside Date"
+  },
+  "note": "Going-private purchase by the general partner's parent, Martin Resource Management. Parent's first offer ($3.05) was made public May 24, 2024 and a rival Nut Tree/Caspian proposal later caused a price spike, so the unaffected price is the May 23, 2024 close. The 34% premium is over that $3.00, not over the $3.79 before the agreement. The announcement came on the afternoon of October 3, 2024; the filing gives the October 2 close."
+ },
+ "1590799": {
+  "company": "Riverview Financial Corp",
+  "is_target": {
+   "value": true,
+   "quote": "under which Riverview will merge with and into Mid Penn, with Mid Penn remaining as the surviving entity"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "Riverview shareholders will have the right to receive for each share of Riverview common stock they own 0.4833 shares of Mid Penn common stock."
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "Riverview shareholders will have the right to receive for each share of Riverview common stock they own 0.4833 shares of Mid Penn common stock."
+  },
+  "stock_ratio": {
+   "value": 0.4833,
+   "quote": "Riverview shareholders will have the right to receive for each share of Riverview common stock they own 0.4833 shares of Mid Penn common stock."
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "Riverview shareholders will have the right to receive for each share of Riverview common stock they own 0.4833 shares of Mid Penn common stock."
+  },
+  "price_before_announcement": {
+   "value": 11.9,
+   "quote": "On June 29, 2021, which was the last trading date preceding the public announcement of the proposed merger, the closing price of Mid Penn common stock and Riverview common stock was $27.47 per share and $11.90 per share, respectively."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 13.28,
+   "quote": "On October 5, 2021, the most recent practicable trading day prior to the printing of this joint proxy statement/prospectus, the closing price of Mid Penn common stock and Riverview common stock was $27.89 per share and $13.28 per share, respectively."
+  },
+  "recent_price_date": {
+   "value": "2021-10-05",
+   "quote": "On October 5, 2021, the most recent practicable trading day prior to the printing of this joint proxy statement/prospectus, the closing price of Mid Penn common stock and Riverview common stock was $27.89 per share and $13.28 per share, respectively."
+  },
+  "acquirer_recent_price": {
+   "value": 27.89,
+   "quote": "On October 5, 2021, the most recent practicable trading day prior to the printing of this joint proxy statement/prospectus, the closing price of Mid Penn common stock and Riverview common stock was $27.89 per share and $13.28 per share, respectively."
+  },
+  "signed_date": {
+   "value": "2021-06-30",
+   "quote": "This AGREEMENT AND PLAN OF MERGER (this “ Agreement ”), dated as of June 30, 2021, is made by and between Mid Penn Bancorp, Inc."
+  },
+  "outside_date": {
+   "value": "2022-03-31",
+   "quote": "“Termination Date” shall mean March 31, 2022."
+  },
+  "note": "No premium to the market price is stated. The exchange ratio is fixed; Riverview may terminate if Mid Penn's average price falls past set thresholds unless Mid Penn raises the ratio. The August 26, 2021 amendment did not change price or deadline."
+ },
+ "1557255": {
+  "company": "Silver Bay Realty Trust Corp.",
+  "is_target": {
+   "value": true,
+   "quote": "We refer to the acquisition of Silver Bay by Tricon as the \"merger.\""
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "you will be entitled to receive $21.50 in cash, without interest and subject to any applicable withholding taxes, for each share of Silver Bay common stock that you own"
+  },
+  "cash_per_share": {
+   "value": 21.5,
+   "quote": "you will be entitled to receive $21.50 in cash, without interest and subject to any applicable withholding taxes, for each share of Silver Bay common stock that you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "you will be entitled to receive $21.50 in cash, without interest and subject to any applicable withholding taxes, for each share of Silver Bay common stock that you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 18.01,
+   "quote": "On February 24, 2017, the last trading day prior to the announcement of the proposed merger transaction, the closing price of Silver Bay common stock on the NYSE was $18.01 per share."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 19.4,
+   "quote": "a premium of 19.4% based on the closing price of $18.01 as of February 24, 2017"
+  },
+  "recent_price": {
+   "value": 21.62,
+   "quote": "On March 27, 2017, the latest practicable trading day before the printing of this proxy statement, the closing price of Silver Bay common stock on the NYSE was $21.62 per share."
+  },
+  "recent_price_date": {
+   "value": "2017-03-27",
+   "quote": "On March 27, 2017, the latest practicable trading day before the printing of this proxy statement, the closing price of Silver Bay common stock on the NYSE was $21.62 per share."
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2017-02-27",
+   "quote": "Agreement and Plan of Merger, dated as of February 27, 2017, as it may be amended from time to time"
+  },
+  "outside_date": {
+   "value": "2017-07-27",
+   "quote": "if the Mergers shall not have been consummated on or before 5:00 p.m. (New York time) on July 27, 2017 (such date and time referred to as the \" Outside Date \")"
+  },
+  "note": "The letter rounds the premium to approximately 19%; the banker's section gives 19.4% over the same $18.01 close, used here."
+ },
+ "1125259": {
+  "company": "CARNIVAL PLC",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2026-02-20",
+   "quote": "On February 20, 2026, Carnival Corporation and Carnival plc entered into the Unification Agreement"
+  },
+  "outside_date": {
+   "value": "2026-12-31",
+   "quote": "“ Long Stop Date ” means 23.59 (London time) on December 31, 2026"
+  },
+  "note": "Internal reorganization, not an acquisition: Carnival Corporation and Carnival plc already run as one dual listed company and are being unified, with Carnival plc shares exchanged one for one for Carnival Corporation Ltd. shares and a move from Panama to Bermuda. No company is being bought, so is_target and all per-share facts are null. The dates are those of the Unification Agreement (entered into February 20, 2026; the plan was announced December 19, 2025); the outside date is its Long Stop Date."
+ },
+ "67472": {
+  "company": "MOLEX INC",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub will merge with and into Molex, with Molex surviving the merger as an indirect wholly-owned subsidiary of Parent"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "Molex's stockholders will have the right to receive $38.50 in cash for each share of Common Stock, Class A Common Stock and Class B Common Stock owned plus a potential increase in the purchase price of up to $0.24 per share, based on the timing of the closing date and whether Molex declares or pays a quarterly dividend"
+  },
+  "cash_per_share": {
+   "value": 38.5,
+   "quote": "Molex's stockholders will have the right to receive $38.50 in cash for each share of Common Stock, Class A Common Stock and Class B Common Stock owned plus a potential increase in the purchase price of up to $0.24 per share, based on the timing of the closing date and whether Molex declares or pays a quarterly dividend"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "Molex's stockholders will have the right to receive $38.50 in cash for each share of Common Stock, Class A Common Stock and Class B Common Stock owned plus a potential increase in the purchase price of up to $0.24 per share, based on the timing of the closing date and whether Molex declares or pays a quarterly dividend"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 29.34,
+   "quote": "The closing price of Molex's Common Stock and Class A Common Stock on NASDAQ on Friday, September 6, 2013, the last trading day prior to the public announcement of the execution of the Merger Agreement, was $29.34 and $24.70 per share, respectively."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2013-09-09",
+   "quote": "Agreement and Plan of Merger, dated as of September 9, 2013, as it may be amended from time to time"
+  },
+  "outside_date": {
+   "value": "2014-02-28",
+   "quote": "if the Merger has not been completed on or prior to February 28, 2014, (the \"Outside Date\")"
+  },
+  "note": "Prices are for the voting Common Stock; non-voting Class A closed at $24.70 on September 6, 2013 and gets the same cash. Up to $0.24 more per share may be paid depending on closing date and dividends. The stated 30.4% premium is over the September 5, 2013 close of $29.52, not the $29.34 close on September 6, the last trading day before announcement; no premium over $29.34 is stated, so premium_percent is null (one banker table does label 30.4% as one day before announcement). The recent price is only given as a range through October 14, 2013 ($38.43 to $38.62), so it is null."
+ },
+ "1050825": {
+  "company": "STEELCASE INC",
+  "is_target": {
+   "value": true,
+   "quote": "The boards of directors of HNI and Steelcase have each approved an agreement for HNI to acquire Steelcase."
+  },
+  "consideration": {
+   "value": "cash_and_stock",
+   "quote": "(a) 0.2192 shares of common stock of HNI (“HNI common stock”) and (b) $7.20 in cash (the “mixed consideration”)"
+  },
+  "cash_per_share": {
+   "value": 7.2,
+   "quote": "(a) 0.2192 shares of common stock of HNI (“HNI common stock”) and (b) $7.20 in cash (the “mixed consideration”)"
+  },
+  "stock_ratio": {
+   "value": 0.2192,
+   "quote": "(a) 0.2192 shares of common stock of HNI (“HNI common stock”) and (b) $7.20 in cash (the “mixed consideration”)"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "(a) 0.2192 shares of common stock of HNI (“HNI common stock”) and (b) $7.20 in cash (the “mixed consideration”)"
+  },
+  "price_before_announcement": {
+   "value": 10.18,
+   "quote": "The closing price per share of Steelcase common stock on August 1, 2025 was $10.18."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 80,
+   "quote": "represented an approximately 80% premium to the closing price per share of Steelcase common stock of $10.18 on August 1, 2025"
+  },
+  "recent_price": {
+   "value": 15.96,
+   "quote": "The closing price per share of Steelcase common stock on October 31, 2025 was $15.96."
+  },
+  "recent_price_date": {
+   "value": "2025-10-31",
+   "quote": "The closing price per share of Steelcase common stock on October 31, 2025 was $15.96."
+  },
+  "acquirer_recent_price": {
+   "value": 40.92,
+   "quote": "Based on the closing price per share of HNI common stock of $40.92 on October 31, 2025, the most recent practicable trading day prior to the date of this joint proxy statement/prospectus"
+  },
+  "signed_date": {
+   "value": "2025-08-03",
+   "quote": "(as amended from time to time, the “Merger Agreement”), dated as of August 3, 2025, by and among HNI, Steelcase"
+  },
+  "outside_date": {
+   "value": "2026-05-04",
+   "quote": "if: (i) the Mergers shall not have been consummated on or before 5:00 p.m. (Chicago, Illinois, United States time) on May 4, 2026 (the “ Termination Date ”)"
+  },
+  "note": "Default package is the mixed consideration (0.2192 HNI share plus $7.20 cash), which non-electing holders get. Holders may instead elect all cash or all stock, whose amounts float with HNI's 10-day average price and are prorated so the total equals everyone taking the mix; recorded as cash_and_stock on the standard package. Joint proxy with the buyer, HNI. The deadline extends automatically up to three times by three months for antitrust."
+ },
+ "1703956": {
+  "company": "Industrea Acquisition Corp.",
+  "is_target": {
+   "value": false,
+   "quote": "pursuant to the CPH Merger, Newco will indirectly acquire CPH for aggregate consideration of $610 million (subject to certain customary adjustments), payable in cash"
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2018-09-07",
+   "quote": "the Agreement and Plan of Merger (the “Merger Agreement”), dated as of September 7, 2018"
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "The filer is a blank-check company (SPAC) buying privately held Concrete Pumping Holdings (CPH) through a new parent, Newco. The target has no public shares: CPH holders share about $610 million, mostly cash under a formula, and some roll shares into Newco stock at $10.20, so the per-share consideration and target price facts are null. Industrea's own shares swap one for one into Newco and closed at $9.97 on September 6, 2018 and $10.27 on November 15, 2018; those are the buyer's prices. The deadline is only given as 180 days after signing."
+ },
+ "1567345": {
+  "company": "HEMISPHERE MEDIA GROUP, INC.",
+  "is_target": {
+   "value": true,
+   "quote": "Merger Sub 1 will merge with and into Hemisphere, with Hemisphere surviving such merger as the surviving corporation"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "represent the right to receive an amount in cash equal to $7.00 per share of Hemisphere Common Stock"
+  },
+  "cash_per_share": {
+   "value": 7.0,
+   "quote": "represent the right to receive an amount in cash equal to $7.00 per share of Hemisphere Common Stock"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "represent the right to receive an amount in cash equal to $7.00 per share of Hemisphere Common Stock"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 3.77,
+   "quote": "The closing price of the shares of Class A Common Stock on May 6, 2022, the last trading day before Hemisphere publicly announced the Mergers, was $3.77 per share."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 86,
+   "quote": "represented a premium of approximately 86% over Hemisphere’s closing share price of Class A Common Stock on May 6, 2022, the last trading day prior to the announcement of the Merger Agreement"
+  },
+  "recent_price": {
+   "value": 7.82,
+   "quote": "On August 9, 2022, the most recent practicable date before this proxy statement was distributed to our stockholders, the closing price for the shares of Class A Common Stock on Nasdaq was $7.82"
+  },
+  "recent_price_date": {
+   "value": "2022-08-09",
+   "quote": "On August 9, 2022, the most recent practicable date before this proxy statement was distributed to our stockholders, the closing price for the shares of Class A Common Stock on Nasdaq was $7.82"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2022-05-09",
+   "quote": "to approve and adopt the Agreement and Plan of Merger, dated as of May 9, 2022"
+  },
+  "outside_date": {
+   "value": "2022-11-09",
+   "quote": "either Hemisphere or Parent may terminate the Merger Agreement if the Merger is not consummated by November 9, 2022"
+  },
+  "note": "The recent price ($7.82) is above the $7.00 offer. The end date can be extended to February 9, 2023 by either side's notice in some regulatory cases. The 63% premium is over a 30-day VWAP."
+ },
+ "1123337": {
+  "company": "ANDRX CORP /DE/",
+  "is_target": {
+   "value": true,
+   "quote": "If our stockholders adopt the merger agreement, the other conditions to the proposed merger are satisfied and the proposed merger is completed, we will become a wholly owned subsidiary of Watson"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "you will be entitled to receive $25.00 in cash, without interest, for each share of our common stock that you own"
+  },
+  "cash_per_share": {
+   "value": 25.0,
+   "quote": "you will be entitled to receive $25.00 in cash, without interest, for each share of our common stock that you own"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "you will be entitled to receive $25.00 in cash, without interest, for each share of our common stock that you own"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 21.59,
+   "quote": "The closing price of our common stock on The Nasdaq National Market on March 10, 2006, which was the last trading day before we announced the proposed merger, was $21.59."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 15.8,
+   "quote": "The merger consideration of $25.00 in cash per share to be received by our stockholders represents a 15.8% premium over the closing price of our common stock on March 10, 2006"
+  },
+  "recent_price": {
+   "value": 23.23,
+   "quote": "day before the date of this proxy statement, the closing price for our common stock on The Nasdaq National Market was $23.23."
+  },
+  "recent_price_date": {
+   "value": "2006-05-17",
+   "quote": "On May 17, 2006, the last trading"
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2006-03-12",
+   "quote": "to adopt the Agreement and Plan of Merger dated as of March 12, 2006"
+  },
+  "outside_date": {
+   "value": "2006-09-12",
+   "quote": "We can terminate the merger agreement if the proposed merger is not completed by September 12, 2006"
+  },
+  "note": "The filing says the pre-announcement price 'may have been affected to some extent by market speculation' about talks, but names no date and gives no unaffected close, so unaffected_price is null and the premium is over the March 10, 2006 close. The 40.4% premium is over a 90-day average. The merger agreement gives the deadline as six months after signing; the proxy text states the date."
+ },
+ "1158269": {
+  "company": "PROFESSIONALS DIRECT INC",
+  "is_target": {
+   "value": true,
+   "quote": "Professionals Direct, Inc. will be the surviving corporation in the merger and will be a wholly-owned indirect subsidiary of The Hanover Insurance Group, Inc."
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "shareholders of Professionals Direct, Inc. will have the right to receive $69.61 in cash, without interest, for each share of Professionals Direct, Inc. stock owned"
+  },
+  "cash_per_share": {
+   "value": 69.61,
+   "quote": "shareholders of Professionals Direct, Inc. will have the right to receive $69.61 in cash, without interest, for each share of Professionals Direct, Inc. stock owned"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "shareholders of Professionals Direct, Inc. will have the right to receive $69.61 in cash, without interest, for each share of Professionals Direct, Inc. stock owned"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2007-06-25",
+   "quote": "to adopt and approve the Agreement and Plan of Merger, dated as of June 25, 2007"
+  },
+  "outside_date": {
+   "value": "2007-12-31",
+   "quote": "by Hanover or the Company if the merger is not consummated by December 31, 2007"
+  },
+  "note": "No active public market (occasional OTC bulletin board quotes), and the filing gives no closing prices at all. The only premium stated, 98.9%, is over the HIGHEST price in the three months before the April 26, 2007 announcement of a strategic review, not over a one-day close, so premium_percent is null."
+ },
+ "919745": {
+  "company": "DARA BioSciences, Inc.",
+  "is_target": {
+   "value": true,
+   "quote": "a wholly owned subsidiary of Midatech will merge with and into DARA, referred to as the merger, with DARA surviving the merger as the wholly owned subsidiary of Midatech"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "(i) 0.272 Midatech ordinary shares, subject to adjustment in accordance with the terms of the merger agreement, referred to as the per share stock consideration, plus (ii) one contingent value right"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "(i) 0.272 Midatech ordinary shares, subject to adjustment in accordance with the terms of the merger agreement, referred to as the per share stock consideration, plus (ii) one contingent value right"
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "All Midatech ordinary shares will be delivered to the holders of DARA common stock in the form of American Depositary Receipts"
+  },
+  "price_before_announcement": {
+   "value": 0.81,
+   "quote": "June 3, 2015 $ 4.50 $ 0.81 $ 1.22"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 50.8,
+   "quote": "a premium of 50.8% over the closing share price of $0.796 per share on June 3, 2015"
+  },
+  "recent_price": {
+   "value": 0.81,
+   "quote": "On October 21, 2015, the closing price per each Midatech ordinary shares was £2.58 and the closing price per share of DARA common stock was $0.81."
+  },
+  "recent_price_date": {
+   "value": "2015-10-21",
+   "quote": "On October 21, 2015, the closing price per each Midatech ordinary shares was £2.58 and the closing price per share of DARA common stock was $0.81."
+  },
+  "acquirer_recent_price": {
+   "value": 2.58,
+   "quote": "On October 21, 2015, the closing price per each Midatech ordinary shares was £2.58 and the closing price per share of DARA common stock was $0.81."
+  },
+  "signed_date": {
+   "value": "2015-06-03",
+   "quote": "to adopt the Agreement and Plan of Merger, dated as of June 3, 2015"
+  },
+  "outside_date": {
+   "value": "2015-12-31",
+   "quote": "the Closing has not been consummated on or before December 31, 2015 (which date is referred to as the Termination Date and was extended"
+  },
+  "note": "Stock plus one contingent value right (CVR). The ratio has a collar: 0.272 initially, adjustable between 0.249 and 0.306 if the value moves outside $1.08 to $1.32, so stock_ratio is null. acquirer_recent_price is in BRITISH POUNDS (2.58 GBP on AIM), not dollars; the last dollar figures are for October 16, 2015: Midatech $4.03, DARA $0.81, which the filing calls the last practicable day for which exchange rates were published. The filing disagrees with itself on DARA's June 3, 2015 close: $0.81 in the price tables, $0.796 in the board's reasons, and the 50.8% premium uses $0.796. The deadline was extended from November 15, 2015."
+ },
+ "791348": {
+  "company": "LONE STAR TECHNOLOGIES INC",
+  "is_target": {
+   "value": true,
+   "quote": "has unanimously approved a merger agreement providing for our acquisition by United States Steel Corporation"
+  },
+  "consideration": {
+   "value": "cash",
+   "quote": "will be converted into the right to receive $67.50 in cash, without interest and less any applicable tax withholding"
+  },
+  "cash_per_share": {
+   "value": 67.5,
+   "quote": "will be converted into the right to receive $67.50 in cash, without interest and less any applicable tax withholding"
+  },
+  "stock_ratio": {
+   "value": 0,
+   "quote": "will be converted into the right to receive $67.50 in cash, without interest and less any applicable tax withholding"
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": 48.45,
+   "quote": "The closing sale price of our common stock on the NYSE on March 28, 2007, the last trading day prior to announcement of the execution of the merger agreement, was $48.45 per share."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 39,
+   "quote": "The $67.50 per share to be paid for each share of common stock in the merger represents a premium of approximately 39% to the closing sale price on March 28, 2007."
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2007-03-28",
+   "quote": "a proposal to adopt the Agreement and Plan of Merger, or the “merger agreement,” dated as of March 28, 2007"
+  },
+  "outside_date": {
+   "value": "2007-10-01",
+   "quote": "U. S. Steel or we may terminate the merger agreement if the merger is not completed on or before October 1, 2007."
+  },
+  "note": "No recent close is stated, only a high/low range for the second quarter through May 15, 2007 ($67.24/$65.91). Goldman's table uses March 27, 2007 ($49.04, 37.6%), one day before the last pre-announcement close. General takeover rumors in 2006 are mentioned only in connection with retention policies, with no unaffected price."
+ },
+ "880115": {
+  "company": "CLAYTON WILLIAMS ENERGY INC /DE",
+  "is_target": {
+   "value": true,
+   "quote": "with CWEI thereupon becoming an indirect, wholly owned subsidiary of Noble"
+  },
+  "consideration": {
+   "value": "election",
+   "quote": "The merger consideration is subject to proration so that the aggregate merger consideration paid in respect of all CWEI common shares and CWEI warrants consists of 75% Noble common shares and 25% cash"
+  },
+  "cash_per_share": {
+   "value": 138.39,
+   "quote": "$138.39 in cash (subject to applicable withholding tax), without interest (the “cash-election consideration”)"
+  },
+  "stock_ratio": {
+   "value": 3.7222,
+   "quote": "for each CWEI common share, one of (i) 3.7222 (the “share-election exchange ratio”) shares, par value $0.01, of common stock of Noble"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "for each CWEI common share, one of (i) 3.7222 (the “share-election exchange ratio”) shares, par value $0.01, of common stock of Noble"
+  },
+  "price_before_announcement": {
+   "value": 103.98,
+   "quote": "On January 13, 2017, the last trading day before the public announcement of the signing of the merger agreement, the closing sale price per Noble common share was $37.39 on the NYSE and the closing sale price per CWEI common share was $103.98 on the NYSE."
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": 129.47,
+   "quote": "the last sales price per Noble common share was $33.51 on the NYSE and the last sales price per CWEI common share was $129.47 on the NYSE"
+  },
+  "recent_price_date": {
+   "value": "2017-03-22",
+   "quote": "On March 22, 2017, the last practicable date before the date of this proxy statement/prospectus, the last sales price per Noble common share was $33.51"
+  },
+  "acquirer_recent_price": {
+   "value": 33.51,
+   "quote": "On March 22, 2017, the last practicable date before the date of this proxy statement/prospectus, the last sales price per Noble common share was $33.51"
+  },
+  "signed_date": {
+   "value": "2017-01-13",
+   "quote": "to adopt the Agreement and Plan of Merger, dated as of January 13, 2017"
+  },
+  "outside_date": {
+   "value": "2017-07-17",
+   "quote": "by the Company or Parent if the Closing does not occur on or before July 17, 2017 (the “ Outside Date ”)"
+  },
+  "note": "Three choices: 3.7222 Noble shares, $138.39 cash, or a mix of $34.75 cash plus 2.7874 shares, prorated to 75% stock / 25% cash overall. The stated one-day premium, 30.1%, is over the January 12, 2017 close ($106.40), not over the January 13 close ($103.98) that was the last before the announcement; no premium over that close is stated, so premium_percent is null."
+ },
+ "1606657": {
+  "company": "BUSINESS DEVELOPMENT Corp OF AMERICA II",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": null,
+   "quote": null
+  },
+  "outside_date": {
+   "value": null,
+   "quote": null
+  },
+  "note": "Plan of liquidation and dissolution, not an acquisition: the company sells its debt investments and pays holders $9.00 per share (plus up to $1.00 of fees reimbursed by the adviser) by June 30, 2016. No buyer and no merger agreement."
+ },
+ "855874": {
+  "company": "COMMUNITY FINANCIAL CORP /MD/",
+  "is_target": {
+   "value": true,
+   "quote": "TCFC will be merged with and into SHBI (the “merger”), with SHBI as the surviving entity"
+  },
+  "consideration": {
+   "value": "stock",
+   "quote": "TCFC shareholders will receive 2.3287 shares of SHBI common stock for each share of TCFC common stock (the “exchange ratio”) they own"
+  },
+  "cash_per_share": {
+   "value": 0,
+   "quote": "TCFC shareholders will receive 2.3287 shares of SHBI common stock for each share of TCFC common stock (the “exchange ratio”) they own"
+  },
+  "stock_ratio": {
+   "value": 2.3287,
+   "quote": "TCFC shareholders will receive 2.3287 shares of SHBI common stock for each share of TCFC common stock (the “exchange ratio”) they own"
+  },
+  "stock_issuer": {
+   "value": "acquirer",
+   "quote": "TCFC shareholders will receive 2.3287 shares of SHBI common stock for each share of TCFC common stock (the “exchange ratio”) they own"
+  },
+  "price_before_announcement": {
+   "value": 39.66,
+   "quote": "At December 13, 2022 $ 19.20 $ 39.66 $ 44.71"
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": 12.7,
+   "quote": "$44.71 for each share of TCFC common stock represented a 12.7% premium over the closing price of TCFC common stock on December 13, 2022"
+  },
+  "recent_price": {
+   "value": 26.82,
+   "quote": "At May 2, 2023 $ 11.69 $ 26.82 $ 27.22"
+  },
+  "recent_price_date": {
+   "value": "2023-05-02",
+   "quote": "At May 2, 2023 $ 11.69 $ 26.82 $ 27.22"
+  },
+  "acquirer_recent_price": {
+   "value": 11.69,
+   "quote": "At May 2, 2023 $ 11.69 $ 26.82 $ 27.22"
+  },
+  "signed_date": {
+   "value": "2022-12-14",
+   "quote": "AGREEMENT AND PLAN OF MERGER , dated as of December 14, 2022"
+  },
+  "outside_date": {
+   "value": "2023-12-31",
+   "quote": "in the event the Merger is not consummated by December 31, 2023 (the “ Outside Date ”)"
+  },
+  "note": "Joint proxy; the filer is the target and Shore Bancshares (SHBI) is the buyer. In the price table the columns are SHBI, TCFC, then the implied value per TCFC share. Piper Sandler's 13.8% premium is as of December 12, 2022."
+ },
+ "22701": {
+  "company": "COMMUNICATIONS SYSTEMS INC",
+  "is_target": {
+   "value": null,
+   "quote": null
+  },
+  "consideration": {
+   "value": null,
+   "quote": null
+  },
+  "cash_per_share": {
+   "value": null,
+   "quote": null
+  },
+  "stock_ratio": {
+   "value": null,
+   "quote": null
+  },
+  "stock_issuer": {
+   "value": null,
+   "quote": null
+  },
+  "price_before_announcement": {
+   "value": null,
+   "quote": null
+  },
+  "unaffected_price": {
+   "value": null,
+   "quote": null
+  },
+  "premium_percent": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "recent_price_date": {
+   "value": null,
+   "quote": null
+  },
+  "acquirer_recent_price": {
+   "value": null,
+   "quote": null
+  },
+  "signed_date": {
+   "value": "2021-04-28",
+   "quote": "pursuant to a securities purchase agreement dated as of April 28, 2021"
+  },
+  "outside_date": {
+   "value": "2021-08-31",
+   "quote": "by either Purchaser or Seller if the Contemplated Transactions shall not have been consummated by August 31, 2021 (the “ Outside Date ”)"
+  },
+  "note": "Not a sale of the company: the vote is on selling two subsidiaries (the Electronics & Software segment) to Lantronix, up to about $32.0 million in cash paid to the company. Holders keep their shares; a $3.50 per share dividend is expected but is not merger consideration. signed_date and outside_date are for that sale agreement; the outside date can be extended 30 days in some cases. A separate merger with Pineapple Energy, announced March 2, 2021, is not being voted on here."
+ }
+}

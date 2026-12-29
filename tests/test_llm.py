@@ -40,3 +40,12 @@ def test_the_real_call_has_no_tools_no_stray_key_and_a_short_command(monkeypatch
     assert seen["cmd"][seen["cmd"].index("--tools") + 1] == "" and "--strict-mcp-config" in seen["cmd"]
     assert "ANTHROPIC_API_KEY" not in seen["env"]
     assert len(seen["input"]) == 100_000 and len(" ".join(seen["cmd"])) < 2_000  # Windows' command limit
+
+
+def test_a_broken_answer_is_not_replaced_by_a_list_inside_it():
+    with pytest.raises(llm.LLMError):
+        llm.extract_json('{"approvals": ["HSR", "EU"], "price": 1.0.0}')
+    assert llm.extract_json('{"quote": "two\nlines", "votes": ["target"]}') == {
+        "quote": "two\nlines",
+        "votes": ["target"],
+    }

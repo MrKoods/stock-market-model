@@ -10,13 +10,19 @@ TEXT = (
 )
 GOOD = {
     "is_target": True, "consideration": "cash", "cash_per_share": 36.0, "stock_ratio": 0, "stock_issuer": None,
-    "acquirer_ticker": None, "unaffected_price": 26.1, "outside_date": "2027-09-30", "announce_date": "2026-11-02",
+    "acquirer_ticker": None, "price_before_announcement": 26.1, "unaffected_price": None, "premium_percent": None,
+    "outside_date": "2027-09-30", "signed_date": "2026-11-02",
+    "quotes": {
+        "cash_per_share": "The Merger Consideration is $36.00 in cash per share.",
+        "before": "last trading day before the announcement was $26.10",
+        "outside_date": "The Outside Date is September 30, 2027.",
+    },
 }  # fmt: skip
 
 
 def answers(*readings):
     it = iter(readings)
-    return lambda prompt, model, timeout: {"result": json.dumps(next(it))}
+    return lambda prompt, model, timeout: {"result": json.dumps(next(it, {}))}
 
 
 def test_agreeing_readings_found_in_the_text_are_verified():
@@ -28,12 +34,14 @@ def test_agreeing_readings_found_in_the_text_are_verified():
     "a,b,why",
     [
         ({}, {"cash_per_share": 35.0}, "disagree"),
-        ({}, {"acquirer_ticker": "EQH"}, "acquirer_ticker"),
+        ({}, {"stock_issuer": "acquirer"}, "stock_issuer"),
         ({"cash_per_share": 37.0}, {"cash_per_share": 37.0}, "not in the filing"),
         ({"is_target": False}, {"is_target": False}, "not the company being bought"),
         # Both finding nothing used to pass as agreement, and code then made up a deadline.
         ({"outside_date": None}, {"outside_date": None}, "no deadline"),
-        ({"unaffected_price": None}, {"unaffected_price": None}, "no pre-deal price"),
+        ({"price_before_announcement": None}, {"price_before_announcement": None}, "no pre-deal price"),
+        # One reader saw a leak and the other did not (the Penumbra mistake).
+        ({}, {"unaffected_price": 24.0}, "pre-deal price"),
         ({"consideration": "mixed"}, {"consideration": "mixed"}, "unknown kind"),
     ],
 )
@@ -94,3 +102,89 @@ def test_a_number_may_be_written_with_extra_zeros_but_not_rounded():
     assert reader.appears(1.0, "converted into 1.0000 share of New Parent")
     assert not reader.appears(36.4, "at least 36 days")
     assert not reader.appears(0.9512, "$0.95 in cash")
+
+
+def test_a_fact_needs_an_exact_quote_that_contains_it():
+    wrong = GOOD | {
+        "quotes": GOOD["quotes"] | {"outside_date": "The Merger Consideration is $36.00 in cash per share."}
+    }
+    invented = GOOD | {"quotes": GOOD["quotes"] | {"outside_date": "The deadline shall be September 30, 2027."}}
+    r = reader.read("ABC", "DEFM14A", TEXT, runner=answers(wrong, invented))
+    assert r["problems"] == ["outside_date: no exact quote backs it"]
+    r = reader.read("ABC", "DEFM14A", TEXT, runner=answers(wrong, GOOD))  # one good quote is enough
+    assert r["status"] == "verified" and r["sources"]["outside_date"] == GOOD["quotes"]["outside_date"]
+
+
+@pytest.mark.parametrize("quotes", [None, "text", {"outside_date": 5}])
+def test_malformed_quotes_are_disputed_not_a_crash(quotes):
+    bad = GOOD | {"quotes": quotes}
+    assert reader.read("ABC", "DEFM14A", TEXT, runner=answers(bad, bad))["status"] == "disputed"
+
+
+def test_a_stated_premium_is_enough_for_a_cash_deal():
+    text = TEXT.replace("$26.10", "a premium of approximately 47.1% to that close")
+    quotes = GOOD["quotes"] | {"before": "a premium of approximately 47.1% to that close"}
+    says = GOOD | {"price_before_announcement": None, "premium_percent": 47.1, "quotes": quotes}
+    r = reader.read("ABC", "DEFM14A", text, runner=answers(says, says))
+    assert r["status"] == "verified"
+
+
+def test_prices_printed_in_the_filing_are_kept_only_when_both_agree():
+    text = TEXT + " On December 1, 2026, the latest practicable date, the stock closed at $34.90."
+    seen = GOOD | {"recent_price": 34.9, "recent_price_date": "2026-12-01"}
+    assert reader.read("A", "DEFM14A", text, runner=answers(seen, seen))["snapshot"]["price"] == 34.9
+    r = reader.read("A", "DEFM14A", text, runner=answers(seen, GOOD))
+    assert r["snapshot"] is None and r["status"] == "verified"
+
+
+def test_excerpt_never_grows_past_its_limit_and_never_repeats():
+    text = "x" * 50_000 + " closing price was $12.34 on the last trading day before " * 5_000
+    assert len(reader.excerpt(text)) <= reader.MAX_CHARS
+
+
+def test_a_premium_over_an_average_price_is_not_accepted():
+    # iRobot: "25% to the 30-day volume weighted average closing price". Both models took it for a one-day premium.
+    quote = "a premium of approximately 25% to the 30-day volume weighted average closing price"
+    says = GOOD | {
+        "price_before_announcement": None,
+        "premium_percent": 25,
+        "quotes": GOOD["quotes"] | {"before": quote},
+    }
+    r = reader.read("IRBT", "DEFM14A", TEXT + quote, runner=answers(says, says))
+    assert r["problems"] == ["before: no exact quote backs it"]
+
+
+def test_a_price_worked_out_from_a_stated_premium_is_backed_by_that_quote():
+    quote = "a premium of 44% to the closing price on June 8, 2026, the last trading day before media reports"
+    text = TEXT + " The offer of $36.00 is " + quote
+    says = GOOD | {"unaffected_price": 25.0, "quotes": GOOD["quotes"] | {"before": quote}}
+    assert reader.read("P", "DEFM14A", text, runner=answers(says, says))["status"] == "verified"
+    wrong = says | {"unaffected_price": 26.1}
+    assert reader.read("P", "DEFM14A", text, runner=answers(wrong, wrong))["status"] == "disputed"
+
+
+def test_a_ratio_of_one_may_be_spelled_out():
+    assert reader.appears(1, "one share of NYCB common stock")
+    assert not reader.appears(1, "one of the reasons")
+
+
+def test_excerpt_finds_a_deadline_written_with_a_clock_time():
+    line = "if the merger has not been consummated by 11:59 p.m. Eastern Time on April 4, 2027, either side may end it"
+    assert "April 4, 2027" in reader.excerpt("x " * 50_000 + line + " y" * 50_000)
+
+
+def test_excerpt_finds_the_side_by_side_price_table():
+    table = (
+        "prices on August 9, 2017, the last trading day before public announcement, and October 13, 2017, the latest "
+        "practicable trading day. High Low Close August 9, 2017 $ 33.91 $ 33.52 $ 33.62"
+    )
+    assert "33.62" in reader.excerpt("x " * 50_000 + table + " y" * 50_000)
+
+
+def test_a_third_model_settles_a_dispute_only_by_agreeing_in_full():
+    slip = GOOD | {"outside_date": "2027-03-31"}
+    r = reader.read("ABC", "DEFM14A", TEXT, runner=answers(GOOD, slip, GOOD))
+    assert r["status"] == "verified" and r["models"] == ["opus", "sonnet"]
+    other = GOOD | {"outside_date": "2028-01-01"}
+    r = reader.read("ABC", "DEFM14A", TEXT, runner=answers(GOOD, slip, other))
+    assert r["status"] == "disputed" and len(r["answers"]) == 3

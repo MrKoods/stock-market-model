@@ -33,10 +33,11 @@ def wrong_fields(reading: dict[str, Any], truth: dict[str, Any]) -> list[str]:
 
 def one(case: dict[str, Any], runner: llm.Runner | None = None) -> dict[str, Any]:
     r = reader.read(case["filer"], "PREM14A", case["text"], runner=runner)
-    wrong = {m: wrong_fields(r[k], case["truth"]) for m, k in zip(r["models"], ("terms", "check"), strict=True)}
+    wrong = {config.MODELS[t]: wrong_fields(a, case["truth"]) for t, a in r["answers"].items()}
     must_dispute = case.get("must_dispute") or not case["truth"]["is_target"]
+    accepted_wrong = r["status"] == "verified" and bool(wrong_fields(r["terms"], case["truth"]) or must_dispute)
     return {"case": case["name"], "status": r["status"], "wrong": wrong, "problems": r["problems"],
-            "wrong_but_verified": r["status"] == "verified" and (any(wrong.values()) or bool(must_dispute)),
+            "wrong_but_verified": accepted_wrong,
             "false_alarm": r["status"] == "disputed" and not any(wrong.values()) and not must_dispute}  # fmt: skip
 
 
@@ -46,7 +47,7 @@ def run(runner: llm.Runner | None = None) -> dict[str, Any]:
     else:
         with ThreadPoolExecutor(3) as pool:
             rows = list(pool.map(one, CASES))
-    models = list(config.MODELS.values())
+    models = [config.MODELS["read"], config.MODELS["check"]]
     return {
         "date": str(date.today()), "reader": reader.VERSION, "cases": len(rows),
         "fully_right": {m: sum(not r["wrong"][m] for r in rows) for m in models},
