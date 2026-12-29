@@ -188,3 +188,13 @@ def test_a_third_model_settles_a_dispute_only_by_agreeing_in_full():
     other = GOOD | {"outside_date": "2028-01-01"}
     r = reader.read("ABC", "DEFM14A", TEXT, runner=answers(GOOD, slip, other))
     assert r["status"] == "disputed" and len(r["answers"]) == 3
+
+
+def test_a_ratio_that_moves_with_the_share_price_is_refused():
+    text = TEXT + " Each share becomes 0.794 shares of Buyer if the average Buyer price is at or above $17.00."
+    quotes = GOOD["quotes"] | {"stock_ratio": "Each share becomes 0.794 shares of Buyer"}
+    deal = {"consideration": "stock", "cash_per_share": 0, "stock_ratio": 0.794, "stock_issuer": "acquirer"}
+    fixed = GOOD | deal | {"quotes": quotes, "ratio_moves": False}
+    assert reader.read("G", "DEFM14A", text, runner=answers(fixed, fixed))["status"] == "verified"
+    r = reader.read("G", "DEFM14A", text, runner=answers(fixed, fixed | {"ratio_moves": True}))
+    assert r["status"] == "disputed" and "moves" in r["problems"][0]

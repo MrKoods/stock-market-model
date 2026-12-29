@@ -6,8 +6,8 @@ judgment: investigating an odd deal, the weekly review and suggesting improvemen
 | Step | File | What it guards against |
 |---|---|---|
 | Find the filing | `sec.py` | Using a news story instead of the source |
-| Read it twice | `reader.py`, `llm.py` | One model's slip. Two different models get the same question |
-| Check the readings | `reader.py` | Invented numbers. Key numbers must be in the text word for word, and "both found nothing" is a dispute |
+| Read it twice | `reader.py`, `llm.py` | One model's slip. Two different models get the same question, and a third settles disputes |
+| Check the readings | `reader.py` | Invented numbers. An exact quote must back each key fact, and "both found nothing" is a dispute |
 | Get prices | `prices.py` | |
 | Work out the market's odds | `pricing.py` | Wrong math. There is one formula per kind of deal, and anything else is refused |
 | Record | `ledger.py` | Quiet edits, late forecasts and repeats |

@@ -14,11 +14,11 @@ only**.
 |---|---|
 | Reading filings, cross-checking them, working out the market's odds | Works |
 | Tamper-evident forecast record, cost tracking, read-only MCP server | Works |
-| Accuracy measured on real filings | Next. Today's evals use short made-up filings |
+| Accuracy on 70 real, unseen filings | [Measured](docs/accuracy.md): of 33 readings it accepted, 27 (82%) had every fact right. It refused the rest |
 | Our own odds, tested on about 20 years of past deals | Not built. **There is no evidence yet that it beats the market** |
 | Live alerts with phone approval, public demo | Planned |
 
-New forecasts are off until the reader is measured on real filings and the past-deals test is done.
+New forecasts are off until the past-deals test is done.
 
 ## Try it (no keys, no AI account)
 
@@ -47,9 +47,11 @@ The demo replays saved AI answers about a real filing, then runs the real checks
 flowchart LR
     F[Merger filing<br/>from the SEC] --> A[Model A reads it]
     F --> B[Model B reads it]
-    A --> C{Code checks:<br/>do they agree?<br/>is every key number<br/>in the text?}
+    A --> C{Code checks:<br/>do they agree?<br/>does an exact quote<br/>back each key fact?}
     B --> C
-    C -- no --> D[Disputed:<br/>kept with reasons,<br/>never used]
+    C -- no --> T{Does a third,<br/>stronger model agree<br/>in full with one of them?}
+    T -- no --> D[Disputed:<br/>kept with reasons,<br/>never used]
+    T -- yes --> P
     C -- yes --> P{Can this kind of<br/>deal be priced?}
     P -- no --> R[Refused, with the reason]
     P -- yes --> M[The market's odds]
@@ -65,11 +67,13 @@ flowchart LR
 | | What it covers | Run it |
 |---|---|---|
 | Code tests | Deal math, checks, record, grading. No network, no AI calls | `pytest` |
+| Real-filing test | 70 filings from 2005 to 2026, scored against an answer key with quotes | `python evals/real/score.py` |
 | AI evals | 10 made-up filings with known answers, 8 of them traps, including instructions hidden in the text | `python evals/run.py` |
 
-Latest eval run ([results](evals/results.json)): both models read all 10 correctly, and no wrong reading was accepted.
-Made-up filings are easier than real ones, so treat that as the minimum. On real filings the reader has made at least
-one mistake that both models agreed on ([mistake 2](docs/mistakes.md)).
+On the made-up filings ([results](evals/results.json)), both models read all 10 correctly. Real filings are harder. There,
+the usual mistakes are a pre-deal price from one day too early and a share ratio that isn't really fixed. The
+[accuracy report](docs/accuracy.md) lists every one. The answer key was written by a stronger AI model and hasn't been
+checked by a person yet.
 
 ## How this project came about
 
@@ -90,6 +94,7 @@ carried over unchanged, mistakes included.
 | [`docs/design.md`](docs/design.md) | How the parts fit together and what each guards against |
 | [`docs/decisions.md`](docs/decisions.md) | Why it is built this way |
 | [`docs/mistakes.md`](docs/mistakes.md) | What went wrong and what changed |
+| [`docs/accuracy.md`](docs/accuracy.md) | The real-filing test, mistake by mistake |
 | [`docs/pilot.md`](docs/pilot.md) | First test on 58 old filings |
 | [`.claude/skills/`](.claude/skills) | The AI agent's three jobs |
 | [`records` branch](../../tree/records) | The forecast record |

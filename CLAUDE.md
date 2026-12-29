@@ -14,7 +14,7 @@ Read README.md for the goal and docs/design.md for how the parts fit.
 
 ## Always
 - Work on a branch and open a pull request. Checks must pass.
-- For a change to `reader.py`, `llm.py` or the models: run `python evals/run.py` and put before and after in the pull
+- For a change to `reader.py`, `llm.py` or the models: run `python evals/run.py` and `python evals/real/score.py`, and put before and after in the pull
   request. Bump `reader.VERSION` when the prompt or the checks change.
 - Add a test for every bug.
 - Say "not measured" when it isn't. Never call a result an edge before the past-deals test has passed.

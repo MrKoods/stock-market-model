@@ -2938,12 +2938,12 @@
    "quote": "August 10, 2007, the last full trading day before the public announcement of the proposed merger, and September 10, 2007, the latest practicable date before the printing of this proxy statement: August 10, 2007 $ 2.10 September 10, 2007 $ 2.26"
   },
   "unaffected_price": {
-   "value": null,
-   "quote": null
+   "value": 1.5,
+   "quote": "a 56.6% premium over the closing price of our common stock on June 26, 2007"
   },
   "premium_percent": {
-   "value": 11.9,
-   "quote": "represents a premium of 11.9% over the closing price of our common stock on August 10, 2007 (the last trading day before the public announcement of the merger)"
+   "value": 56.6,
+   "quote": "a 56.6% premium over the closing price of our common stock on June 26, 2007"
   },
   "recent_price": {
    "value": 2.26,
@@ -2965,7 +2965,7 @@
    "value": "2008-02-13",
    "quote": "if the Merger shall not have been consummated by February 13, 2008 (the “Outside Date"
   },
-  "note": "A public proposal came first: on June 27, 2007 a Schedule 13D/A disclosed Gedda Holding's $2.50 offer and Gensym confirmed a strategic review. The filing gives a 56.6% premium over the June 26, 2007 close but never states that close in dollars, so unaffected_price is null and premium_percent is the stated 11.9% over the August 10, 2007 close in price_before_announcement. Stock trades on the Pink Sheets."
+  "note": "A public proposal came first: on June 27, 2007 a Schedule 13D/A disclosed Gedda Holding's $2.50 offer and Gensym confirmed a strategic review. The filing gives a 56.6% premium over the June 26, 2007 close but never states that close in dollars, so unaffected_price is null and premium_percent is the stated 11.9% over the August 10, 2007 close in price_before_announcement. Stock trades on the Pink Sheets. CHANGED after the second, blind labeler: a public proposal came first, so the price before it counts. $1.50 is worked out: $2.35 / 1.566."
  },
  "1285551": {
   "company": "CLEARWIRE CORP",

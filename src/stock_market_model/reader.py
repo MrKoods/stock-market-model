@@ -14,7 +14,7 @@ from typing import Any
 from . import config, llm
 from .pricing import KINDS, before_price, number
 
-VERSION = "reader-v5"
+VERSION = "reader-v5.1"
 HEAD_CHARS = 40_000
 MAX_CHARS = 110_000
 
@@ -33,6 +33,10 @@ FIELDS = {
         "cash choice)"
     ),
     "stock_ratio": "shares received per target share (number, 0 if none; for an election, the stock choice)",
+    "ratio_moves": (
+        "true if the number of shares per target share changes with a share price (a collar, a floating ratio, or a "
+        "fixed dollar value paid in stock). false if the ratio is fixed. null if no stock"
+    ),
     "cash_fraction": "election only: share of target stock converted to cash after proration, 0-1, else null",
     "stock_issuer": (
         "whose shares are received: 'acquirer' (the buyer's existing listed stock) | 'new_parent' (a new holding "
@@ -97,6 +101,7 @@ PASSAGES = (
     (rf"clos(?:ing|ed)[^$]{{0,60}}price[^$]{{0,250}}{_MONEY}", 5, 300, 500),
     (r"(?:latest|most recent|last) practicable (?:trading )?da(?:te|y)[^.]{0,300}\$", 3, 500, 600),
     (r"proration|prorated", 3, 400, 900),
+    (r"\bcollar\b|floating exchange ratio|volume[- ]weighted[^.]{0,200}(?:greater|less) than", 2, 400, 700),
     (r"exchange ratio[^.]{0,120}\d\.\d", 3, 400, 500),
     (r"termination fee[^.]{0,200}\$", 3, 300, 500),
     (r"HSR Act|CFIUS|financing condition", 3, 200, 600),
@@ -220,6 +225,8 @@ def problems(a: dict[str, Any], b: dict[str, Any], text: str) -> list[str]:
         out.append(f"unknown kind of deal: {a.get('consideration')!r}")
     if not (number(a.get("cash_per_share")) or number(a.get("stock_ratio"))):
         out.append("no offer price found")
+    if number(a.get("stock_ratio")) and (a.get("ratio_moves") is True or b.get("ratio_moves") is True):
+        out.append("the share ratio moves with a share price, so one number can't value the offer")
     if a.get("is_target") is not True:
         out.append("the filer is not the company being bought")
     if not out:
