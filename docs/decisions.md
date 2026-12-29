@@ -19,6 +19,7 @@ Newest last. A changed decision gets a new entry, not an edit.
 | 13 | 2026-12-28 | No hidden reasoning when reading | It tripled the cost and changed almost no answers on nine filings | |
 | 14 | 2026-12-29 | A deal past its deadline is not graded as broken | Deadlines are often extended. An earlier version graded it broken after 60 days | A person has to look |
 | 15 | 2026-12-29 | n8n carries alerts and answers, and decides nothing | The rules stay in tested code. A phone message can't do more than answer one waiting question | One more program to run, so it is optional |
+| 16 | 2026-12-29 | An ended deal is graded broken only after 120 days, and only if no new merger agreement was signed | On 150 past deals the rule had never seen, 65 of 66 clear calls were right. The miss was Monmouth, which got a better deal within three months | Slower grades. On the same 150, 94 now go to a person and none of the 56 clear calls is wrong, but those deals are no longer unseen |
 
 **Closest published work:** Jajal et al., [Global Merger-Arbitrage Forecasting with Language
 Models](https://arxiv.org/abs/2607.09921) (July 2026), report that their system beat corrected market odds on more than

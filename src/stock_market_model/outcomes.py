@@ -14,6 +14,7 @@ from datetime import date, timedelta
 from .sec import Filing
 
 GRACE_DAYS = 60
+WAIT_DAYS = 120  # after a deal ends, for a better one to appear
 _SKIP = {
     "the", "inc", "corp", "corporation", "company", "co", "llc", "ltd", "plc", "holdings", "holding", "group",
     "parent", "new", "u.s.a", "usa",
@@ -36,6 +37,7 @@ _CLOSED = re.compile(
     rf"|(completed|consummated) its merger with"
 )  # fmt: skip
 _ENDED = re.compile(r"terminat\w*[^.]{0,120}merger agreement|merger agreement[^.]{0,120}terminat")
+_SIGNED = re.compile(r"entered into an? (\w+ ){0,4}(agreement and plan of|merger agreement)")
 _RIVAL = re.compile(r"superior (proposal|offer)|unsolicited|new merger agreement|higher (offer|price)")
 
 
@@ -78,6 +80,18 @@ def outcome(
     for f in ended:
         if "1.01" in f.items.split(",") or _RIVAL.search(_plain(text_of(f.url))):
             return None, f"a person should check: the deal ended, perhaps for a better one ({f.url})"
+        later = [
+            x for x in after
+            if x.filed > f.filed and (x.form.startswith("DEFM14")
+                                      or ("1.01" in x.items.split(",") and _SIGNED.search(_plain(text_of(x.url)))))
+        ]  # fmt: skip
+        if later:
+            return (
+                None,
+                f"a person should check: the deal ended, then came {later[0].form} of {later[0].filed} ({f.url})",
+            )
+        if today <= f.filed + timedelta(days=WAIT_DAYS):
+            return None, f"ended on {f.filed}: waiting {WAIT_DAYS} days in case a better deal follows"
         return 0, f"ended: 8-K of {f.filed} names the buyer ({f.url})"
     if closed:
         return 1, f"closed: 8-K of {closed[0].filed} names the buyer ({closed[0].url})"

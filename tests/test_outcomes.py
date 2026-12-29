@@ -15,7 +15,20 @@ def outcome(items, text, form="8-K", today=date(2027, 3, 2)):
 
 def test_a_filing_about_this_deal_decides_it():
     assert outcome("2.01,9.01", "On March 1, Brink\u2019s completed the previously announced merger.")[0] == 1
-    assert outcome("1.02", "ABC and Brink's agreed to terminate the Merger Agreement.")[0] == 0
+    ended = "ABC and Brink's agreed to terminate the Merger Agreement."
+    assert outcome("1.02", ended, today=date(2027, 8, 1))[0] == 0
+    # Monmouth's first deal ended in August 2021. A better one was signed that November.
+    assert outcome("1.02", ended)[1].startswith("ended on")
+
+
+def test_a_new_agreement_after_a_deal_ended_goes_to_a_person():
+    days = ((date(2027, 3, 1), "1.02"), (date(2027, 5, 1), "1.01"))
+    filings = [Filing("ABC", 1, "8-K", day, items, "https://www.sec.gov/x") for day, items in days]
+    text = "ABC and Brink's agreed to terminate the Merger Agreement. ABC entered into an Agreement and Plan of Merger."
+    result, why = outcomes.outcome(
+        filings, "Brink's", date(2027, 1, 1), date(2027, 9, 1), date(2027, 12, 1), lambda url: text
+    )
+    assert result is None and "a person should check" in why
 
 
 @pytest.mark.parametrize(
