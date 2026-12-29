@@ -19,3 +19,11 @@ def last_close(ticker: str) -> float | None:
         return None
     closes = bars["Close"].dropna()
     return float(closes.iloc[-1]) if len(closes) else None
+
+
+def bill_rate() -> float:
+    """The 13-week Treasury bill rate, as a share (0.04 = 4% a year)."""
+    rate = last_close("^IRX")
+    if rate is None or not 0 <= rate < 25:
+        raise RuntimeError("no Treasury bill rate")
+    return rate / 100

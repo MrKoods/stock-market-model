@@ -1,14 +1,15 @@
-"""Command line: `smm demo`, `smm deal TICKER`, `smm record`, `smm costs`, `smm mcp`, `smm import-old FILE`."""
+"""Command line. `smm --help` lists the commands."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import config, ledger, mcp_server, pipeline, pricing, trace
+from . import config, daily, ledger, mcp_server, pipeline, pricing, trace
 
 
 def demo() -> dict[str, Any]:
@@ -56,6 +57,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("mcp", help="run the read-only tool server")
     old = sub.add_parser("import-old", help="copy in the old project's forecasts, unchanged")
     old.add_argument("csv", type=Path)
+    run = sub.add_parser("run", help="the daily run: new filings, forecasts, suggestions, grading")
+    run.add_argument("--publish", action="store_true", help="then send the record to its branch")
+    sub.add_parser("waiting", help="paper trades waiting for a yes or no")
+    say = sub.add_parser("answer", help="say yes or no to a suggested paper trade")
+    say.add_argument("id")
+    say.add_argument("reply", choices=["yes", "no"])
     args = parser.parse_args(argv)
     try:
         if args.command == "demo":
@@ -71,6 +78,20 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(trace.summary(), indent=1))
         elif args.command == "mcp":
             mcp_server.build().run("stdio")
+        elif args.command == "run":
+            report = daily.run(date.today())
+            print(json.dumps(report, indent=1))
+            sent = daily.publish() if args.publish else "sent"
+            print(f"record: {sent}")
+            return 0 if report["record"] == "intact" and sent == "sent" else 1
+        elif args.command == "waiting":
+            print(
+                json.dumps(
+                    [s for s in daily.load("suggestions.json", {}).values() if s["answer"] == "waiting"], indent=1
+                )
+            )
+        elif args.command == "answer":
+            print(daily.answer(args.id, args.reply == "yes", date.today()))
         elif args.command == "import-old":
             print(f"{ledger.import_old(args.csv)} entries added")
     except (LookupError, RuntimeError, pricing.Refused, ledger.LedgerError) as e:

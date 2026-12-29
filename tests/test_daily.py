@@ -1,0 +1,119 @@
+"""The daily run with every outside service replaced: no network and no AI."""
+
+from datetime import date, timedelta
+
+import numpy as np
+import pytest
+
+from stock_market_model import daily, ledger, llm, odds, prices, sec, trade
+from stock_market_model.sec import Filing
+
+TODAY = date(2027, 1, 4)
+TERMS = {
+    "is_target": True, "consideration": "cash", "cash_per_share": 50, "stock_ratio": 0, "price_before_announcement": 40,
+    "outside_date": "2027-07-01", "acquirer_name": "Birch Holdings", "financing_condition": False,
+}  # fmt: skip
+
+
+def flat(n, constant, slope):
+    weights = np.zeros(n + 1)
+    weights[0], weights[1] = constant, slope
+    return odds.Model(np.zeros(n), np.ones(n), weights, 1.0)
+
+
+@pytest.fixture
+def world(monkeypatch):
+    """One new filing. The stock trades at 48 against a 50 offer, and our odds are above the market's."""
+    filing = Filing("ABC", 1, "DEFM14A", TODAY, "", "https://www.sec.gov/Archives/edgar/data/1/0001-27-000001.txt")
+    monkeypatch.setattr(sec, "new_filings", lambda form, after, until: [filing])
+    monkeypatch.setattr(sec, "get", lambda url: type("R", (), {"content": b"text"})())
+    monkeypatch.setattr(sec, "filings", lambda t: [])
+    monkeypatch.setattr(prices, "last_close", lambda t: 48.0)
+    monkeypatch.setattr(
+        daily.pipeline.reader, "read",
+        lambda *a, **k: {"status": "verified", "problems": [], "terms": TERMS, "check": TERMS, "sources": {}},
+    )  # fmt: skip
+    (daily.config.root() / "data").mkdir(exist_ok=True)
+    odds.store("test-model", flat(1, 0, 1), flat(len(odds.FACTS), 2, 1))
+
+
+def go(day=TODAY):
+    return daily.run(day, bill_rate=lambda: 0.04)
+
+
+def test_a_new_deal_is_read_forecast_and_suggested_once(world):
+    first = go()
+    assert first["new"] == 1 and first["record"] == "intact" and len(first["waiting"]) == 1
+    again = go()
+    assert again["new"] == 0 and len(ledger.forecasts()) == 1 and len(again["waiting"]) == 1
+
+
+def test_without_a_fitted_model_nothing_is_forecast(world):
+    (daily.config.root() / "data" / "odds_model.json").unlink()
+    assert go()["waiting"] == [] and ledger.forecasts() == []
+
+
+def test_yes_records_one_paper_trade_and_no_order(world):
+    key = go()["waiting"][0]["id"]
+    assert daily.answer(key, True, TODAY) == "yes"
+    assert ledger.forecasts()[0]["paper_trade"]["price"] == 48.0 and ledger.verify() == []
+    with pytest.raises(LookupError):
+        daily.answer(key, True, TODAY)
+
+
+def test_a_late_answer_does_not_trade(world):
+    key = go()["waiting"][0]["id"]
+    assert daily.answer(key, True, TODAY + timedelta(days=4)) == "expired"
+    assert "paper_trade" not in ledger.forecasts()[0]
+
+
+def test_a_failing_filing_is_tried_three_times_then_left(world, monkeypatch):
+    calls = []
+
+    def broken(*a, **k):
+        calls.append(1)
+        raise llm.LLMError("no answer")
+
+    monkeypatch.setattr(daily.pipeline.reader, "read", broken)
+    for _ in range(5):
+        report = go()
+    assert len(calls) == 3 and report["record"] == "intact"
+
+
+def test_a_finished_deal_is_graded(world, monkeypatch):
+    go()
+    eight_k = Filing("ABC", 1, "8-K", TODAY, "2.01,9.01", "https://www.sec.gov/x")
+    monkeypatch.setattr(sec, "filings", lambda t: [eight_k])
+    monkeypatch.setattr(sec, "text_of", lambda url: "Birch Holdings completed the previously announced merger.")
+    assert "graded 1" in go()["graded"][0] and ledger.forecasts()[0]["outcome"] == 1
+
+
+def test_a_vanished_ticker_is_not_taken_as_proof(world, monkeypatch):
+    go()
+
+    def gone(t):
+        raise LookupError(t)
+
+    monkeypatch.setattr(sec, "filings", gone)
+    assert "a person should check" in go()["graded"][0] and ledger.forecasts()[0]["status"] == "open"
+
+
+@pytest.mark.parametrize(
+    "change,why",
+    [
+        ({"kind": "stock"}, "not a cash deal"),
+        ({"p_ours": 0.8}, "no better"),
+        ({"price": 49.9}, "Treasury"),
+        ({}, ""),
+    ],
+)
+def test_the_trade_rule(change, why):
+    deal = {"kind": "cash", "price": 48.0, "offer": 50.0, "before": 40.0, "p_ours": 0.98, "p_market": 0.8}
+    idea = trade.weigh(**(deal | change), today=TODAY, deadline=date(2027, 7, 1), bill_rate=0.04)
+    assert why in idea.why and idea.suggested is (why == "")
+
+
+def test_a_paper_trade_needs_an_open_forecast():
+    with pytest.raises(ledger.LedgerError):
+        ledger.paper_trade("nope", {"price": 1})
+    assert ledger.read() == []
