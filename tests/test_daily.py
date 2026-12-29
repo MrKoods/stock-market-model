@@ -177,6 +177,17 @@ def test_an_old_price_is_never_used_for_a_later_forecast(world, monkeypatch):
     assert ledger.forecasts()[0]["p_market_raw"] == 0.9
 
 
+def test_a_price_from_earlier_the_same_day_is_fetched_again(world, monkeypatch):
+    model = daily.config.root() / "data" / "odds_model.json"
+    saved = model.read_text(encoding="utf-8")
+    model.unlink()
+    go()  # a morning run: priced, but no forecast
+    model.write_text(saved, encoding="utf-8")
+    monkeypatch.setattr(prices, "last_close", lambda t: 46.0)
+    go()
+    assert ledger.forecasts()[0]["p_market_raw"] == pytest.approx(0.6)
+
+
 def test_no_bill_rate_stops_forecasts_but_not_the_run(world):
     def down():
         raise RuntimeError("no Treasury bill rate")
