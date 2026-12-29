@@ -16,7 +16,7 @@ only**. [See the demo page](https://mrkoods.github.io/stock-market-model/).
 | Tamper-evident forecast record, cost tracking, read-only MCP server | Works |
 | Accuracy on 70 real, unseen filings | [Measured](docs/accuracy.md): of 33 readings it accepted, 27 (82%) had every fact right. It refused the rest |
 | Our own odds, tested on about 20 years of past deals | [Not enough data yet](docs/past-deals.md): 24 broken deals in the test years, and the rules ask for 30. The early sign is that our odds do **not** beat the market's |
-| Daily run: new filings, paper forecasts, grading | Works by hand. Not on a schedule yet |
+| Daily run: new filings, paper forecasts, grading | Works by hand. First forecasts published on December 29, 2026. Not on a schedule yet |
 | Yes/No alerts on the phone | [Built](docs/alerts.md), tested against a stand-in for Telegram |
 
 **There is no evidence that this beats the market.** The live paper forecasts are a test, not a claim.

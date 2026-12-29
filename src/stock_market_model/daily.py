@@ -71,13 +71,12 @@ def forecast_one(key: str, d: dict[str, Any], today: date, bill_rate: float) -> 
     if key in {f["id"] for f in ledger.forecasts()}:  # recorded, but the run stopped before noting it here
         d["forecast"] = True
         return None
-    if d.get("priced") != str(today):
-        # Never set old prices against today's date.
-        again = pipeline.priced(d["terms"], d["ticker"], prices.last_close)
-        if not again["market"]:
-            d["why"] = again["refused"]
-            return None
-        d.update(market=again["market"], priced=str(today))
+    # Always fetch the price again. One fetched earlier today, before the close, is yesterday's.
+    again = pipeline.priced(d["terms"], d["ticker"], prices.last_close)
+    if not again["market"]:
+        d["why"] = again["refused"]
+        return None
+    d.update(market=again["market"], priced=str(today))
     market, ours, m = models["market"], models["ours"], d["market"]
     deadline = date.fromisoformat(d["terms"]["outside_date"])
     if deadline <= today:

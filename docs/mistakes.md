@@ -51,3 +51,14 @@ half to 50 of 73 after these and other fixes.
 
 In two of the 70 test filings the number of shares depends on the buyer's stock price. Both models gave the headline
 number, and it was accepted. The form now asks whether the ratio moves, and refuses if it does.
+
+## 6. The first two published forecasts used the previous day's price (found and fixed 2026-12-29)
+
+A trial run before the market opened stored the December 28 closing prices and marked them as December 29. The published run
+after the close saw that date and didn't fetch new ones. With the right price, the market's corrected odds for Insmed would
+have been 96.55% instead of 96.58%, and those for Penske Automotive would not have changed. The deal facts were right,
+so both forecasts stand.
+
+**What changed:** the price is now always fetched again at the moment of the forecast.
+
+**Lesson:** the day a price was fetched is not the day it is from.
