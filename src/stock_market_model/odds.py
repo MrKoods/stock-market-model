@@ -6,6 +6,7 @@ every adjustment toward zero, so with little evidence the answer stays close to 
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -15,6 +16,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
+from . import config
 from .pricing import Refused, before_price, offer_value
 
 Array = npt.NDArray[np.float64]
@@ -111,3 +113,30 @@ def choose_and_fit(rows: Any, happened: Any, counts: Any, folds: int = 5, seed: 
             p[~inside] = fit(x[inside], y[inside], w[inside], penalty).predict(x[~inside])
         errors.append(np.average((p - y) ** 2, weights=w))
     return fit(x, y, w, PENALTIES[int(np.argmin(errors))])
+
+
+def _model_file() -> Any:
+    return config.root() / "data" / "odds_model.json"
+
+
+def store(name: str, market: Model, ours: Model) -> None:
+    def plain(m: Model) -> dict[str, Any]:
+        return {"mean": m.mean.tolist(), "scale": m.scale.tolist(), "weights": m.weights.tolist(), "penalty": m.penalty}
+
+    body = {"name": name, "facts": FACTS, "market": plain(market), "ours": plain(ours)}
+    _model_file().write_text(json.dumps(body, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def load() -> dict[str, Any] | None:
+    """The fitted odds, or None while there are none. Without them no forecast is made."""
+    path = _model_file()
+    if not path.exists():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if tuple(d["facts"]) != FACTS:
+        raise RuntimeError("the saved odds model was fitted on different facts")
+
+    def model(m: dict[str, Any]) -> Model:
+        return Model(np.array(m["mean"]), np.array(m["scale"]), np.array(m["weights"]), m["penalty"])
+
+    return {"name": d["name"], "market": model(d["market"]), "ours": model(d["ours"])}

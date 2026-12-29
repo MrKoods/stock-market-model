@@ -1,6 +1,6 @@
 """One deal, start to finish: read the filing, check it, work out the market's odds.
 
-Our own odds are not here yet. They come from a statistical model that has to earn its place on past deals first.
+Our own odds are added by `daily.py`.
 """
 
 from __future__ import annotations
@@ -23,17 +23,21 @@ def assess(
     result |= {"ticker": target_ticker, "market": None, "refused": ""}
     if result["status"] != "verified":
         return result | {"refused": "the two readings did not both check out"}
+    return result | priced(result["terms"], target_ticker, price_of)
+
+
+def priced(terms: dict[str, Any], target_ticker: str, price_of: prices.Prices) -> dict[str, Any]:
+    """The market's odds at today's prices, or why there are none."""
     price = price_of(target_ticker)
     if price is None:
-        return result | {"refused": "no price for the target"}
-    buyer = result["terms"].get("acquirer_ticker")
+        return {"market": None, "refused": "no price for the target"}
+    buyer = terms.get("acquirer_ticker")
     try:
-        needs_buyer = result["terms"]["consideration"] != "cash"
+        needs_buyer = terms["consideration"] != "cash"
         buyer_price = price_of(str(buyer)) if needs_buyer and buyer else None
-        result["market"] = pricing.market_odds(result["terms"], price, buyer_price)
+        return {"market": pricing.market_odds(terms, price, buyer_price), "refused": ""}
     except pricing.Refused as e:
-        result["refused"] = str(e)
-    return result
+        return {"market": None, "refused": str(e)}
 
 
 def assess_ticker(ticker: str) -> dict[str, Any]:

@@ -104,4 +104,4 @@ def market_odds(terms: Mapping[str, Any], price: float, buyer_price: float | Non
     if spread > MAX_SPREAD or odds < MIN_ODDS:
         raise Refused(f"held for review: gap {spread:.0%}, odds {odds:.0%}. Check the offer against the filing")
     return {"offer": round(offer, 4), "price": round(price, 4), "before": before,
-            "spread": round(spread, 4), "odds": round(odds, 4)}  # fmt: skip
+            "spread": round(spread, 4), "odds": round(odds, 4), "buyer_price": buyer_price or 0.0}  # fmt: skip

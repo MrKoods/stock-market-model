@@ -1,0 +1,210 @@
+"""The daily run: find new merger filings, read them, record forecasts, suggest paper trades, grade finished deals.
+
+Every step is safe to repeat. A filing that fails is tried again on the next run, at most three times.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from collections.abc import Callable
+from dataclasses import asdict
+from datetime import date, datetime, timedelta
+from typing import Any
+
+from . import config, ledger, odds, outcomes, pipeline, prices, sec, trade
+
+FORM = "DEFM14A"
+MAX_TRIES = 3
+ANSWER_DAYS = 3  # a suggestion nobody answers expires: the price has moved on
+
+
+def _file(name: str) -> Any:
+    return config.root() / "state" / name
+
+
+def load(name: str, empty: Any) -> Any:
+    path = _file(name)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else empty
+
+
+def save(name: str, data: Any) -> None:
+    path = _file(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_suffix(".part")  # a crash midway must not leave half a file
+    part.write_text(json.dumps(data, indent=1), encoding="utf-8")
+    part.replace(path)
+
+
+def find(today: date, deals: dict[str, Any], since: date) -> int:
+    """Add filings not seen before. Returns how many."""
+    new = 0
+    for f in sec.new_filings(FORM, since, today):
+        key = re.sub(r"\D", "", f.url.rsplit("/", 1)[-1])
+        if key not in deals:
+            deals[key] = {"ticker": f.ticker, "cik": f.cik, "filed": str(f.filed), "url": f.url, "status": "new",
+                          "tries": 0}  # fmt: skip
+            new += 1
+    return new
+
+
+def read_one(d: dict[str, Any], today: date) -> None:
+    if not d["ticker"]:
+        d.update(status="skipped", why="no US ticker")
+        return
+    r = sec.get(d["url"])
+    if r is None:
+        raise LookupError("the filing is gone")
+    text = sec.main_document(r.content.decode("utf-8", "replace"), FORM)
+    got = pipeline.assess(d["ticker"], FORM, text, prices.last_close, d["ticker"])
+    d.update(status=got["status"], why=got["refused"] or "; ".join(got["problems"]), terms=got["terms"],
+             sources=got["sources"], market=got["market"], buyer=got["terms"].get("acquirer_name"),
+             priced=str(today))  # fmt: skip
+
+
+def forecast_one(key: str, d: dict[str, Any], today: date, bill_rate: float) -> dict[str, Any] | None:
+    """Record our odds for a priced deal. Returns a paper-trade suggestion if there is one."""
+    models = odds.load()
+    if models is None or not d.get("market") or d.get("forecast"):
+        return None
+    if key in {f["id"] for f in ledger.forecasts()}:  # recorded, but the run stopped before noting it here
+        d["forecast"] = True
+        return None
+    if d.get("priced") != str(today):
+        # Never set old prices against today's date.
+        again = pipeline.priced(d["terms"], d["ticker"], prices.last_close)
+        if not again["market"]:
+            d["why"] = again["refused"]
+            return None
+        d.update(market=again["market"], priced=str(today))
+    market, ours, m = models["market"], models["ours"], d["market"]
+    deadline = date.fromisoformat(d["terms"]["outside_date"])
+    if deadline <= today:
+        d["why"] = "past its deadline"
+        return None
+    row = odds.facts(d["terms"], m["price"], m.get("buyer_price"), today)
+    p_market, p_ours = (min(0.999, max(0.001, float(p[0]))) for p in (market.predict([row[:1]]), ours.predict([row])))
+    ledger.add_forecast({
+        "id": key, "ticker": d["ticker"], "cik": d["cik"], "question": "holders get the agreed deal or better",
+        "p_model": round(p_ours, 4),
+        "p_market": round(p_market, 4), "p_market_raw": m["odds"], "event_utc": f"{deadline}T21:00:00Z",
+        "buyer": d["buyer"], "deadline": str(deadline), "filing": d["url"], "model": models["name"],
+    })  # fmt: skip
+    d["forecast"] = True
+    idea = trade.weigh(d["terms"]["consideration"], m["price"], m["offer"], m["before"], p_ours, p_market, today,
+                       deadline, bill_rate)  # fmt: skip
+    d["idea"] = asdict(idea)
+    if not idea.suggested:
+        return None
+    return {"id": key, "ticker": d["ticker"], "price": m["price"], "offer": m["offer"], "deadline": str(deadline),
+            "p_ours": round(p_ours, 3), "p_market": round(p_market, 3), "expected": idea.expected,
+            "hurdle": idea.hurdle, "filing": d["url"], "asked": str(today), "answer": "waiting"}  # fmt: skip
+
+
+def grade(today: date) -> list[str]:
+    """Close every open forecast whose deal has clearly ended. Unclear ones are listed for a person."""
+    notes = []
+    # The old project's rows don't name the buyer. These were read again with the current reader.
+    file = config.root() / "data" / "carried_over.json"
+    carried = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    for f in ledger.forecasts():
+        f = {**f, **carried.get(f["id"], {})}
+        if f["status"] != "open" or not f.get("buyer"):
+            continue
+        since = date.fromisoformat(f["made_utc"][:10])
+        try:
+            happened, why = outcomes.outcome(sec.filings(f["ticker"], f.get("cik")), f["buyer"], since,
+                                             date.fromisoformat(f["deadline"]), today, sec.text_of)  # fmt: skip
+        except LookupError:  # its ticker is gone, which is what happens when a deal closes, but that isn't proof
+            happened, why = None, "a person should check: the ticker no longer exists"
+        if happened is not None:
+            ledger.close(f["id"], happened, why)
+            notes.append(f"{f['ticker']}: graded {happened} ({why})")
+        elif "person" in why:
+            notes.append(f"{f['ticker']}: {why}")
+    return notes
+
+
+def answer(key: str, yes: bool, today: date) -> str:
+    """The owner's yes or no to a suggestion."""
+    asked = load("suggestions.json", {})
+    s = asked.get(key)
+    if s is None or s["answer"] != "waiting":
+        raise LookupError(f"no waiting suggestion {key}")
+    if (today - date.fromisoformat(s["asked"])).days > ANSWER_DAYS:
+        s["answer"] = "expired"
+    elif yes:
+        # The record comes first: if it fails, the suggestion is still waiting.
+        ledger.paper_trade(key, {"price": s["price"], "size": trade.SIZE, "approved": str(today)})
+        s["answer"] = "yes"
+    else:
+        s["answer"] = "no"
+    save("suggestions.json", asked)
+    return str(s["answer"])
+
+
+def run(today: date, bill_rate: Callable[[], float] = prices.bill_rate) -> dict[str, Any]:
+    deals, asked = load("deals.json", {}), load("suggestions.json", {})
+    seen = load("seen.json", {"through": str(today - timedelta(days=5))})
+    since = date.fromisoformat(seen["through"])
+    report: dict[str, Any] = {"day": str(today), "problems": []}
+    report["new"] = find(today, deals, since)
+    save("deals.json", deals)
+    # Look back two days next time: SEC's list for a day can appear late.
+    save("seen.json", {"through": str(max(since, today - timedelta(days=2)))})
+    for d in deals.values():
+        if d["status"] in ("new", "error") and d["tries"] < MAX_TRIES:
+            d["tries"] += 1
+            try:
+                read_one(d, today)
+            except Exception as e:  # one bad filing must not stop the rest
+                d.update(status="error", why=repr(e)[:200])
+                report["problems"].append(f"{d['ticker'] or d['cik']}: {d['why']}")
+            save("deals.json", deals)
+    rate, ready = 0.0, False
+    if odds.load() is not None:
+        try:
+            rate, ready = bill_rate(), True
+        except Exception as e:  # no rate today: grade as usual, forecast on the next run
+            report["problems"].append(f"no forecasts today: {e!r}"[:200])
+    for key, d in deals.items() if ready else ():
+        try:
+            if idea := forecast_one(key, d, today, rate):
+                asked[key] = idea
+        except Exception as e:  # one bad deal must not stop the grading
+            report["problems"].append(f"{d['ticker']}: {e}")
+    for s in asked.values():
+        if s["answer"] == "waiting" and (today - date.fromisoformat(s["asked"])).days > ANSWER_DAYS:
+            s["answer"] = "expired"
+    save("deals.json", deals)
+    save("suggestions.json", asked)
+    report["graded"] = grade(today)
+    report["record"] = ledger.verify() or "intact"
+    report["waiting"] = [s for s in asked.values() if s["answer"] == "waiting"]
+    report["today"] = [
+        {k: d.get(k) for k in ("ticker", "status", "why", "market")} for d in deals.values() if d["filed"] >= str(since)
+    ]
+    report["finished"] = datetime.now().isoformat(timespec="seconds")
+    save("last_run.json", report)
+    return report
+
+
+def publish() -> str:
+    """Send the record, and only the record, to its own branch."""
+    folder = config.records_file().parent
+    if bad := ledger.verify():
+        return f"not sent, the record is damaged: {bad[0]}"
+
+    def git(*args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(["git", "-C", str(folder), *args], capture_output=True, encoding="utf-8", check=False)
+
+    if git("branch", "--show-current").stdout.strip() != "records":
+        return "not sent: records/ is not on the records branch"
+    git("add", "ledger.jsonl")
+    if git("diff", "--cached", "--quiet").returncode:
+        done = git("commit", "-m", f"Record, {date.today()}", "--", "ledger.jsonl")
+        if done.returncode:
+            return f"not saved: {done.stderr[-200:]}"
+    sent = git("push", "origin", "records")
+    return "sent" if sent.returncode == 0 else f"not sent: {sent.stderr[-200:]}"

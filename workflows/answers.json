@@ -1,0 +1,176 @@
+{
+  "id": "smmAnswers000001",
+  "name": "SMM answers",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "b1",
+      "name": "Asked for answers",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "smm-answers",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "smm-answers",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Right key?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "b2-c",
+              "leftValue": "={{ ($env.SMM_N8N_KEY || '').length >= 20 && $json.headers['x-smm-key'] === $env.SMM_N8N_KEY }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b3",
+      "name": "Get button presses",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        -100
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.TELEGRAM_API || 'https://api.telegram.org') + '/bot' + $env.TELEGRAM_BOT_TOKEN + '/getUpdates' }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "b4",
+      "name": "Keep the owner's",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "// Only presses by the owner count. Telegram keeps them for 24 hours; repeats are ignored by the Python side.\nconst owner = String($env.TELEGRAM_CHAT_ID);\nconst answers = [];\nfor (const u of $input.first().json.result || []) {\n  const press = u.callback_query;\n  if (!press || String(press.from && press.from.id) !== owner) continue;\n  const m = /^(yes|no):(\\d{1,40})$/.exec(press.data || '');\n  if (m) answers.push({ id: m[2], reply: m[1] });\n}\nreturn [{ json: { answers } }];"
+      }
+    },
+    {
+      "id": "b5",
+      "name": "Answers",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "b6",
+      "name": "Refused",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: \"wrong key\" }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Asked for answers": {
+      "main": [
+        [
+          {
+            "node": "Right key?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Right key?": {
+      "main": [
+        [
+          {
+            "node": "Get button presses",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get button presses": {
+      "main": [
+        [
+          {
+            "node": "Keep the owner's",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the owner's": {
+      "main": [
+        [
+          {
+            "node": "Answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

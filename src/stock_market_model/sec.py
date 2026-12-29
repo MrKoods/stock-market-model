@@ -82,9 +82,9 @@ def cik_of(ticker: str) -> int:
     raise LookupError(f"SEC has no company with ticker {ticker} (it may no longer trade)")
 
 
-def filings(ticker: str) -> list[Filing]:
-    """A company's recent filings, newest first."""
-    cik = cik_of(ticker)
+def filings(ticker: str, cik: int | None = None) -> list[Filing]:
+    """A company's recent filings, newest first. SEC drops a ticker once the company is bought, but keeps its number."""
+    cik = cik or cik_of(ticker)
     r = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
     if r is None:
         return []
@@ -95,6 +95,36 @@ def filings(ticker: str) -> list[Filing]:
         Filing(ticker.upper(), cik, form, date.fromisoformat(day), items, f"{base}/{acc.replace('-', '')}/{doc}")
         for form, day, items, acc, doc in rows
     ]
+
+
+def new_filings(form: str, after: date, until: date) -> list[Filing]:
+    """Every filing of one form, by any company, filed after one day and up to another. From SEC's daily lists."""
+    r = get("https://www.sec.gov/files/company_tickers.json")
+    ticker_of: dict[int, str] = {}
+    for row in (r.json() if r else {}).values():
+        ticker_of.setdefault(int(row["cik_str"]), row["ticker"])  # a company's main share class comes first
+    out = []
+    for year, quarter in sorted({(d.year, (d.month - 1) // 3 + 1) for d in (after, until)}):
+        folder = f"https://www.sec.gov/Archives/edgar/daily-index/{year}/QTR{quarter}/"
+        listing = get(folder + "index.json")
+        for item in listing.json()["directory"]["item"] if listing else []:
+            m = re.fullmatch(r"form\.(\d{8})\.idx", item["name"])
+            if not m or not after < date.fromisoformat(m[1]) <= until:
+                continue
+            page = get(folder + item["name"])
+            for line in page.text.splitlines() if page else []:
+                hit = re.match(rf"{re.escape(form)}\s{{2,}}.*?\s{{2,}}(\d+)\s+(\d{{8}})\s+(\S+)", line)
+                if hit:
+                    cik = int(hit[1])
+                    url = "https://www.sec.gov/Archives/" + hit[3]
+                    out.append(Filing(ticker_of.get(cik, ""), cik, form, date.fromisoformat(hit[2]), "", url))
+    return out
+
+
+def main_document(submission: str, form: str) -> str:
+    """The document itself, out of the file that bundles it with its exhibits."""
+    m = re.search(rf"(?s)<TYPE>{re.escape(form)}.*?<TEXT>(.*?)</TEXT>", submission)
+    return to_text(m[1] if m else submission)
 
 
 def merger_filing(ticker: str) -> Filing | None:

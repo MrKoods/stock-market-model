@@ -4,8 +4,7 @@ Each entry holds the fingerprint (hash) of the entry before it, so changing, rem
 breaks every later link. A void or an outcome is a new entry, never an edit.
 
 What this proves, and what it doesn't: `verify` catches any change that doesn't rebuild the whole chain. The owner
-could still rebuild it. Proof against that needs the latest hash stamped by an outside time service, which is planned
-for when live forecasts restart (docs/decisions.md).
+could still rebuild it. The records branch on GitHub refuses force pushes, which makes that harder, not impossible.
 """
 
 from __future__ import annotations
@@ -84,10 +83,16 @@ def close(forecast_id: str, outcome: int | None, reason: str, path: Path | None 
         _append([("outcome", {"id": forecast_id, "outcome": int(outcome), "reason": reason})], path)
 
 
+def paper_trade(forecast_id: str, body: dict[str, Any], path: Path | None = None) -> None:
+    """The owner said yes: a pretend purchase, tied to an open forecast. Once per forecast."""
+    _append([("paper_trade", {**body, "id": forecast_id})], path)
+
+
 def check(entries: list[dict[str, Any]]) -> list[str]:
     """Every problem in the record. Empty means clean."""
     bad: list[str] = []
     prev, is_open = START, {}
+    traded = set()
     for i, e in enumerate(entries):
         where = f"entry {i}"
         if e["seq"] != i or e["prev"] != prev:
@@ -112,6 +117,10 @@ def check(entries: list[dict[str, Any]]) -> list[str]:
             is_open[fid] = False
             if e["type"] == "outcome" and body["outcome"] not in (0, 1):
                 bad.append(f"{where}: an outcome must be 0 or 1")
+        elif e["type"] == "paper_trade":
+            if not is_open.get(fid) or fid in traded:
+                bad.append(f"{where}: a paper trade needs an open forecast, and only one is allowed")
+            traded.add(fid)
         else:
             bad.append(f"{where}: unknown type {e['type']!r}")
     return bad
@@ -129,6 +138,8 @@ def forecasts(path: Path | None = None) -> list[dict[str, Any]]:
         if e["type"] in CLOSING:
             out[body["id"]] |= {"status": "void" if e["type"] == "void" else "graded", "reason": body["reason"],
                                 "outcome": body.get("outcome")}  # fmt: skip
+        elif e["type"] == "paper_trade":
+            out[body["id"]]["paper_trade"] = {k: v for k, v in body.items() if k != "id"}
         else:
             shown = {k: v for k, v in body.items() if k != "original"}
             out[body["id"]] = shown | {"status": "open", "outcome": None, "imported": "original" in body}
