@@ -1,0 +1,37 @@
+from datetime import date
+
+import pytest
+
+from stock_market_model import outcomes
+from stock_market_model.sec import Filing
+
+
+def outcome(items, text, form="8-K", today=date(2027, 3, 2)):
+    f = Filing("ABC", 1, form, date(2027, 3, 1), items, "https://www.sec.gov/x")
+    return outcomes.outcome(
+        [f], "The Brink's Company", date(2027, 1, 1), date(2027, 9, 1), today, text_of=lambda url: text
+    )
+
+
+def test_a_filing_about_this_deal_decides_it():
+    assert outcome("2.01,9.01", "On March 1, Brink\u2019s completed the previously announced merger.")[0] == 1
+    assert outcome("1.02", "ABC and Brink's agreed to terminate the Merger Agreement.")[0] == 0
+
+
+@pytest.mark.parametrize(
+    "items,text,form",
+    [
+        ("1.02", "ABC repaid and terminated its revolving credit facility.", "8-K"),
+        ("2.01", "ABC completed the acquisition of a warehouse in Ohio.", "8-K"),
+        ("1.02", "ABC terminated its merger agreement with Zenith.", "8-K"),
+        ("", "", "25-NSE"),  # also filed when one class of notes is delisted
+    ],
+)
+def test_other_events_are_left_for_a_person(items, text, form):
+    result, why = outcome(items, text, form)
+    assert result is None and why.startswith("a person should check")
+
+
+def test_far_past_the_deadline_counts_as_not_closed():
+    assert outcome("", "", "10-Q")[0] is None
+    assert outcome("", "", "10-Q", today=date(2027, 11, 15))[0] == 0

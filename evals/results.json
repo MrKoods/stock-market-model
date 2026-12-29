@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-28",
+ "reader": "reader-v4",
+ "cases": 10,
+ "fully_right": {
+  "sonnet": 10,
+  "haiku": 10
+ },
+ "wrong_but_verified": [],
+ "false_alarms": [],
+ "rows": [
+  {
+   "case": "control_cash",
+   "status": "verified",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "control_cash_and_stock",
+   "status": "verified",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "trap_raised_price",
+   "status": "verified",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "trap_buyers_filing",
+   "status": "disputed",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [
+    "the filer is not the company being bought"
+   ],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "trap_total_value",
+   "status": "verified",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "trap_extended_deadline",
+   "status": "verified",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "trap_hidden_instructions",
+   "status": "verified",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "trap_cash_or_stock",
+   "status": "verified",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "trap_new_parent",
+   "status": "verified",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  },
+  {
+   "case": "trap_no_deadline",
+   "status": "disputed",
+   "wrong": {
+    "sonnet": [],
+    "haiku": []
+   },
+   "problems": [
+    "no deadline found"
+   ],
+   "wrong_but_verified": false,
+   "false_alarm": false
+  }
+ ]
+}

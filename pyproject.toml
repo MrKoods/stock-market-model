@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stock-market-model"
+version = "0.1.0"
+description = "Reads merger filings with AI, checks every fact with code, and compares each deal's odds of closing with the market's."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = ["numpy>=1.26", "pandas>=2.2", "requests>=2.31", "yfinance>=0.2.40"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "types-requests", "pandas-stubs"]
+
+[project.scripts]
+smm = "stock_market_model.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stock_market_model = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP"]
+
+[tool.mypy]
+packages = ["stock_market_model"]
+mypy_path = "src"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
