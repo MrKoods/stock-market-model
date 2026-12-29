@@ -43,3 +43,11 @@ Returns are only reported beside this. One price per deal is not enough to measu
 **2026-12-28, before any odds were worked out.** "Too recent to have an outcome" means filed after 2025-09-30. A broken
 deal is mostly recognized by reports filed more than 400 days later, so among newer deals only the closed ones would show.
 The random sample of deals that didn't break is 600.
+
+**2026-12-29, after counting usable deals and before any test-year odds were scored.** The test years hold 24 usable broken
+deals, so they stay sealed.
+- Ten more broken deals from the test years have a full reading but no current price in the filing. The next attempt may take
+  that price from a price history: the last close before the filing date. The same source and rule must be used for every
+  deal that lacks a printed price, broken or not. If that gives 30 or more, the test is opened, once.
+- Until then, live paper forecasts use odds fitted on the training years only (`fit_live.py`). They are a forward test, not
+  proof of anything.

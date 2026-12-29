@@ -103,7 +103,8 @@ def test_a_vanished_ticker_is_not_taken_as_proof(world, monkeypatch):
     "change,why",
     [
         ({"kind": "stock"}, "not a cash deal"),
-        ({"p_ours": 0.8}, "no better"),
+        ({"p_ours": 0.8}, "not clearly better"),
+        ({"p_ours": 0.81}, "not clearly better"),
         ({"price": 49.9}, "Treasury"),
         ({}, ""),
     ],

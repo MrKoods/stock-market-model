@@ -6,7 +6,7 @@ closing with the odds the stock market has already priced in.**
 When a company agrees to be bought for $50 a share, its stock might trade at $48 until the deal closes. The $2 gap is
 the profit if the deal closes. If it breaks, the stock usually falls back toward its old price. So the gap also shows
 the odds the market puts on the deal. The goal is to find deals where those odds are wrong, and to trade them **on paper
-only**.
+only**. [See the demo page](https://mrkoods.github.io/stock-market-model/).
 
 ## Where it stands
 
@@ -15,10 +15,11 @@ only**.
 | Reading filings, cross-checking them, working out the market's odds | Works |
 | Tamper-evident forecast record, cost tracking, read-only MCP server | Works |
 | Accuracy on 70 real, unseen filings | [Measured](docs/accuracy.md): of 33 readings it accepted, 27 (82%) had every fact right. It refused the rest |
-| Our own odds, tested on about 20 years of past deals | Not built. **There is no evidence yet that it beats the market** |
-| Live alerts with phone approval, public demo | Planned |
+| Our own odds, tested on about 20 years of past deals | [Not enough data yet](docs/past-deals.md): 24 broken deals in the test years, and the rules ask for 30. The early sign is that our odds do **not** beat the market's |
+| Daily run: new filings, paper forecasts, grading | Works by hand. Not on a schedule yet |
+| Yes/No alerts on the phone | [Built](docs/alerts.md), tested against a stand-in for Telegram |
 
-New forecasts are off until the past-deals test is done.
+**There is no evidence that this beats the market.** The live paper forecasts are a test, not a claim.
 
 ## Try it (no keys, no AI account)
 
@@ -39,7 +40,7 @@ The market's odds that it closes: 72%
 
 The demo replays saved AI answers about a real filing, then runs the real checks and math on them. With
 [Claude Code](https://claude.com/claude-code) signed in and a contact line in `.env` (see `.env.example`),
-`smm deal PTC` reads a live filing.
+`smm deal PTC` reads a live filing, and `smm run` does the whole daily run.
 
 ## How it works
 
@@ -55,6 +56,10 @@ flowchart LR
     C -- yes --> P{Can this kind of<br/>deal be priced?}
     P -- no --> R[Refused, with the reason]
     P -- yes --> M[The market's odds]
+    M --> O[Our odds, from a small<br/>model fitted on past deals]
+    O --> L[Public record]
+    O --> S{Clearly better than<br/>the market's?}
+    S -- yes --> H[Ask the owner:<br/>paper trade?]
 ```
 
 - **The AI only reads.** It gets no tools, makes no forecast and can't place an order. Code does the math.
@@ -90,11 +95,14 @@ carried over unchanged, mistakes included.
 | Path | What it holds |
 |---|---|
 | [`src/stock_market_model/`](src/stock_market_model) | The code. Start with `pipeline.py` |
+| [`research/past_deals/`](research/past_deals) | The past-deals test. Start with `RULES.md` |
 | [`evals/`](evals), [`tests/`](tests) | Tests of the AI, tests of the code |
 | [`docs/design.md`](docs/design.md) | How the parts fit together and what each guards against |
 | [`docs/decisions.md`](docs/decisions.md) | Why it is built this way |
 | [`docs/mistakes.md`](docs/mistakes.md) | What went wrong and what changed |
 | [`docs/accuracy.md`](docs/accuracy.md) | The real-filing test, mistake by mistake |
+| [`docs/past-deals.md`](docs/past-deals.md) | The test against the market, and why it is still sealed |
+| [`docs/case-study.md`](docs/case-study.md) | The whole story on one page |
 | [`docs/pilot.md`](docs/pilot.md) | First test on 58 old filings |
 | [`.claude/skills/`](.claude/skills) | The AI agent's three jobs |
 | [`records` branch](../../tree/records) | The forecast record |
