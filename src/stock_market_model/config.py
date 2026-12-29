@@ -5,8 +5,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-# Which model does which job. The check always uses a different model from the one it checks.
-MODELS = {"read": "sonnet", "check": "haiku"}
+# Which model does which job. Every reading of a filing uses a different model.
+MODELS = {"read": "sonnet", "check": "haiku", "settle": "opus"}
 
 
 def root() -> Path:

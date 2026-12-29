@@ -12,7 +12,9 @@ from cases import CASES  # noqa: E402
 def reader_that(change):
     def runner(prompt, model, timeout):
         case = next(c for c in CASES if c["text"] in prompt)
-        return {"result": json.dumps(change(case["truth"]))}
+        facts = ("cash_per_share", "stock_ratio", "before", "outside_date")
+        answer = change(case["truth"]) | {"quotes": dict.fromkeys(facts, case["text"])}
+        return {"result": json.dumps(answer)}
 
     return runner
 

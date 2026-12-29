@@ -31,7 +31,7 @@ def test_no_odds_when_the_readings_disagree(sample):
     d = json.loads((REPO / "data/sample/atleos.json").read_text(encoding="utf-8"))
     replies = iter([d["reading_a"], d["reading_b"] | {"cash_per_share": 31}])
     r = pipeline.assess("X", "DEFM14A", d["text"], lambda t: pytest.fail("no price needed"), "NATL",
-                        runner=lambda *_: {"result": json.dumps(next(replies))})  # fmt: skip
+                        runner=lambda *_: {"result": json.dumps(next(replies, {}))})  # fmt: skip
     assert r["market"] is None and "check out" in r["refused"]
 
 

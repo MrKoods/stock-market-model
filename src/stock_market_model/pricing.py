@@ -29,6 +29,20 @@ def number(value: Any) -> float | None:
         return None
 
 
+def before_price(terms: Mapping[str, Any]) -> float | None:
+    """The stock's price before the market knew: before a leak if there was one, else before the announcement.
+
+    Many filings give only "a premium of 47.1%". For an all-cash offer that is enough to work the price out.
+    """
+    direct = number(terms.get("unaffected_price")) or number(terms.get("price_before_announcement"))
+    if direct:
+        return direct
+    premium, cash = number(terms.get("premium_percent")), number(terms.get("cash_per_share"))
+    if premium is None or premium <= -100 or not cash or terms.get("consideration") != "cash":
+        return None
+    return round(cash / (1 + premium / 100), 4)
+
+
 def offer_value(terms: Mapping[str, Any], buyer_price: float | None = None) -> float:
     """Dollars one target share receives if the deal closes, at the buyer's price now."""
     kind = terms.get("consideration")
@@ -81,7 +95,7 @@ def implied_odds(price: float, offer: float, before: float) -> float:
 
 def market_odds(terms: Mapping[str, Any], price: float, buyer_price: float | None = None) -> dict[str, float]:
     """Offer value and odds for one deal, or Refused."""
-    before = number(terms.get("unaffected_price"))
+    before = before_price(terms)
     if not before:
         raise Refused("no pre-deal price in the filing")
     offer = offer_value(terms, buyer_price)

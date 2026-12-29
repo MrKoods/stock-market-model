@@ -14,6 +14,9 @@ Newest last. A changed decision gets a new entry, not an edit.
 | 8 | 2026-12-28 | The record is a chained text file on its own branch | Anyone can read and check it, and automatic updates stay out of the code history | Not proof against the owner until it has an outside time stamp |
 | 9 | 2026-12-28 | Old forecasts are carried over with their original fingerprints | Leaving out the bad ones would hide the mistake | |
 | 10 | 2026-12-28 | Paper only, and no order code in the repo | Nothing has been shown to work yet | |
+| 11 | 2026-12-28 | A third, stronger model settles disputes, and only by agreeing in full with one of the first two | Most disputes were one model's slip. On filings already seen, accepted readings rose from 32 to 48 of 73 | Costs more on disputed filings |
+| 12 | 2026-12-28 | Test filings are drawn, labeled and scored under rules committed first | Tuning on the test would make the score meaningless | A test set can be used cleanly once |
+| 13 | 2026-12-28 | No hidden reasoning when reading | It tripled the cost and changed almost no answers on nine filings | |
 
 **Closest published work:** Jajal et al., [Global Merger-Arbitrage Forecasting with Language
 Models](https://arxiv.org/abs/2607.09921) (July 2026), report that their system beat corrected market odds on more than

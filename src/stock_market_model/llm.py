@@ -34,7 +34,8 @@ def cli_runner(prompt: str, model: str, timeout_s: int) -> dict[str, Any]:
     """One turn of headless Claude Code, with no tools and no outside connections."""
     cmd = [shutil.which("claude") or "claude", "-p", "--model", model, "--max-turns", "1"]
     cmd += ["--output-format", "json", "--permission-mode", "dontAsk", "--tools", "", "--strict-mcp-config"]
-    env = dict(os.environ)
+    # Hidden reasoning tripled the cost and changed almost no answers when tried on already-seen filings.
+    env = dict(os.environ) | {"MAX_THINKING_TOKENS": "0"}
     if config.setting("SMM_USE_PLAN", "1") == "1":
         env.pop("ANTHROPIC_API_KEY", None)
     elif key := config.setting("ANTHROPIC_API_KEY"):
@@ -57,12 +58,16 @@ def extract_json(text: str) -> Any:
     """The JSON in an answer, even when it is wrapped in prose or a code fence."""
     fenced = re.search(r"```(?:json)?\s*([\[{].*?[\]}])\s*```", text, re.S)
     candidates = [fenced.group(1)] if fenced else []
-    # Whichever bracket opens first is the outer value: an object holding a list is not that list.
-    spans = [(text.find(a), text.rfind(b)) for a, b in (("{", "}"), ("[", "]"))]
-    candidates += [text[i : j + 1] for i, j in sorted(spans) if 0 <= i < j]
+    # Whichever bracket opens first is the outer value. If that one is broken, a value inside it is not the answer:
+    # better to fail and ask again.
+    spans = sorted((text.find(a), text.rfind(b)) for a, b in (("{", "}"), ("[", "]")))
+    spans = [(i, j) for i, j in spans if 0 <= i < j]
+    if len(spans) == 2 and spans[1][1] < spans[0][1]:
+        spans.pop()
+    candidates += [text[i : j + 1] for i, j in spans]
     for c in candidates:
         try:
-            return json.loads(c)
+            return json.loads(c, strict=False)  # a raw line break inside a quote is fine
         except json.JSONDecodeError:
             continue
     raise LLMError(f"no JSON in answer: {text[:120]!r}")

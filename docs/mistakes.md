@@ -24,15 +24,30 @@ missing deadline is a dispute. Results that look too good are held for a person.
 
 **Lesson:** two models agreeing shows they read the same words. It doesn't show the question was right.
 
-## 2. Both models agreed on the wrong price (found 2026-12-28, still open)
+## 2. Both models agreed on the wrong price (found and fixed 2026-12-28)
 
 For Penumbra, both models gave $313.43 as the price before the deal. That was after rumors had started. The right one is
 $300.97. The reading was marked verified, and the pricing step then refused it because the offer looked too close.
 
-**What changes next:** evals on about 60 real filings, with this one included, and a published error rate.
+**What changed:** the form now asks for two prices, before the announcement and before any leak, and one agreed quote has to
+back the one used. Penumbra now reads correctly.
 
 ## 3. The checker rejected correct numbers (found and fixed 2026-12-28)
 
 A ratio written as `0.9500` was reported as "not in the filing", because the check looked for `0.95`. The same check was
 also too loose: $36.40 passed if the text said only "36". The evals found the first problem, and fixing it exposed the
 second. Both are now tests.
+
+## 4. The reader was never shown the right pages (found and fixed 2026-12-28)
+
+Filings run to hundreds of pages, so the reader gets the opening and selected passages. The search for the deadline
+stopped at the first period, so "by 11:59 p.m. on April 4, 2027" was cut at "p.m." The side-by-side price table, which
+holds both prices the odds need, was never selected at all. On filings already seen, accepted readings rose from about
+half to 50 of 73 after these and other fixes.
+
+**Lesson:** when an AI says "not in the text", first check what text it got.
+
+## 5. A share ratio that moves was read as fixed (found and fixed 2026-12-28)
+
+In two of the 70 test filings the number of shares depends on the buyer's stock price. Both models gave the headline
+number, and it was accepted. The form now asks whether the ratio moves, and refuses if it does.
