@@ -99,6 +99,7 @@ carried over unchanged, mistakes included.
 | [`evals/`](evals), [`tests/`](tests) | Tests of the AI, tests of the code |
 | [`docs/design.md`](docs/design.md) | How the parts fit together and what each guards against |
 | [`docs/decisions.md`](docs/decisions.md) | Why it is built this way |
+| [`docs/running.md`](docs/running.md) | The daily run, putting it on a schedule, and what to do when it asks |
 | [`docs/mistakes.md`](docs/mistakes.md) | What went wrong and what changed |
 | [`docs/accuracy.md`](docs/accuracy.md) | The real-filing test, mistake by mistake |
 | [`docs/past-deals.md`](docs/past-deals.md) | The test against the market, and why it is still sealed |
