@@ -40,4 +40,6 @@ The measure is the average gain in Brier score over the corrected market odds, w
 Returns are only reported beside this. One price per deal is not enough to measure them well.
 
 ## Changes
-None.
+**2026-12-28, before any odds were worked out.** "Too recent to have an outcome" means filed after 2025-09-30. A broken
+deal is mostly recognized by reports filed more than 400 days later, so among newer deals only the closed ones would show.
+The random sample of deals that didn't break is 600.

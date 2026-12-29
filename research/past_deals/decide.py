@@ -2,10 +2,10 @@
 
     python research/past_deals/decide.py
 
-A deal plainly closed when the company filed an 8-K for a completed sale or change of control, then stopped filing, with
-no cancelled agreement in between. For everything else, two models read the opening of the proxy and the relevant parts
-of the company's later filings. They must agree, and a quote must be found in those filings. A third model settles
-disputes. Writes data/raw/past/outcomes.json.
+A deal plainly closed when the company filed an 8-K for a completed sale or change of control, then stopped filing. An
+agreement cancelled in that same 8-K is a repaid loan; one cancelled in any other 8-K has to be read. For everything
+else, two models read the opening of the proxy and the relevant parts of the company's later filings. They must agree,
+and a quote must be found in those filings. A third model settles disputes. Writes data/raw/past/outcomes.json.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ Answer with ONE JSON object:
      "completed" (it closed with this buyer, at the same or changed terms),
      "better_deal" (it was dropped because the filer accepted a higher offer from someone else),
      "ended" (terminated, voted down, expired or abandoned, with no better deal replacing it),
-     "not_a_sale_of_the_filer" (the filer was the buyer, or it was an asset sale, liquidation or internal reorganization),
+     "not_a_sale_of_the_filer" (the filer was the buyer, or it was an asset sale, liquidation or reorganization),
      "unknown" (the later filings don't say)
   "when": date it closed or ended, YYYY-MM-DD, or null
   "quote": ONE continuous passage from the LATER filings, under 250 characters, copied exactly, that shows the outcome.
@@ -47,7 +47,8 @@ ABOUT = r"merger agreement|the merger|agreement and plan of merger|proposed (?:m
 
 
 def plainly_closed(c: dict[str, Any]) -> bool:
-    return c["status"] == "closed?" and bool(c["done"]) and not c["ended"]
+    completed = {r[3] for r in c["done"]}
+    return c["status"] == "closed?" and bool(completed) and all(r[3] in completed for r in c["ended"])
 
 
 def document(cik: int, row: list[str]) -> str:
