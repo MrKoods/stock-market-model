@@ -1,0 +1,71 @@
+{
+ "note": "Quotes from the real filing, joined by [...]. Prices are the ones printed in it. The readings are the two models' saved answers from 2026-12-28.",
+ "company": "NCR Atleos Corporation",
+ "ticker": "NATL",
+ "form": "DEFM14A",
+ "source": "https://www.sec.gov/Archives/edgar/data/1974138/000114036126022937/ny20067297x1_defm14a.htm",
+ "text": " of NCR Atleos common stock, par value $0.01 per share (“NCR Atleos Common Stock”). The boards of directors of The Brink’s Company and NCR Atleos have each approved, by the unanimous vote of the directors, an agreement for Brink’s to acquire NCR Atleos. Pursuant to the Agreement and Plan of Merger, dated as of February 26, 2026, by and among Brink’s, NCR Atleos, Novus Merger Sub, Inc., a Maryland corporation and wholly owned subsidiary of Brink’s (“Merger Sub I”), and Novus Merger Sub II, LLC, a Maryland limited liability c\n[...]\n“Second Merger” and, together with the First Merger, the “Mergers”), with Merger Sub II surviving the Second Merger as a wholly owned subsidiary of Brink’s. In connection with the Mergers, holders of NCR Atleos Common Stock will receive (i) an amount in cash equal to $30.00, without interest (the “Cash Consideration”), and (ii) 0.1574 shares of Brink’s Common Stock (the “Exchange Ratio,” such shares, the “Stock Consideration” and the Stock Consideration, together with the Cash Consideration, the “Merger Consideration”) for each share of NCR Atleos Common Stock they own. Brink’s share\n[...]\nConsideration to be issued in exchange for each share of NCR Atleos Common Stock, which was calculated by adding (i) the per share Cash Consideration of $30.00 and (ii) the product obtained by multiplying the closing price of Brink’s Common Stock on those dates by the Exchange Ratio of 0.1574. Brink’s Common Stock NCR Atleos Common Stock Implied Value of One Share of NCR Atleos Common Stock February 25, 2026 $129.58 $40.57 $50.40 May 21, 2026 $104.79 $44.82 $46.49 For more information on the Merger Consideration, see the sections entitled “The Mergers—Terms of the Mergers” and “The Merger Agreement—Merg\n[...]\ngreement of Brink’s and NCR Atleos. Termination by Either Brink’s or NCR Atleos The Merger Agreement may also be terminated, and the Transactions abandoned, at any time prior to the First Effective Time by either Brink’s or NCR Atleos under the following circumstances: • if the First Effective Time does not occur on or prior to February 26, 2027, subject to an automatic extension (i) until August 26, 2027, under certain circumstances for the purpose of obtaining certain regul\n[...]\n circumstances: • if the First Effective Time does not occur on or prior to the “Outside Date,” which will be February 26, 2027; provided, however, that if, as of February 26, 2027, certain closing conditions related to regulatory matters and actions by governmental authorities (to the extent due to a Restraint relating to any antitrust law, investment screening law, specified Money Transmitter Requirement Approvals or the consents, app",
+ "price_day": "2026-05-21",
+ "prices": {
+  "NATL": 44.82,
+  "BCO": 104.79
+ },
+ "reading_a": {
+  "is_target": true,
+  "target_name": "NCR Atleos Corporation",
+  "acquirer_name": "The Brink's Company",
+  "acquirer_ticker": "BCO",
+  "consideration": "cash_and_stock",
+  "cash_per_share": 30.0,
+  "stock_ratio": 0.1574,
+  "cash_fraction": null,
+  "stock_issuer": "acquirer",
+  "acquirer_ratio": null,
+  "unaffected_price": 40.57,
+  "cvr": false,
+  "announce_date": "2026-02-26",
+  "outside_date": "2027-02-26",
+  "expected_close": "by the end of the first quarter of 2027",
+  "termination_fee_target": 145000000,
+  "reverse_termination_fee": 175000000,
+  "regulatory_approvals": [
+   "HSR",
+   "state money transmitter licenses"
+  ],
+  "financing_condition": false,
+  "shareholder_votes": [
+   "target",
+   "buyer"
+  ],
+  "go_shop": false
+ },
+ "reading_b": {
+  "is_target": true,
+  "target_name": "NCR Atleos Corporation",
+  "acquirer_name": "The Brink's Company",
+  "acquirer_ticker": "BCO",
+  "consideration": "cash_and_stock",
+  "cash_per_share": 30.0,
+  "stock_ratio": 0.1574,
+  "cash_fraction": null,
+  "stock_issuer": "acquirer",
+  "acquirer_ratio": null,
+  "unaffected_price": 40.57,
+  "cvr": false,
+  "announce_date": "2026-02-26",
+  "outside_date": "2027-02-26",
+  "expected_close": "end of first quarter of 2027",
+  "termination_fee_target": 145000000,
+  "reverse_termination_fee": 175000000,
+  "regulatory_approvals": [
+   "HSR",
+   "money transmitter licenses"
+  ],
+  "financing_condition": false,
+  "shareholder_votes": [
+   "target: majority of all votes entitled to be cast",
+   "buyer: majority of votes cast"
+  ],
+  "go_shop": false
+ }
+}

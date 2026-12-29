@@ -1,0 +1,21 @@
+# Decisions
+
+Newest last. A changed decision gets a new entry, not an edit.
+
+| # | Date | Decision | Why | What it costs |
+|---|---|---|---|---|
+| 1 | 2026-12-28 | Mergers only | The price gives a clear forecast to beat, and the facts are in long documents. The old project's earnings desk read no documents | Fewer events, so slower evidence |
+| 2 | 2026-12-28 | The AI reads, a statistical model will set the odds | A language model may remember how a past deal ended, which would fake a good test result | The AI's judgment about a deal isn't used directly |
+| 3 | 2026-12-28 | A fixed workflow, with one agent beside it | The steps never change, so an agent choosing them adds cost and surprises. The old project ran a team of agents | Less flexible |
+| 4 | 2026-12-28 | Two different models read each filing | Different models are less likely to make the same slip | Twice the reading cost. Shared mistakes still pass |
+| 5 | 2026-12-28 | Refuse when unsure | A wrong input looks exactly like a great trade. Three of the seven bad forecasts were marked as paper buys | Some good deals are skipped |
+| 6 | 2026-12-28 | Test on about 20 years of past deals, once, with "not enough data" allowed | Only about 2% of sampled deals broke. In simulations, 10 years of deals would usually miss a real edge | Needs prices for companies that no longer trade |
+| 7 | 2026-12-28 | Beat the corrected market odds, not the raw formula | In a simulation, a model with no insight beat the raw formula in most runs, just by fixing its bias | A harder test to pass |
+| 8 | 2026-12-28 | The record is a chained text file on its own branch | Anyone can read and check it, and automatic updates stay out of the code history | Not proof against the owner until it has an outside time stamp |
+| 9 | 2026-12-28 | Old forecasts are carried over with their original fingerprints | Leaving out the bad ones would hide the mistake | |
+| 10 | 2026-12-28 | Paper only, and no order code in the repo | Nothing has been shown to work yet | |
+
+**Closest published work:** Jajal et al., [Global Merger-Arbitrage Forecasting with Language
+Models](https://arxiv.org/abs/2607.09921) (July 2026), report that their system beat corrected market odds on more than
+400 large deals. So the idea is not new, and it may be possible. They let a language model forecast. This project lets it
+only read, so that it can be tested on old deals without the memory problem in decision 2.
