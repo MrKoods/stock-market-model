@@ -20,6 +20,9 @@ Newest last. A changed decision gets a new entry, not an edit.
 | 14 | 2026-12-29 | A deal past its deadline is not graded as broken | Deadlines are often extended. An earlier version graded it broken after 60 days | A person has to look |
 | 15 | 2026-12-29 | n8n carries alerts and answers, and decides nothing | The rules stay in tested code. A phone message can't do more than answer one waiting question | One more program to run, so it is optional |
 | 16 | 2026-12-29 | An ended deal is graded broken only after 120 days, and only if no new merger agreement was signed | On 150 past deals the rule had never seen, 65 of 66 clear calls were right. The miss was Monmouth, which got a better deal within three months | Slower grades. On the same 150, 94 now go to a person and none of the 56 clear calls is wrong, but those deals are no longer unseen |
+| 17 | 2026-12-29 | The past-deals test stays sealed | It has 24 broken deals and the rules ask for 30 | No answer yet on whether our odds beat the market |
+| 18 | 2026-12-29 | Live paper forecasts start, with odds fitted on 2005 to 2016 only | Forecasts made before the outcome are the cleanest test there is | These odds are close to a copy of the market's, so little is learned about an edge |
+| 19 | 2026-12-29 | A paper trade needs our odds to beat the market's by 2 points | Our odds barely differ from the market's, and a tiny gap is noise | With today's odds model there may be no suggestions at all |
 
 **Closest published work:** Jajal et al., [Global Merger-Arbitrage Forecasting with Language
 Models](https://arxiv.org/abs/2607.09921) (July 2026), report that their system beat corrected market odds on more than

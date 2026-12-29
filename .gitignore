@@ -13,3 +13,4 @@ state/
 data/raw/
 # The forecast record lives on the `records` branch (checked out here as a worktree)
 records/
+site/out/

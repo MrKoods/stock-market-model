@@ -1,7 +1,8 @@
 """Is a deal worth a paper trade? A suggestion only: the owner says yes or no, and no order is ever sent.
 
 A trade is suggested when the expected profit after costs beats leaving the money in Treasury bills until the deadline,
-and our odds are better than the market's. Cash deals only: a stock deal also needs a bet against the buyer's shares.
+and our odds are clearly better than the market's. Cash deals only: a stock deal also needs a bet
+against the buyer's shares.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from dataclasses import dataclass
 from datetime import date
 
 COST = 0.0015  # buying near the close, plus selling if the deal breaks
+MIN_EDGE = 0.02  # a smaller gap between our odds and the market's is noise
 SIZE = 0.02  # of the paper account, for every trade
 
 
@@ -32,8 +34,8 @@ def weigh(
     expected, hurdle = p_ours * up + (1 - p_ours) * down, bill_rate * years
     if kind != "cash":
         why = "not a cash deal"
-    elif p_ours <= p_market:
-        why = "our odds are no better than the market's"
+    elif p_ours < p_market + MIN_EDGE:
+        why = "our odds are not clearly better than the market's"
     elif expected <= hurdle:
         why = "expected profit doesn't beat Treasury bills"
     else:

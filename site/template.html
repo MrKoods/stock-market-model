@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Market Model</title>
+<meta name="description" content="An AI system reads company merger filings, checks every fact with code, and compares each deal's odds with the stock market's.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf2fb);--soft:light-dark(#4a5b72,#a9bbd0);--sky:light-dark(#4fb3e8,#15507a);--on:light-dark(#10223a,#f2f8fe);--line:light-dark(#cfdae6,#2a3d55);--hot:#ff7a1a;--mark:light-dark(#ffe3cc,#6b3510)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);max-width:17ch;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,36px);max-width:26ch}h3{font-size:19px}
+p{max-width:66ch;margin:.7em 0}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+.sky{background:var(--sky);color:var(--on)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;margin-bottom:36px}nav b{margin-right:auto}
+nav a{padding:8px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.gap{background:var(--bg);color:var(--ink);padding:24px;border-radius:6px}
+.scale{position:relative;height:118px;margin:14px 8px 0}
+.bar{position:absolute;top:52px;left:0;right:0;height:18px;background:var(--line)}
+.fill{position:absolute;top:52px;left:0;height:18px;background:var(--hot)}
+.end{position:absolute;top:78px;font-size:14px;line-height:1.3;color:var(--soft)}.end b{display:block;color:var(--ink)}
+.now{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:14px;white-space:nowrap;line-height:1.3}
+.now b{display:block;font-size:18px}.now::after{content:"";display:block;width:2px;height:28px;margin:2px auto 0;background:var(--ink)}
+.big{font-size:clamp(44px,7vw,68px)}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+label{font-weight:600}small{color:var(--soft);font-size:14px}
+.quote{background:light-dark(#f1f6fb,#122338);padding:20px 24px;border-radius:6px;max-height:430px;overflow:auto}
+mark{background:var(--mark);color:inherit;padding:1px 2px}mark.on{background:var(--hot);color:#10223a}
+.facts button{display:grid;grid-template-columns:1fr auto;gap:12px;width:100%;min-height:52px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;padding:8px 4px}
+.facts button b{font-size:18px}.facts button[aria-pressed=true]{background:var(--mark)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;margin-top:28px}.steps p{margin:.4em 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:26px 0}.nums .big{font-size:44px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}td,th{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band sky">
+<nav><b>Stock Market Model</b><a href="#reading">How it reads</a><a href="#test">Does it work?</a><a href="#record">Forecasts</a><a href="https://github.com/MrKoods/stock-market-model">Code</a></nav>
+<div class="two">
+<div>
+<h1>The market has already put odds on every merger</h1>
+<p>When a company agrees to be bought, its stock trades a little below the offer. The gap shows how likely the market thinks the deal is to close. This project reads the merger filing with AI, checks the facts with code, and asks whether those odds are wrong.</p>
+<p><b>Paper trading only.</b> No real money, no orders.</p>
+</div>
+<div class="gap">
+<h3>Brink's buying NCR Atleos, May 21, 2026</h3>
+<div class="scale"><div class="bar"></div><div class="fill" id="fill"></div><div class="now" id="now"></div>
+<div class="end" style="left:0">Before the deal<b id="before"></b></div><div class="end" style="right:0;text-align:right">Offer<b id="offer"></b></div></div>
+<div class="big" id="odds" style="margin-top:22px" aria-live="polite"></div>
+<p style="margin-top:4px">the market's odds that the deal closes</p>
+<label for="price">Move the stock price</label>
+<input type="range" id="price" step="0.01">
+<small>Odds = (price − before) ÷ (offer − before). Real prices from the filing. It is a rough number: it ignores interest and assumes a broken deal sends the stock back to its old price.</small>
+</div>
+</div>
+</header>
+<section class="band" id="reading">
+<h2>Every key fact needs an exact quote</h2>
+<p>Two AI models read the filing separately. Code keeps a fact only if both agree and the quote is really in the text. Pick a fact to see its proof.</p>
+<div class="two" style="align-items:start;margin-top:24px">
+<div class="facts" id="facts"></div>
+<div><div class="quote" id="text" tabindex="0" aria-label="Passages from the filing"></div><small>Passages from the <a id="source">real filing</a>, joined by […]. The answers are the models' saved ones.</small></div>
+</div>
+<div class="steps">
+<div><h3>The AI only reads</h3><p>It has no tools, makes no forecast and can't place an order.</p></div>
+<div><h3>Disagreement stops a deal</h3><p>A third, stronger model may settle it, but only by agreeing in full with one of the first two.</p></div>
+<div><h3>It would rather refuse</h3><p>A missing deadline, an unclear offer or an odd result means no odds at all.</p></div>
+<div><h3>A person decides</h3><p>A suggested paper trade waits for the owner's yes or no.</p></div>
+</div>
+</section>
+<section class="band sky" id="test"><!--RESULTS--></section>
+<section class="band" id="record">
+<h2>The forecast record, mistakes included</h2>
+<p id="counts"></p>
+<p>Each entry carries the fingerprint of the one before it, so an edit shows. Nothing is deleted: a wrong forecast is voided in public. <a href="https://github.com/MrKoods/stock-market-model/blob/main/docs/mistakes.md">Read what went wrong.</a></p>
+<div class="wide"><table><thead><tr><th>Stock</th><th>Our odds</th><th>Market's odds</th><th>Made</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><small>Built <span id="built"></span> from the public record. Not investment advice.</small></p>
+</section>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),usd=x=>'$'+x.toFixed(2);
+const m=D.market,s=$('price');
+s.min=m.before;s.max=m.offer;s.value=m.price;$('before').textContent=usd(m.before);$('offer').textContent=usd(m.offer);
+const draw=()=>{const p=+s.value,o=(p-m.before)/(m.offer-m.before);$('fill').style.width=o*100+'%';
+const n=$('now');n.style.left=Math.min(88,Math.max(12,o*100))+'%';n.replaceChildren('Stock price',Object.assign(document.createElement('b'),{textContent:usd(p)}));
+$('odds').textContent=Math.round(Math.min(.99,Math.max(.01,o))*100)+'%'};
+s.oninput=draw;draw();
+$('source').href=D.source;
+const show=i=>{const q=D.facts[i].quote,at=D.text.indexOf(q),k=Object.assign(document.createElement('mark'),{textContent:q,className:'on'});
+$('text').replaceChildren(D.text.slice(0,at),k,D.text.slice(at+q.length));$('text').scrollTop=k.offsetTop-60;
+[...$('facts').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+$('text').style.position='relative';$('text').style.whiteSpace='pre-line';
+D.facts.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.id='fact'+i;b.append(f.name,Object.assign(document.createElement('b'),{textContent:f.value}));b.onclick=()=>show(i);$('facts').append(b)});
+show(0);
+const c=D.counts;$('counts').textContent=`${c.total} forecasts: ${c.open} open, ${c.graded} graded, ${c.void} voided for wrong inputs. The first 20 came from the project this one replaced.`;
+for(const r of D.rows){const t=document.createElement('tr');for(const v of r)t.append(Object.assign(document.createElement('td'),{textContent:v}));$('rows').append(t)}
+$('built').textContent=D.built;
+}
+</script>
+</body>
+</html>
