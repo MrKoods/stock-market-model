@@ -148,7 +148,7 @@ def main() -> None:
     deals = json.loads((outcomes.OUT / "candidates.json").read_text(encoding="utf-8"))
     deals = [d for d in deals if d["sic"] != outcomes.draw.BLANK_CHECK]
     closed = [{**d, "outcome": "completed", "how": "filing codes"} for d in deals if plainly_closed(d)]
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(18) as pool:
         read = list(pool.map(safe, [d for d in deals if not plainly_closed(d)]))
     (outcomes.OUT / "outcomes.json").write_text(json.dumps(closed + read), encoding="utf-8")
     print("plainly closed", len(closed), "| read", len(read), Counter(d["outcome"] for d in read))

@@ -5,7 +5,7 @@ from datetime import date, timedelta
 import numpy as np
 import pytest
 
-from stock_market_model import daily, ledger, llm, odds, prices, sec, trade
+from stock_market_model import alerts, daily, ledger, llm, odds, prices, sec, trade
 from stock_market_model.sec import Filing
 
 TODAY = date(2027, 1, 4)
@@ -117,3 +117,48 @@ def test_a_paper_trade_needs_an_open_forecast():
     with pytest.raises(ledger.LedgerError):
         ledger.paper_trade("nope", {"price": 1})
     assert ledger.read() == []
+
+
+class Reply:
+    def __init__(self, body):
+        self.body = body
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.body
+
+
+def test_an_alert_goes_out_once_and_a_button_press_counts_once(world, monkeypatch):
+    sent = []
+    monkeypatch.setenv("SMM_ALERT_URL", "http://n8n/alert")
+    monkeypatch.setenv("SMM_ANSWER_URL", "http://n8n/answers")
+    monkeypatch.setattr(alerts.requests, "post", lambda url, json, **k: sent.append(json) or Reply({}))
+    key = go()["waiting"][0]["id"]
+    alerts.send()
+    alerts.send()
+    assert len(sent) == 1 and sent[0]["id"] == key and "ours" in sent[0]["text"]
+    pressed = [
+        {"id": key, "reply": "yes"},
+        {"id": key, "reply": "no"},
+        {"id": "9", "reply": "yes"},
+        "junk",
+        {"id": key},
+    ]
+    monkeypatch.setattr(alerts.requests, "get", lambda url, **k: Reply({"answers": pressed}))
+    assert alerts.collect(TODAY) == [f"{key}: yes"]
+    assert alerts.collect(TODAY) == [] and ledger.verify() == []
+
+
+def test_n8n_being_down_is_reported_and_the_alert_waits(world, monkeypatch):
+    def down(*a, **k):
+        raise alerts.requests.ConnectionError
+
+    monkeypatch.setenv("SMM_ALERT_URL", "http://n8n/alert")
+    monkeypatch.setenv("SMM_ANSWER_URL", "http://n8n/answers")
+    monkeypatch.setattr(alerts.requests, "post", down)
+    monkeypatch.setattr(alerts.requests, "get", down)
+    go()
+    assert "not sent" in alerts.send()[0] and "could not fetch" in alerts.collect(TODAY)[0]
+    assert not next(iter(daily.load("suggestions.json", {}).values())).get("sent")

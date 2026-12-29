@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import config, daily, ledger, mcp_server, pipeline, pricing, trace
+from . import alerts, config, daily, ledger, mcp_server, pipeline, pricing, trace
 
 
 def demo() -> dict[str, Any]:
@@ -60,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     run = sub.add_parser("run", help="the daily run: new filings, forecasts, suggestions, grading")
     run.add_argument("--publish", action="store_true", help="then send the record to its branch")
     sub.add_parser("waiting", help="paper trades waiting for a yes or no")
+    sub.add_parser("answers", help="fetch yes/no button presses from the phone")
     say = sub.add_parser("answer", help="say yes or no to a suggested paper trade")
     say.add_argument("id")
     say.add_argument("reply", choices=["yes", "no"])
@@ -79,7 +80,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "mcp":
             mcp_server.build().run("stdio")
         elif args.command == "run":
-            report = daily.run(date.today())
+            answered = alerts.collect(date.today())
+            report = daily.run(date.today()) | {"answered": answered}
+            report["problems"] += alerts.send()
             print(json.dumps(report, indent=1))
             sent = daily.publish() if args.publish else "sent"
             print(f"record: {sent}")
@@ -90,6 +93,8 @@ def main(argv: list[str] | None = None) -> int:
                     [s for s in daily.load("suggestions.json", {}).values() if s["answer"] == "waiting"], indent=1
                 )
             )
+        elif args.command == "answers":
+            print("\n".join(alerts.collect(date.today())) or "nothing new")
         elif args.command == "answer":
             print(daily.answer(args.id, args.reply == "yes", date.today()))
         elif args.command == "import-old":

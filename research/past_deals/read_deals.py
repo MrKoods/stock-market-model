@@ -52,7 +52,7 @@ def read(d: dict[str, Any]) -> str:
 def main() -> None:
     deals = chosen()
     print(Counter(d["outcome"] for d in deals), flush=True)
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(18) as pool:
         statuses = list(pool.map(read, deals))
     print(Counter((d["outcome"] == "ended", s) for d, s in zip(deals, statuses, strict=True)))
 
