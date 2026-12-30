@@ -101,7 +101,7 @@ $('text').replaceChildren(D.text.slice(0,at),k,D.text.slice(at+q.length));$('tex
 $('text').style.position='relative';$('text').style.whiteSpace='pre-line';
 D.facts.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.id='fact'+i;b.append(f.name,Object.assign(document.createElement('b'),{textContent:f.value}));b.onclick=()=>show(i);$('facts').append(b)});
 show(0);
-const c=D.counts;$('counts').textContent=`${c.total} forecasts: ${c.open} open, ${c.graded} graded, ${c.void} voided for wrong inputs. The first 20 came from the project this one replaced.`;
+const c=D.counts;$('counts').textContent=`${c.total} forecasts on ${c.deals} deals: ${c.open} open, ${c.graded} graded, ${c.void} voided for wrong inputs. The first 20 came from the project this one replaced.`;
 for(const r of D.rows){const t=document.createElement('tr');for(const v of r)t.append(Object.assign(document.createElement('td'),{textContent:v}));$('rows').append(t)}
 $('built').textContent=D.built;
 }
