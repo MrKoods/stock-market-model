@@ -12,14 +12,16 @@ sends the record to the `records` branch. Running it twice does no harm. A misse
 ## Put it on a schedule (Windows)
 
 Run this once in PowerShell, from the project folder. It runs on weekdays at 3:45 PM on this PC's clock (6:45 PM Eastern on
-a PC set to Pacific time), only while you are signed in, and catches up if the PC was off.
+a PC set to Pacific time), only while you are signed in. It wakes the PC if it is
+asleep, runs on battery, and catches up if the PC was off.
 
 ```powershell
 $here = (Get-Location).Path
 $command = "Set-Location '$here'; .venv\Scripts\smm.exe run --publish *>> state\daily.log"
 $action = New-ScheduledTaskAction -Execute powershell.exe -Argument "-NoProfile -WindowStyle Hidden -Command `"$command`""
 $when = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday -At 3:45PM
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 2)
+$when.StartBoundary = (Get-Date).AddDays(1).ToString('yyyy-MM-dd') + 'T15:45:00'  # local time, so it stays 3:45 all year
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 Register-ScheduledTask -TaskName StockMarketModel_Daily -Action $action -Trigger $when -Settings $settings
 ```
 

@@ -12,7 +12,7 @@ judgment: investigating an odd deal, the weekly review and suggesting improvemen
 | Work out the market's odds | `pricing.py` | Wrong math. There is one formula per kind of deal, and anything else is refused |
 | Record | `ledger.py` | Quiet edits, late forecasts and repeats |
 | Grade | `outcomes.py` | Grading on an unrelated filing. It must name the buyer and say what happened to the merger |
-| Score | `scoring.py` | Luck. Results are compared deal by deal with the market's odds |
+| Score | `scoring.py` | Luck. Results are compared deal by deal with the market's odds, and a deal forecast twice counts once |
 
 | Our own odds | `odds.py` | Overreach. It starts from the market's odds, and a penalty pulls every change toward zero |
 | Suggest a paper trade | `trade.py` | Trading for its own sake. Expected profit after costs must beat Treasury bills |

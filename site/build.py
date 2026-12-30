@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from stock_market_model import cli, ledger
+from stock_market_model import cli, ledger, scoring
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
@@ -49,7 +49,8 @@ def data() -> dict[str, Any]:
         )
     return {
         "market": market, "source": sample["source"], "text": text, "facts": facts, "rows": rows,
-        "counts": {"total": len(record), "open": states["open"], "graded": states["graded"], "void": states["void"]},
+        "counts": {"total": len(record), "deals": len({scoring.deal_of(f) for f in record}), "open": states["open"],
+                   "graded": states["graded"], "void": states["void"]},
         "built": datetime.now(UTC).strftime("%Y-%m-%d"),
     }  # fmt: skip
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -38,6 +39,23 @@ def compare(
     # A spread this small is rounding noise, not evidence.
     t = edge / (sd / math.sqrt(n)) if sd > 1e-12 else math.nan
     return Comparison(n, brier(p_model, happened), brier(p_market, happened), edge, t)
+
+
+def deal_of(forecast: dict[str, Any]) -> str:
+    """The company being bought. Forecast ids can't be used: one deal can have several forecasts, some of them carried
+    over from the old project."""
+    return str(forecast["ticker"]).upper()
+
+
+def live(forecasts: Sequence[dict[str, Any]]) -> Comparison | None:
+    """The graded forecasts in the record, each deal counted once. None until something is graded."""
+    done = [f for f in forecasts if f["status"] == "graded"]
+    if not done:
+        return None
+    return compare(
+        [float(f["p_model"]) for f in done], [float(f["p_market"]) for f in done],
+        [int(f["outcome"]) for f in done], [deal_of(f) for f in done],
+    )  # fmt: skip
 
 
 def calibration(p: Sequence[float], happened: Sequence[int], bins: int = 10) -> list[dict[str, float]]:
