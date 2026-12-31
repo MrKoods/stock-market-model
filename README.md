@@ -8,6 +8,24 @@ the profit if the deal closes. If it breaks, the stock usually falls back toward
 the odds the market puts on the deal. The goal is to find deals where those odds are wrong, and to trade them **on paper
 only**. [See the demo page](https://mrkoods.github.io/stock-market-model/).
 
+[![The demo page: a real deal, with the stock price between the old price and the offer, and the market's 72% odds that it closes](docs/images/demo.png)](https://mrkoods.github.io/stock-market-model/)
+
+## Why this matters outside the stock market
+
+Many businesses have people copying facts out of long documents: contracts, invoices, insurance claims. AI can do that in
+seconds, but its mistakes look just as confident as its right answers. This project is a working example of one way to
+handle that:
+
+1. **AI reads.** Two models pull out the same facts separately.
+2. **Code checks.** Do they agree, and is each key quote really in the document?
+3. **Unclear cases stop.** They are kept with a reason, not guessed.
+4. **A person decides** before anything is acted on.
+5. **Everything is recorded,** mistakes included.
+
+Mergers are a tough place to try it. The filings run to hundreds of pages, one wrong fact can look like a great trade, and
+each deal's ending shows whether the forecast was right. Only merger filings have been tested. Another kind of document
+would need its own questions, checks and accuracy test.
+
 ## Where it stands
 
 | Part | Status |
@@ -16,7 +34,7 @@ only**. [See the demo page](https://mrkoods.github.io/stock-market-model/).
 | Tamper-evident forecast record, cost tracking, read-only MCP server | Works |
 | Accuracy on 70 real, unseen filings | [Measured](docs/accuracy.md): of 33 readings it accepted, 27 (82%) had every fact right. It refused the rest |
 | Our own odds, tested on about 20 years of past deals | [Not enough data yet](docs/past-deals.md): 24 broken deals in the test years, and the rules ask for 30. The early sign is that our odds do **not** beat the market's |
-| Daily run: new filings, paper forecasts, grading | Works. First forecasts published on December 29, 2026. Scheduled every weekday from December 30 |
+| Daily run: new filings, paper forecasts, grading | Works. First forecasts published on December 29, 2026. Runs by itself every weekday since December 30 |
 | Yes/No alerts on the phone | [Built](docs/alerts.md), tested against a stand-in for Telegram |
 
 **There is no evidence that this beats the market.** The live paper forecasts are a test, not a claim.
@@ -61,6 +79,8 @@ flowchart LR
     O --> S{Clearly better than<br/>the market's?}
     S -- yes --> H[Ask the owner:<br/>paper trade?]
 ```
+
+![Four facts from a real filing, with the exact sentence behind one of them highlighted](docs/images/quotes.png)
 
 - **The AI only reads.** It gets no tools, makes no forecast and can't place an order. Code does the math.
 - **It would rather refuse than guess.** A missing deadline, an unclear offer or an odd result stops the deal.
