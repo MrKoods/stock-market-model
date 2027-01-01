@@ -62,3 +62,14 @@ so both forecasts stand.
 **What changed:** the price is now always fetched again at the moment of the forecast.
 
 **Lesson:** the day a price was fetched is not the day it is from.
+
+## 7. A fact that was always zero (found and fixed 2027-01-01)
+
+"Do the buyer's own shareholders have to vote?" was one of the six facts behind our odds. The code looked it up under a name the
+reader never filled in, so it was 0 for all 219 training deals. The test for it also passed, because its made-up deal
+happened to expect a 0.
+
+**What changed:** it is now a question of its own, asked for deals paid in stock. A yes needs an exact quote. A deal where the
+question wasn't answered is refused instead of counted as a no. A test now fails if any fact can't change.
+
+**Lesson:** check that every input varies in the real data before fitting anything to it.

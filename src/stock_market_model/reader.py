@@ -292,3 +292,48 @@ def read(company: str, form: str, text: str, runner: llm.Runner | None = None) -
 def _reading(task: str, question: str, runner: llm.Runner | None) -> dict[str, Any]:
     answer = llm.ask(task, question, runner=runner)
     return answer if isinstance(answer, dict) else {}
+
+
+# Asked on its own, so the main question (and its measured accuracy) stays exactly as it was.
+_VOTE_PASSAGE = (
+    r"(?:share)?holders[^.]{0,200}(?:approv|adopt|vote)[^.]{0,250}(?:issu|merger|combination)"
+    r"|(?:approv|adopt|vote)[^.]{0,250}(?:issu|merger|combination)[^.]{0,200}(?:share)?holders"
+)
+
+
+def buyer_vote(text: str, buyer: str, runner: llm.Runner | None = None) -> bool | None:
+    """Must the BUYER's shareholders approve something before this deal can close? None if the answers don't check out.
+
+    A yes needs an exact quote from the filing, and both models have to give the same answer.
+    """
+    name = re.escape(next((w for w in re.findall(r"[\w&'-]+", buyer) if w.lower() != "the"), buyer))
+    near = [m.start() for m in re.finditer(_VOTE_PASSAGE, text, re.I)]
+    named = [i for i in near if re.search(rf"{name}|parent|buyer|acquir", text[max(0, i - 200) : i + 500], re.I)]
+    shown: list[str] = []
+    last = -2_000
+    for i in named:
+        if i - last > 1_200 and len(shown) < 20:
+            shown.append(text[max(0, i - 400) : i + 800])
+            last = i
+    question = (
+        f"Below are parts of a merger filing. The buyer is {buyer}. Must the BUYER's own shareholders (or those of its "
+        "listed parent) approve the merger or the issue of new shares before the deal can close? A vote by the "
+        "shareholders of the company being bought does not count. Answer ONLY a JSON object with exactly these keys:\n"
+        '  "buyer_vote": true or false (false if the filing says no such vote is needed, or mentions none)\n'
+        '  "quote": one continuous passage copied character for character (under 250 characters) that shows a true '
+        "answer, else null\n"
+        f"{llm.UNTRUSTED}\n\n--- FILING TEXT ---\n{text[:15_000]}\n[...]\n" + "\n[...]\n".join(shown)
+    )
+    answers = [_reading(t, question, runner) for t in ("read", "check")]
+    said = [a.get("buyer_vote") for a in answers]
+    if said[0] is not said[1] or not isinstance(said[0], bool):
+        answers.append(_reading("settle", question, runner))
+        said.append(answers[-1].get("buyer_vote"))
+    for value in (True, False):
+        if sum(v is value for v in said) < 2:
+            continue
+        quotes = [_squash(str(a.get("quote") or "")) for a in answers if a.get("buyer_vote") is True]
+        if value and not any(len(q) >= 12 and q in _squash(text) for q in quotes):
+            return None
+        return value
+    return None

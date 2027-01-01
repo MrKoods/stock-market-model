@@ -7,6 +7,7 @@ dividend payer.
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import date
 
 Prices = Callable[[str], float | None]
 
@@ -19,6 +20,14 @@ def last_close(ticker: str) -> float | None:
         return None
     closes = bars["Close"].dropna()
     return float(closes.iloc[-1]) if len(closes) else None
+
+
+def closes(ticker: str, start: date, end: date) -> list[tuple[date, float]]:
+    """Daily closes from `start` up to, but not including, `end`."""
+    import yfinance as yf
+
+    bars = yf.Ticker(ticker.replace(".", "-")).history(start=str(start), end=str(end), auto_adjust=False)
+    return [(t.date(), float(v)) for t, v in bars["Close"].dropna().items()] if len(bars) else []
 
 
 def bill_rate() -> float:

@@ -17,13 +17,15 @@ import numpy as np
 import numpy.typing as npt
 
 from . import config
-from .pricing import Refused, before_price, offer_value
+from .market import Conditions
+from .pricing import Refused, before_price, fair_odds, offer_value
 
 Array = npt.NDArray[np.float64]
-FACTS = ("market", "years_to_deadline", "all_cash", "financing_condition", "foreign_review", "buyer_vote", "premium")
+FACTS = (
+    "market", "years_to_deadline", "financing_condition", "foreign_review", "buyer_vote", "above_offer", "credit_gap",
+)  # fmt: skip
 PENALTIES = (0.3, 1.0, 3.0, 10.0, 30.0, 100.0)
 _REVIEW = re.compile(r"cfius|committee on foreign|samr|mofcom|china|national security|foreign investment|dcsa", re.I)
-_BUYER_VOTE = re.compile(r"buyer|acquir|parent|purchaser", re.I)
 
 
 def logit(p: Any) -> Array:
@@ -31,7 +33,10 @@ def logit(p: Any) -> Array:
     return np.log(x / (1 - x))
 
 
-def raw_odds(terms: Mapping[str, Any], price: float, buyer_price: float | None) -> float:
+def raw_odds(
+    terms: Mapping[str, Any], price: float, buyer_price: float | None, on: date, c: Conditions,
+    interest: bool = False, moved: bool = True,
+) -> float:  # fmt: skip
     """The market's odds held between 1% and 99%. Unlike the live check, odd-looking odds are kept."""
     before = before_price(terms)
     if not before:
@@ -39,23 +44,38 @@ def raw_odds(terms: Mapping[str, Any], price: float, buyer_price: float | None) 
     offer = offer_value(terms, buyer_price)
     if offer - before < 0.05 * offer:
         raise Refused("the offer is too close to the pre-deal price")
-    return float(np.clip((price - before) / (offer - before), 0.01, 0.99))
+    return fair_odds(price, offer, before, years_to_deadline(terms, on), c, interest, moved)
 
 
-def facts(terms: Mapping[str, Any], price: float, buyer_price: float | None, on: date) -> list[float]:
-    """One row of numbers for a deal, in the order of FACTS."""
+def years_to_deadline(terms: Mapping[str, Any], on: date) -> float:
+    return (date.fromisoformat(str(terms["outside_date"])) - on).days / 365
+
+
+def every_fact(
+    terms: Mapping[str, Any], price: float, buyer_price: float | None, on: date, c: Conditions
+) -> dict[str, float]:
+    """All the facts the odds have ever used, by name. FACTS says which ones count now."""
     before, offer = before_price(terms) or 0.0, offer_value(terms, buyer_price)
-    votes, reviews = terms.get("shareholder_votes") or [], terms.get("regulatory_approvals") or []
-    days = (date.fromisoformat(str(terms["outside_date"])) - on).days
-    return [
-        float(logit(raw_odds(terms, price, buyer_price))),
-        min(max(days / 365, 0.0), 2.0),
-        float(terms.get("consideration") == "cash"),
-        float(terms.get("financing_condition") is True),
-        float(bool(_REVIEW.search(str(reviews)))),
-        float(any(_BUYER_VOTE.search(str(v)) for v in (votes if isinstance(votes, list) else [votes]))),
-        float(np.clip(offer / before - 1, 0, 2)),
-    ]
+    if terms.get("consideration") != "cash" and not isinstance(terms.get("buyer_vote"), bool):
+        # Counting "never asked" as "no" is how this fact stayed 0 for every deal until 2027.
+        raise Refused("paid in stock, but nobody checked whether the buyer's holders must vote")
+    return {
+        "market": float(logit(raw_odds(terms, price, buyer_price, on, c))),
+        "years_to_deadline": min(max(years_to_deadline(terms, on), 0.0), 2.0),
+        "all_cash": float(terms.get("consideration") == "cash"),
+        "financing_condition": float(terms.get("financing_condition") is True),
+        "foreign_review": float(bool(_REVIEW.search(str(terms.get("regulatory_approvals") or [])))),
+        "buyer_vote": float(terms.get("buyer_vote") is True),
+        "premium": float(np.clip(offer / before - 1, 0, 2)) if before else 0.0,
+        "above_offer": float(price > offer),
+        "credit_gap": c.credit_gap,
+    }
+
+
+def facts(terms: Mapping[str, Any], price: float, buyer_price: float | None, on: date, c: Conditions) -> list[float]:
+    """One row of numbers for a deal, in the order of FACTS."""
+    row = every_fact(terms, price, buyer_price, on, c)
+    return [row[name] for name in FACTS]
 
 
 @dataclass(frozen=True)

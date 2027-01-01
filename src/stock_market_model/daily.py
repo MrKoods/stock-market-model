@@ -13,7 +13,7 @@ from dataclasses import asdict
 from datetime import date, datetime, timedelta
 from typing import Any
 
-from . import config, ledger, odds, outcomes, pipeline, prices, sec, trade
+from . import config, ledger, market, odds, outcomes, pipeline, prices, pricing, reader, sec, trade
 
 FORM = "DEFM14A"
 MAX_TRIES = 3
@@ -58,6 +58,8 @@ def read_one(d: dict[str, Any], today: date) -> None:
         raise LookupError("the filing is gone")
     text = sec.main_document(r.content.decode("utf-8", "replace"), FORM)
     got = pipeline.assess(d["ticker"], FORM, text, prices.last_close, d["ticker"])
+    if got["status"] == "verified" and got["terms"].get("consideration") != "cash":
+        got["terms"]["buyer_vote"] = reader.buyer_vote(text, str(got["terms"].get("acquirer_name")))
     d.update(status=got["status"], why=got["refused"] or "; ".join(got["problems"]), terms=got["terms"],
              sources=got["sources"], market=got["market"], buyer=got["terms"].get("acquirer_name"),
              priced=str(today))  # fmt: skip
@@ -77,13 +79,27 @@ def forecast_one(key: str, d: dict[str, Any], today: date, bill_rate: float) -> 
         d["why"] = again["refused"]
         return None
     d.update(market=again["market"], priced=str(today))
-    market, ours, m = models["market"], models["ours"], d["market"]
+    m, signed = d["market"], str(d["terms"].get("signed_date"))
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", signed):
+        d["why"] = "no signing date"
+        return None
+    day = date.fromisoformat(signed)
+    history = prices.closes(d["ticker"], day - timedelta(days=370), day + timedelta(days=8))
+    if wrong := pricing.wrong_before(d["terms"], history):
+        d["why"] = f"held for review: {wrong}"
+        return None
     deadline = date.fromisoformat(d["terms"]["outside_date"])
     if deadline <= today:
         d["why"] = "past its deadline"
         return None
-    row = odds.facts(d["terms"], m["price"], m.get("buyer_price"), today)
-    p_market, p_ours = (min(0.999, max(0.001, float(p[0]))) for p in (market.predict([row[:1]]), ours.predict([row])))
+    now = market.conditions(day, today)
+    try:
+        row = odds.facts(d["terms"], m["price"], m.get("buyer_price"), today, now)
+    except pricing.Refused as e:
+        d["why"] = str(e)
+        return None
+    both = (models["market"].predict([row[:1]]), models["ours"].predict([row]))
+    p_market, p_ours = (min(0.999, max(0.001, float(p[0]))) for p in both)
     ledger.add_forecast({
         "id": key, "ticker": d["ticker"], "cik": d["cik"], "question": "holders get the agreed deal or better",
         "p_model": round(p_ours, 4),
@@ -91,7 +107,8 @@ def forecast_one(key: str, d: dict[str, Any], today: date, bill_rate: float) -> 
         "buyer": d["buyer"], "deadline": str(deadline), "filing": d["url"], "model": models["name"],
     })  # fmt: skip
     d["forecast"] = True
-    idea = trade.weigh(d["terms"]["consideration"], m["price"], m["offer"], m["before"], p_ours, p_market, today,
+    floor = pricing.break_price(m["offer"], m["before"], now)
+    idea = trade.weigh(d["terms"]["consideration"], m["price"], m["offer"], floor, p_ours, p_market, today,
                        deadline, bill_rate)  # fmt: skip
     d["idea"] = asdict(idea)
     if not idea.suggested:

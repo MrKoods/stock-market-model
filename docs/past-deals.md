@@ -38,6 +38,25 @@ failures.
 The scores for the corrected odds and for ours come from deals held out of each fit. The other two were measured on the
 same deals they describe.
 
+## Changes tried on 2027-01-01
+
+The [rules](../research/past_deals/RULES.md) were committed before any of this was scored. Training years only: each year from
+2009 to 2016 is predicted from the years before it. That leaves 133 deals, 14 of them broken, so every difference here could
+be luck.
+
+| Odds | Average squared error (lower is better) | Kept? |
+|---|---|---|
+| A flat guess: the average of earlier years | **0.0234** | Reported only |
+| Corrected market, old formula | 0.0249 | |
+| + interest | 0.0249 | No, no change |
+| + break price moves with the market | 0.0243 | Yes |
+| + both | 0.0243 | |
+| Ours with the old facts | 0.0279 | |
+| Ours with the new facts | 0.0243 | Yes |
+
+**Our odds are less wrong than before, but still show no skill:** they match the corrected market, and a flat guess did slightly
+better than either. The sections above describe the odds before this change.
+
 ## What happens next
 
 1. Ten more broken deals in the test years were read without trouble, but their filings print no current price. A price history

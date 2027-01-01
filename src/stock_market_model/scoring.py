@@ -48,14 +48,33 @@ def deal_of(forecast: dict[str, Any]) -> str:
 
 
 def live(forecasts: Sequence[dict[str, Any]]) -> Comparison | None:
-    """The graded forecasts in the record, each deal counted once. None until something is graded."""
-    done = [f for f in forecasts if f["status"] == "graded"]
+    """The score of finished months only, each deal counted once. None until there is one.
+
+    Deals that close are graded within days, while a broken one waits months for a possible better offer. Scoring deals
+    as they finish would therefore look too good at first. So a deal counts only once every deal forecast
+    in the same month is finished.
+    """
+    unfinished = {month_of(f) for f in forecasts if f["status"] == "open"}
+    done = [f for f in forecasts if f["status"] == "graded" and month_of(f) not in unfinished]
     if not done:
         return None
     return compare(
         [float(f["p_model"]) for f in done], [float(f["p_market"]) for f in done],
         [int(f["outcome"]) for f in done], [deal_of(f) for f in done],
     )  # fmt: skip
+
+
+def month_of(forecast: dict[str, Any]) -> str:
+    return str(forecast["made_utc"])[:7]
+
+
+def progress(forecasts: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """How far each month's forecasts are, so nobody mistakes early grades for a result."""
+    out = []
+    for month in sorted({month_of(f) for f in forecasts}):
+        states = [f["status"] for f in forecasts if month_of(f) == month]
+        out.append({"month": month, **{s: states.count(s) for s in ("open", "graded", "void")}})
+    return out
 
 
 def calibration(p: Sequence[float], happened: Sequence[int], bins: int = 10) -> list[dict[str, float]]:
