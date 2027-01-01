@@ -17,3 +17,14 @@ Written 2027-01-01, before any of these filings was read by the reader or a labe
 - **Good enough:** at least 90% of its answers right. Below that, the fact is taken out of the odds until it is fixed.
 - The key is made by AI, and its model is also the one that settles ties for the reader, so the two are not fully
   independent. No person has checked it.
+
+## The key, checked before the reader ran (2027-01-01)
+
+29 of the 40 filings count: 19 where the buyer's holders vote and 10 where they don't. The other 11 aren't a company being bought
+for shares. In 9 of the 29 the "joint proxy" rule disagreed or the quote wasn't found word for word. Each was read again, and
+no answer changed.
+
+- **No vote, though the words appear:** Resource Apartment REIT III, Icoria, Gilman Ciocia and Susser. Their filings use "joint
+  proxy" loosely. Icoria's only vote condition is its own holders'. Susser's says outright that the buyer's holders don't vote.
+- **Vote, though the words don't appear:** Kansas City Southern, Viacom and GrubHub. The buyer's holders got separate papers.
+- **Quote spans a line or cell break:** WashingtonFirst and Janus. Both filings clearly describe the buyer's vote.

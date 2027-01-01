@@ -100,6 +100,19 @@ def main() -> None:
         lists[name] = report(by_year(x, y, w, year, ours), error(market[best]))
     out["ours"] = lists
     out["facts kept"] = min(lists, key=lambda n: (lists[n]["error"], n != "old facts"))
+    # The second change of 2027-01-01: two more facts on top of the list kept above.
+    extra = {"listed_buyer": [float(bool(p[0].get("acquirer_ticker"))) for p in got],
+             "fee_ratio": [p[0]["fee_ratio"] for p in got]}  # fmt: skip
+    base_x = np.column_stack([first[best][:, 0], *(np.array([f[n] for f in facts]) for n in NEW[1:])])
+    base_p = error(by_year(base_x, y, w, year, ours))
+    tried = {}
+    for name, names in (("as kept", ()), ("+ listed buyer", ("listed_buyer",)), ("+ buyer's fee", ("fee_ratio",)),
+                        ("+ both", ("listed_buyer", "fee_ratio"))):  # fmt: skip
+        x = np.column_stack([base_x, *(np.array(extra[n]) for n in names)])
+        tried[name] = report(by_year(x, y, w, year, ours), base_p)
+    out["more facts"] = tried
+    out["more facts kept"] = min(tried, key=lambda n: (tried[n]["error"], list(tried).index(n)))
+    out["deals with"] = {n: int(np.count_nonzero(v)) for n, v in extra.items()}
     moves = np.array([p[4].index_move for p in got])
     out["index moved over 5%"] = int((np.abs(moves - 1) > 0.05).sum())
     out["buyer's vote"] = int(sum(f["buyer_vote"] for f in facts))

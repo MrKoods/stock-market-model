@@ -18,7 +18,7 @@ import read_deals
 import read_votes
 
 from stock_market_model import market, odds, reader
-from stock_market_model.pricing import Refused
+from stock_market_model.pricing import Refused, number
 
 FIRST_TEST_DAY = "2017-01-01"
 RESULT = outcomes.Path(__file__).with_name("result.json")
@@ -26,6 +26,17 @@ RESULT = outcomes.Path(__file__).with_name("result.json")
 
 VOTES = read_votes.saved()
 Parts = tuple[dict[str, Any], float, float | None, date, market.Conditions]
+
+
+def fee_ratio(r: dict[str, Any]) -> float:
+    """The buyer's walk-away fee over the target's, 0 if there is none or the two readings differ on either."""
+    found = []
+    for name in ("reverse_termination_fee", "termination_fee_target"):
+        a, b = number(r["terms"].get(name)), number(r["check"].get(name))
+        if not a or not b or abs(a - b) > 0.005 * max(a, b):
+            return 0.0
+        found.append(a)
+    return min(found[0] / found[1], 4.0)
 
 
 def parts(d: dict[str, Any]) -> tuple[Parts | None, str]:
@@ -46,7 +57,7 @@ def parts(d: dict[str, Any]) -> tuple[Parts | None, str]:
         filed = date.fromisoformat(d["filed"])
         if not 0 <= (filed - on).days <= 60:
             return None, "the current price isn't recent"
-        terms = r["terms"] | {"buyer_vote": VOTES.get(read_votes.key(d))}
+        terms = r["terms"] | {"buyer_vote": VOTES.get(read_votes.key(d)), "fee_ratio": fee_ratio(r)}
         signed = str(terms.get("signed_date"))
         # Without a signing date the old price can't be moved with the market, so it stays as printed.
         c = market.conditions(date.fromisoformat(signed) if signed[:2] in ("19", "20") else on, on)
