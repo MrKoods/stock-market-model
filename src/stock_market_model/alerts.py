@@ -19,8 +19,9 @@ def _headers() -> dict[str, str]:
 
 
 def text_for(s: dict[str, Any]) -> str:
+    odd = f"Unusual deal: {s['odd']}\n" if s.get("odd") else ""
     return (
-        f"{s['ticker']}: paper trade?\n"
+        f"{s['ticker']}: paper trade?\n{odd}"
         f"Price ${s['price']:.2f}, offer ${s['offer']:.2f}, deadline {s['deadline']}\n"
         f"Odds it closes: ours {s['p_ours']:.0%}, market {s['p_market']:.0%}\n"
         f"Expected profit {s['expected']:.1%} after costs, Treasury bills {s['hurdle']:.1%}\n"

@@ -23,6 +23,7 @@ from .pricing import Refused, before_price, fair_odds, offer_value
 Array = npt.NDArray[np.float64]
 FACTS = (
     "market", "years_to_deadline", "financing_condition", "foreign_review", "buyer_vote", "above_offer", "credit_gap",
+    "listed_buyer",
 )  # fmt: skip
 PENALTIES = (0.3, 1.0, 3.0, 10.0, 30.0, 100.0)
 _REVIEW = re.compile(r"cfius|committee on foreign|samr|mofcom|china|national security|foreign investment|dcsa", re.I)
@@ -69,6 +70,7 @@ def every_fact(
         "premium": float(np.clip(offer / before - 1, 0, 2)) if before else 0.0,
         "above_offer": float(price > offer),
         "credit_gap": c.credit_gap,
+        "listed_buyer": float(bool(terms.get("acquirer_ticker"))),
     }
 
 

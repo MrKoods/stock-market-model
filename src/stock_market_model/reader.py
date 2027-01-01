@@ -294,6 +294,11 @@ def _reading(task: str, question: str, runner: llm.Runner | None) -> dict[str, A
     return answer if isinstance(answer, dict) else {}
 
 
+def confirm(company: str, form: str, text: str, terms: dict[str, Any], runner: llm.Runner | None = None) -> list[str]:
+    """One more reading, by the strongest model, for a deal that looks strange. Empty if it agrees in full."""
+    return problems(_reading("settle", prompt(company, form, text), runner), terms, text)
+
+
 # Asked on its own, so the main question (and its measured accuracy) stays exactly as it was.
 _VOTE_PASSAGE = (
     r"(?:share)?holders[^.]{0,200}(?:approv|adopt|vote)[^.]{0,250}(?:issu|merger|combination)"

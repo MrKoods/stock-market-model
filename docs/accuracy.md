@@ -46,3 +46,12 @@ version 5.1 has no clean score.
 
 Files: [filings](../evals/real/filings.csv), [labeling rules](../evals/real/LABELING.md),
 [answer key](../evals/real/answers.json), [results](../evals/real/results-reader-v5.json).
+
+## The buyer's-vote question (2027-01-01)
+This question is asked separately, for deals paid in stock. Forty unseen filings were drawn, and 29 turned out to be a company being
+bought for shares. **The reader was right on all 29:** 19 where the buyer's holders vote and 10 where they don't. With 29
+filings the true rate could still be as low as about 88%.
+
+The key was made by AI, and its model also settles ties for the reader, so the two are not fully independent. A rule without
+AI checked the key, and every difference was read again. [Rules and key check](../evals/votes/RULES.md),
+[key](../evals/votes/answers.json), [results](../evals/votes/results.json).

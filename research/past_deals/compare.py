@@ -101,8 +101,7 @@ def main() -> None:
     out["ours"] = lists
     out["facts kept"] = min(lists, key=lambda n: (lists[n]["error"], n != "old facts"))
     # The second change of 2027-01-01: two more facts on top of the list kept above.
-    extra = {"listed_buyer": [float(bool(p[0].get("acquirer_ticker"))) for p in got],
-             "fee_ratio": [p[0]["fee_ratio"] for p in got]}  # fmt: skip
+    extra = {"listed_buyer": [f["listed_buyer"] for f in facts], "fee_ratio": [p[0]["fee_ratio"] for p in got]}
     base_x = np.column_stack([first[best][:, 0], *(np.array([f[n] for f in facts]) for n in NEW[1:])])
     base_p = error(by_year(base_x, y, w, year, ours))
     tried = {}

@@ -1,3 +1,4 @@
+# ruff: noqa: E501 (the question is kept exactly as it was asked)
 """Make the answer key for the vote test. The labeler never sees the reader's answers.
 
 python evals/votes/label.py

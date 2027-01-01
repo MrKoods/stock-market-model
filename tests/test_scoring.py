@@ -59,6 +59,13 @@ def test_early_grades_wait_for_the_rest_of_their_month():
     assert scoring.progress(january)[0] == {"month": "2027-01", "open": 1, "graded": 1, "void": 0}
 
 
+def test_updates_stay_out_of_the_score():
+    first = graded("AAA", 0.97, 0.95, 1)
+    update = graded("AAA", 0.20, 0.95, 1, update=True)
+    assert scoring.live([first, update]) == scoring.live([first])
+    assert scoring.progress([first, update])[0]["graded"] == 1
+
+
 def test_calibration():
     assert scoring.calibration([0.95, 0.95, 1.0, 0.2], [1, 0, 1, 0]) == [
         {"from": 0.2, "n": 1, "said": 0.2, "happened": 0.0},

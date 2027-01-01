@@ -1,0 +1,184 @@
+{
+ "filings": 29,
+ "answered": 29,
+ "right": 29,
+ "yes_right": "19 of 19",
+ "no_right": "10 of 10",
+ "not_right": [],
+ "rows": [
+  {
+   "id": "1652926",
+   "company": "Resource Apartment REIT III, Inc.",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "54480",
+   "company": "KANSAS CITY SOUTHERN",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1476264",
+   "company": "WashingtonFirst Bankshares, Inc.",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "850606",
+   "company": "COMMUNITY FINANCIAL CORP /VA/",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "1485176",
+   "company": "Fox Chase Bancorp Inc",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1576044",
+   "company": "QEP Midstream Partners, LP",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "1094742",
+   "company": "MAINSTREET BANKSHARES INC",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "1161448",
+   "company": "CBOT HOLDINGS  INC",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1316360",
+   "company": "IHS Inc.",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1268659",
+   "company": "PROLOR Biotech, Inc.",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1415020",
+   "company": "Thompson Creek Metals Co Inc.",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "914374",
+   "company": "SOUTHWEST BANCORP INC",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1047884",
+   "company": "ANWORTH MORTGAGE ASSET CORP",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1604416",
+   "company": "Nexeo Solutions, Inc.",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "914138",
+   "company": "MIDDLEBURG FINANCIAL CORP",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "351077",
+   "company": "CITIZENS REPUBLIC BANCORP, INC.",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1057217",
+   "company": "Icoria, Inc.",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "1615817",
+   "company": "C&J Energy Services, Inc.",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1572758",
+   "company": "Cole Office & Industrial REIT (CCIT II), Inc.",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "914142",
+   "company": "GILMAN CIOCIA, INC.",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "1062438",
+   "company": "PULASKI FINANCIAL CORP",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1361709",
+   "company": "Susser Holdings CORP",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "1339947",
+   "company": "Viacom Inc.",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1521847",
+   "company": "Amplify Energy Corp",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "860519",
+   "company": "SAVANNAH BANCORP INC",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1094392",
+   "company": "RUDOLPH TECHNOLOGIES INC",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1133862",
+   "company": "PACIFICA BANCORP INC",
+   "key": false,
+   "reader": false
+  },
+  {
+   "id": "1594109",
+   "company": "GrubHub Inc.",
+   "key": true,
+   "reader": true
+  },
+  {
+   "id": "1065865",
+   "company": "JANUS CAPITAL GROUP INC",
+   "key": true,
+   "reader": true
+  }
+ ]
+}

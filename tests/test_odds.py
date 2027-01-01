@@ -46,7 +46,9 @@ def test_raw_odds_and_facts():
 def test_every_fact_the_odds_use_can_change():
     """The buyer's vote was 0 for all 219 past deals, because it was looked up under a name the reader never filled."""
     stock = TERMS | {"consideration": "stock", "cash_per_share": 0, "stock_ratio": 1, "stock_issuer": "acquirer"}
-    other = {"buyer_vote": True, "financing_condition": True, "regulatory_approvals": [], "outside_date": "2028-01-01"}
+    other = {"buyer_vote": True, "financing_condition": True, "regulatory_approvals": [],
+             "outside_date": "2028-01-01",
+             "acquirer_ticker": "BRCH"}  # fmt: skip
     a = odds.facts(stock | {"buyer_vote": False}, 48, 50, DAY, CALM)
     b = odds.facts(stock | other, 50.5, 50, DAY, Conditions(0.04, 1.0, 5.0))
     assert all(x != y for x, y in zip(a, b, strict=True))
