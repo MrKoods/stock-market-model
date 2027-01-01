@@ -17,6 +17,8 @@ from . import config, ledger, market, odds, outcomes, pipeline, prices, pricing,
 
 FORM = "DEFM14A"
 MAX_TRIES = 3
+UPDATE_MOVE = 0.02  # a smaller change in the odds isn't worth a new entry
+UPDATE_DAYS = 30
 ANSWER_DAYS = 3  # a suggestion nobody answers expires: the price has moved on
 
 
@@ -60,86 +62,142 @@ def read_one(d: dict[str, Any], today: date) -> None:
     got = pipeline.assess(d["ticker"], FORM, text, prices.last_close, d["ticker"])
     if got["status"] == "verified" and got["terms"].get("consideration") != "cash":
         got["terms"]["buyer_vote"] = reader.buyer_vote(text, str(got["terms"].get("acquirer_name")))
-    d.update(status=got["status"], why=got["refused"] or "; ".join(got["problems"]), terms=got["terms"],
+    d.update(status=got["status"], why="; ".join(got["problems"]) or got["refused"], terms=got["terms"],
              sources=got["sources"], market=got["market"], buyer=got["terms"].get("acquirer_name"),
              priced=str(today))  # fmt: skip
 
 
+def of_deal(key: str) -> list[dict[str, Any]]:
+    """Every forecast of one deal in the record, oldest first. Updates carry the first one's id under `deal`."""
+    return [f for f in ledger.forecasts() if key in (f["id"], f.get("deal"))]
+
+
+def worth_updating(last: dict[str, Any], p_ours: float, p_market: float, today: date) -> bool:
+    """Has either set of odds moved enough since the last forecast, or has a month gone by?"""
+    moved = max(abs(p_ours - float(last["p_model"])), abs(p_market - float(last["p_market"])))
+    return moved >= UPDATE_MOVE or (today - date.fromisoformat(last["made_utc"][:10])).days >= UPDATE_DAYS
+
+
+def not_trusted(d: dict[str, Any], odd: str) -> str:
+    """Why this deal's facts aren't safe to use, or "" if they are. Each check is done once and remembered."""
+    if not d.get("before_checked"):
+        signed = str(d["terms"].get("signed_date"))
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", signed):
+            return "no signing date"
+        day = date.fromisoformat(signed)
+        history = prices.closes(d["ticker"], day - timedelta(days=370), day + timedelta(days=8))
+        if wrong := pricing.wrong_before(d["terms"], history):
+            return f"held for review: {wrong}"
+        d["before_checked"] = True
+    if odd and "confirmed" not in d:
+        # A strange price means a deal in trouble or a misread offer. The strongest model reads it again to tell which.
+        r = sec.get(d["url"])
+        if r is None:
+            raise LookupError("the filing is gone")
+        text = sec.main_document(r.content.decode("utf-8", "replace"), FORM)
+        d["confirmed"] = not reader.confirm(d["ticker"], FORM, text, d["terms"])
+    if odd and not d["confirmed"]:
+        return f"{odd}. A third reading did not agree"
+    return ""
+
+
 def forecast_one(key: str, d: dict[str, Any], today: date, bill_rate: float) -> dict[str, Any] | None:
-    """Record our odds for a priced deal. Returns a paper-trade suggestion if there is one."""
+    """Record our odds for a priced deal, the first time and again when they move. Returns a suggested paper
+    trade if there is one."""
     models = odds.load()
-    if models is None or not d.get("market") or d.get("forecast"):
+    if models is None or d["status"] != "verified":
         return None
-    if key in {f["id"] for f in ledger.forecasts()}:  # recorded, but the run stopped before noting it here
-        d["forecast"] = True
-        return None
-    # Always fetch the price again. One fetched earlier today, before the close, is yesterday's.
-    again = pipeline.priced(d["terms"], d["ticker"], prices.last_close)
-    if not again["market"]:
-        d["why"] = again["refused"]
-        return None
-    d.update(market=again["market"], priced=str(today))
-    m, signed = d["market"], str(d["terms"].get("signed_date"))
-    if not re.fullmatch(r"\d{4}-\d\d-\d\d", signed):
-        d["why"] = "no signing date"
-        return None
-    day = date.fromisoformat(signed)
-    history = prices.closes(d["ticker"], day - timedelta(days=370), day + timedelta(days=8))
-    if wrong := pricing.wrong_before(d["terms"], history):
-        d["why"] = f"held for review: {wrong}"
+    earlier = of_deal(key)
+    if any(f["status"] != "open" for f in earlier):
         return None
     deadline = date.fromisoformat(d["terms"]["outside_date"])
     if deadline <= today:
         d["why"] = "past its deadline"
         return None
-    now = market.conditions(day, today)
+    # Always fetch the price again. One fetched earlier today, before the close, is yesterday's.
+    again = pipeline.priced(d["terms"], d["ticker"], prices.last_close, allow_odd=True)
+    if not again["market"]:
+        d["why"] = again["refused"]
+        return None
+    m = again["market"]
+    d.update(market=m, priced=str(today))
+    if why := not_trusted(d, m["odd"]):
+        d["why"] = why
+        return None
+    now = market.conditions(date.fromisoformat(d["terms"]["signed_date"]), today)
     try:
-        row = odds.facts(d["terms"], m["price"], m.get("buyer_price"), today, now)
+        row = odds.facts(d["terms"], m["price"], m["buyer_price"], today, now)
     except pricing.Refused as e:
         d["why"] = str(e)
         return None
     both = (models["market"].predict([row[:1]]), models["ours"].predict([row]))
     p_market, p_ours = (min(0.999, max(0.001, float(p[0]))) for p in both)
+    d["why"] = ""
+    if earlier and not worth_updating(earlier[-1], p_ours, p_market, today):
+        return None
+    fid = f"{key}-{today:%Y%m%d}" if earlier else key
     ledger.add_forecast({
-        "id": key, "ticker": d["ticker"], "cik": d["cik"], "question": "holders get the agreed deal or better",
+        "id": fid, "ticker": d["ticker"], "cik": d["cik"], "question": "holders get the agreed deal or better",
         "p_model": round(p_ours, 4),
         "p_market": round(p_market, 4), "p_market_raw": m["odds"], "event_utc": f"{deadline}T21:00:00Z",
         "buyer": d["buyer"], "deadline": str(deadline), "filing": d["url"], "model": models["name"],
-    })  # fmt: skip
-    d["forecast"] = True
+    } | ({"deal": key, "update": True} if earlier else {}) | ({"odd": m["odd"]} if m["odd"] else {}))  # fmt: skip
     floor = pricing.break_price(m["offer"], m["before"], now)
     idea = trade.weigh(d["terms"]["consideration"], m["price"], m["offer"], floor, p_ours, p_market, today,
                        deadline, bill_rate)  # fmt: skip
     d["idea"] = asdict(idea)
-    if not idea.suggested:
+    if not idea.suggested or any("paper_trade" in f for f in earlier):
         return None
-    return {"id": key, "ticker": d["ticker"], "price": m["price"], "offer": m["offer"], "deadline": str(deadline),
-            "p_ours": round(p_ours, 3), "p_market": round(p_market, 3), "expected": idea.expected,
-            "hurdle": idea.hurdle, "filing": d["url"], "asked": str(today), "answer": "waiting"}  # fmt: skip
+    return {"id": fid, "deal": key, "ticker": d["ticker"], "price": m["price"], "offer": m["offer"],
+            "deadline": str(deadline), "p_ours": round(p_ours, 3), "p_market": round(p_market, 3),
+            "expected": idea.expected, "hurdle": idea.hurdle, "filing": d["url"], "odd": m["odd"],
+            "asked": str(today), "answer": "waiting"}  # fmt: skip
 
 
-def grade(today: date) -> list[str]:
-    """Close every open forecast whose deal has clearly ended. Unclear ones are listed for a person."""
-    notes = []
+def grade(today: date) -> tuple[list[str], set[str]]:
+    """Close every open forecast whose deal has clearly ended. Unclear ones are listed for a person.
+
+    Also returns the deals with any news at all: their odds must not be updated, because the answer may be known.
+    """
+    notes: list[str] = []
+    news: set[str] = set()
     # The old project's rows don't name the buyer. These were read again with the current reader.
     file = config.root() / "data" / "carried_over.json"
     carried = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    deals: dict[str, list[dict[str, Any]]] = {}
     for f in ledger.forecasts():
-        f = {**f, **carried.get(f["id"], {})}
-        if f["status"] != "open" or not f.get("buyer"):
+        deals.setdefault(f.get("deal") or f["id"], []).append({**f, **carried.get(f["id"], {})})
+    for key, all_of_it in deals.items():
+        f, still = all_of_it[0], [x for x in all_of_it if x["status"] == "open"]
+        if not still or not f.get("buyer"):
             continue
+        # From the FIRST forecast on: a closing reported just before an update would otherwise be missed.
         since = date.fromisoformat(f["made_utc"][:10])
         try:
             happened, why = outcomes.outcome(sec.filings(f["ticker"], f.get("cik")), f["buyer"], since,
                                              date.fromisoformat(f["deadline"]), today, sec.text_of)  # fmt: skip
         except LookupError:  # its ticker is gone, which is what happens when a deal closes, but that isn't proof
             happened, why = None, "a person should check: the ticker no longer exists"
+        except RuntimeError as e:  # SEC is down: nothing is known today, so nothing is updated either
+            happened, why = None, f"not checked today: {e}"
+        if why != "still open":
+            news.add(key)
         if happened is not None:
-            ledger.close(f["id"], happened, why)
+            for x in still:
+                ledger.close(x["id"], happened, why)
             notes.append(f"{f['ticker']}: graded {happened} ({why})")
-        elif "person" in why:
+        elif "person" in why or "not checked" in why:
             notes.append(f"{f['ticker']}: {why}")
-    return notes
+    return notes, news
+
+
+def settle(forecast_id: str, outcome: int | None, reason: str) -> int:
+    """A person decides a deal. Every open forecast of that deal gets the same answer. Returns how many."""
+    first = next((f.get("deal") or f["id"] for f in ledger.forecasts() if f["id"] == forecast_id), forecast_id)
+    ids = [f["id"] for f in of_deal(first) if f["status"] == "open"]
+    for fid in ids or [forecast_id]:
+        ledger.close(fid, outcome, reason)
+    return len(ids)
 
 
 def answer(key: str, yes: bool, today: date) -> str:
@@ -184,10 +242,13 @@ def run(today: date, bill_rate: Callable[[], float] = prices.bill_rate) -> dict[
             rate, ready = bill_rate(), True
         except Exception as e:  # no rate today: grade as usual, forecast on the next run
             report["problems"].append(f"no forecasts today: {e!r}"[:200])
+    report["graded"], news = grade(today)
     for key, d in deals.items() if ready else ():
+        if key in news or any(s["answer"] == "waiting" and s.get("deal", k) == key for k, s in asked.items()):
+            continue
         try:
             if idea := forecast_one(key, d, today, rate):
-                asked[key] = idea
+                asked[idea["id"]] = idea
         except Exception as e:  # one bad deal must not stop the grading
             report["problems"].append(f"{d['ticker']}: {e}")
     for s in asked.values():
@@ -195,7 +256,6 @@ def run(today: date, bill_rate: Callable[[], float] = prices.bill_rate) -> dict[
             s["answer"] = "expired"
     save("deals.json", deals)
     save("suggestions.json", asked)
-    report["graded"] = grade(today)
     report["record"] = ledger.verify() or "intact"
     report["waiting"] = [s for s in asked.values() if s["answer"] == "waiting"]
     report["today"] = [

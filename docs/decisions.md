@@ -28,6 +28,10 @@ Newest last. A changed decision gets a new entry, not an edit.
 | 22 | 2027-01-01 | A new list of six facts replaces the old one | Error 0.0243 against 0.0279 for the old facts | Still no better than the corrected market, or than a flat guess (0.0234) |
 | 23 | 2027-01-01 | The pre-deal price must match the stock's own price history | The most common reading mistake is a price from one day too early | Deals with an unclear history are held for a person |
 | 24 | 2027-01-01 | Live forecasts are scored only when every deal from the same month is finished | Closed deals are graded within days and broken ones after months, so an early score would flatter us | The first score comes much later |
+| 25 | 2027-01-01 | The buyer's-vote question stays in the odds | On 29 unseen stock deals it was right every time ([test](../evals/votes/RULES.md)) | The answer key was made by AI. With 29 deals the true rate could still be near 88% |
+| 26 | 2027-01-01 | Odds are updated when they move 2 points, or after 30 days | One forecast per deal ignored everything that happened afterwards | Only prices are followed so far, not new filings. Updates stay out of the score, because the odds were fitted on deals at their first filing |
+| 27 | 2027-01-01 | A strange-looking deal is forecast if a third reading, by the strongest model, agrees in full | The old limits refused 14 of the 36 broken training deals, the ones where judgment matters most | A mistake all three models share would still pass, so the odd price is shown in the trade question |
+| 28 | 2027-01-01 | Whether the buyer is listed joins the odds. The buyer's walk-away fee doesn't | The rule written beforehand keeps the lowest error: 0.02431 with it, 0.02434 without, 0.02436 with the fee | The gain is far too small to mean anything |
 
 **Closest published work:** Jajal et al., [Global Merger-Arbitrage Forecasting with Language
 Models](https://arxiv.org/abs/2607.09921) (July 2026), report that their system beat corrected market odds on more than

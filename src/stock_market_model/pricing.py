@@ -26,6 +26,10 @@ class Refused(ValueError):
     """No odds for this deal. The message says why."""
 
 
+class Odd(Refused):
+    """Odds can be worked out, but they look strange. Either the deal is in trouble or a fact was misread."""
+
+
 def number(value: Any) -> float | None:
     try:
         return None if value in (None, "") else float(str(value).replace(",", "").replace("$", ""))
@@ -119,9 +123,9 @@ def implied_odds(price: float, offer: float, before: float) -> float:
     if offer - before < MIN_PREMIUM * offer:
         raise Refused(f"offer {offer:.2f} is too close to the pre-deal price {before:.2f}")
     if price > offer * 1.02:
-        raise Refused(f"price {price:.2f} is above the offer {offer:.2f}: a better bid may be expected")
+        raise Odd(f"price {price:.2f} is above the offer {offer:.2f}: a better bid may be expected")
     if price < before - 0.02 * offer:
-        raise Refused(f"price {price:.2f} is below the pre-deal price {before:.2f}")
+        raise Odd(f"price {price:.2f} is below the pre-deal price {before:.2f}")
     return min(0.99, max(0.01, (price - before) / (offer - before)))
 
 
@@ -153,15 +157,26 @@ def break_price(offer: float, before: float, c: Conditions) -> float:
     return moved if offer - moved >= MIN_PREMIUM * offer else before
 
 
-def market_odds(terms: Mapping[str, Any], price: float, buyer_price: float | None = None) -> dict[str, float]:
-    """Offer value and odds for one deal, or Refused."""
+def market_odds(
+    terms: Mapping[str, Any], price: float, buyer_price: float | None = None, allow_odd: bool = False
+) -> dict[str, Any]:
+    """Offer value and odds for one deal, or Refused.
+
+    With `allow_odd`, a strange-looking deal comes back with the reason under `odd`. The caller must then
+    double-check the facts before using it.
+    """
     before = before_price(terms)
     if not before:
         raise Refused("no pre-deal price in the filing")
     offer = offer_value(terms, buyer_price)
-    odds = implied_odds(price, offer, before)
-    spread = offer / price - 1
-    if spread > MAX_SPREAD or odds < MIN_ODDS:
-        raise Refused(f"held for review: gap {spread:.0%}, odds {odds:.0%}. Check the offer against the filing")
-    return {"offer": round(offer, 4), "price": round(price, 4), "before": before,
-            "spread": round(spread, 4), "odds": round(odds, 4), "buyer_price": buyer_price or 0.0}  # fmt: skip
+    spread, odd = offer / price - 1, ""
+    try:
+        odds = implied_odds(price, offer, before)
+        if spread > MAX_SPREAD or odds < MIN_ODDS:
+            raise Odd(f"held for review: gap {spread:.0%}, odds {odds:.0%}. Check the offer against the filing")
+    except Odd as e:
+        if not allow_odd:
+            raise
+        odds, odd = min(0.99, max(0.01, (price - before) / (offer - before))), str(e)
+    return {"offer": round(offer, 4), "price": round(price, 4), "before": before, "spread": round(spread, 4),
+            "odds": round(odds, 4), "buyer_price": buyer_price or 0.0, "odd": odd}  # fmt: skip

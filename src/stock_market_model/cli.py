@@ -102,8 +102,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "answer":
             print(daily.answer(args.id, args.reply == "yes", date.today()))
         elif args.command == "settle":
-            ledger.close(args.id, {"closed": 1, "broke": 0, "void": None}[args.result], f"by a person: {args.reason}")
-            print("recorded")
+            ended = {"closed": 1, "broke": 0, "void": None}[args.result]
+            print(f"recorded for {daily.settle(args.id, ended, f'by a person: {args.reason}')} forecast(s)")
         elif args.command == "import-old":
             print(f"{ledger.import_old(args.csv)} entries added")
     except (LookupError, RuntimeError, pricing.Refused, ledger.LedgerError) as e:

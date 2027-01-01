@@ -203,9 +203,8 @@ def test_no_bill_rate_stops_forecasts_but_not_the_run(world):
 
 def test_a_run_that_stopped_after_recording_does_not_repeat_the_forecast(world):
     key = go()["waiting"][0]["id"]
-    deals = daily.load("deals.json", {})
-    del deals[key]["forecast"]
-    daily.save("deals.json", deals)
+    daily.save("suggestions.json", {})  # lost before it was written down
+    assert key in daily.load("deals.json", {})
     assert go()["problems"] == [] and len(ledger.forecasts()) == 1
 
 
@@ -231,3 +230,96 @@ def test_a_stock_deal_gets_the_vote_question(world, monkeypatch):
     monkeypatch.setattr(daily.reader, "buyer_vote", lambda text, buyer: None)
     report = go()
     assert ledger.forecasts() == [] and report["problems"] == [] and "must vote" in report["today"][0]["why"]
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    """Forecasts are stamped with the pretend day, not today's date."""
+
+    def at(day):
+        monkeypatch.setattr(ledger, "now", lambda: f"{day}T23:00:00Z")
+        return go(day)
+
+    return at
+
+
+def quiet():
+    """Our odds equal the market's, so nothing is ever suggested."""
+    odds.store("test-model", flat(1, 0, 1), flat(len(odds.FACTS), 0, 1))
+
+
+def test_odds_are_updated_only_when_they_move_or_a_month_passes(world, clock, monkeypatch):
+    quiet()
+    clock(TODAY)
+    clock(TODAY + timedelta(days=1))
+    assert len(ledger.forecasts()) == 1
+    monkeypatch.setattr(prices, "last_close", lambda t: 47.0)
+    clock(TODAY + timedelta(days=2))
+    first, second = ledger.forecasts()
+    assert second["deal"] == first["id"] and second["update"] and second["p_market"] < first["p_market"] - 0.02
+    clock(TODAY + timedelta(days=31))
+    assert len(ledger.forecasts()) == 2
+    clock(TODAY + timedelta(days=32))
+    assert len(ledger.forecasts()) == 3 and ledger.verify() == []
+
+
+def test_every_forecast_of_a_deal_is_graded_and_none_follows_the_news(world, clock, monkeypatch):
+    quiet()
+    clock(TODAY)
+    monkeypatch.setattr(prices, "last_close", lambda t: 46.0)
+    clock(TODAY + timedelta(days=2))
+    # It closed on the day of the update, and the filing is found a day later.
+    eight_k = Filing("ABC", 1, "8-K", TODAY + timedelta(days=1), "2.01,9.01", "https://www.sec.gov/x")
+    monkeypatch.setattr(sec, "filings", lambda *a: [eight_k])
+    monkeypatch.setattr(sec, "text_of", lambda url: "Birch Holdings completed the previously announced merger.")
+    monkeypatch.setattr(prices, "last_close", lambda t: 49.9)
+    clock(TODAY + timedelta(days=3))
+    clock(TODAY + timedelta(days=4))
+    assert [f["outcome"] for f in ledger.forecasts()] == [1, 1]
+
+
+def test_sec_being_down_stops_updates_but_not_the_run(world, clock, monkeypatch):
+    quiet()
+    clock(TODAY)
+
+    def down(*a):
+        raise RuntimeError("SEC did not answer")
+
+    monkeypatch.setattr(sec, "filings", down)
+    monkeypatch.setattr(prices, "last_close", lambda t: 45.0)
+    report = clock(TODAY + timedelta(days=2))
+    assert len(ledger.forecasts()) == 1 and "not checked today" in report["graded"][0]
+
+
+@pytest.mark.parametrize("agrees,forecasts", [(True, 1), (False, 0)])
+def test_a_strange_price_needs_a_third_reading(world, monkeypatch, agrees, forecasts):
+    asked = []
+    monkeypatch.setattr(prices, "last_close", lambda t: 41.0)  # the market gives it 10%
+    monkeypatch.setattr(daily.reader, "confirm", lambda *a: asked.append(1) or ([] if agrees else ["offer differs"]))
+    for _ in range(2):
+        report = go()
+    assert len(asked) == 1 and len(ledger.forecasts()) == forecasts
+    assert agrees or "did not agree" in report["today"][0]["why"]
+    assert not agrees or "held for review" in ledger.forecasts()[0]["odd"]
+
+
+def test_a_deal_already_bought_is_not_suggested_again(world, clock, monkeypatch):
+    key = clock(TODAY)["waiting"][0]["id"]
+    daily.answer(key, True, TODAY)
+    monkeypatch.setattr(prices, "last_close", lambda t: 47.0)
+    assert clock(TODAY + timedelta(days=2))["waiting"] == [] and len(ledger.forecasts()) == 2
+
+
+def test_a_person_settles_every_forecast_of_a_deal(world, clock, monkeypatch):
+    quiet()
+    clock(TODAY)
+    monkeypatch.setattr(prices, "last_close", lambda t: 46.0)
+    clock(TODAY + timedelta(days=2))
+    assert main(["settle", ledger.forecasts()[1]["id"], "broke", "https://www.sec.gov/x"]) == 0
+    assert [f["outcome"] for f in ledger.forecasts()] == [0, 0]
+
+
+def test_a_disputed_filing_says_what_the_readers_disagreed_on(world, monkeypatch):
+    got = {"status": "disputed", "problems": ["no deadline found"], "terms": TERMS, "check": TERMS, "sources": {}}
+    monkeypatch.setattr(daily.pipeline.reader, "read", lambda *a, **k: got)
+    assert go()["today"][0]["why"] == "no deadline found"

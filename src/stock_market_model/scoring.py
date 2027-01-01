@@ -53,7 +53,11 @@ def live(forecasts: Sequence[dict[str, Any]]) -> Comparison | None:
     Deals that close are graded within days, while a broken one waits months for a possible better offer. Scoring deals
     as they finish would therefore look too good at first. So a deal counts only once every deal forecast
     in the same month is finished.
+
+    Only the first forecast of a deal counts: the odds were fitted on deals at that moment. Later updates are in the
+    record but stay out of this score.
     """
+    forecasts = [f for f in forecasts if not f.get("update")]
     unfinished = {month_of(f) for f in forecasts if f["status"] == "open"}
     done = [f for f in forecasts if f["status"] == "graded" and month_of(f) not in unfinished]
     if not done:
@@ -71,6 +75,7 @@ def month_of(forecast: dict[str, Any]) -> str:
 def progress(forecasts: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     """How far each month's forecasts are, so nobody mistakes early grades for a result."""
     out = []
+    forecasts = [f for f in forecasts if not f.get("update")]
     for month in sorted({month_of(f) for f in forecasts}):
         states = [f["status"] for f in forecasts if month_of(f) == month]
         out.append({"month": month, **{s: states.count(s) for s in ("open", "graded", "void")}})

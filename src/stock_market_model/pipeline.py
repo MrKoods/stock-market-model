@@ -26,7 +26,9 @@ def assess(
     return result | priced(result["terms"], target_ticker, price_of)
 
 
-def priced(terms: dict[str, Any], target_ticker: str, price_of: prices.Prices) -> dict[str, Any]:
+def priced(
+    terms: dict[str, Any], target_ticker: str, price_of: prices.Prices, allow_odd: bool = False
+) -> dict[str, Any]:
     """The market's odds at today's prices, or why there are none."""
     price = price_of(target_ticker)
     if price is None:
@@ -35,7 +37,7 @@ def priced(terms: dict[str, Any], target_ticker: str, price_of: prices.Prices) -
     try:
         needs_buyer = terms["consideration"] != "cash"
         buyer_price = price_of(str(buyer)) if needs_buyer and buyer else None
-        return {"market": pricing.market_odds(terms, price, buyer_price), "refused": ""}
+        return {"market": pricing.market_odds(terms, price, buyer_price, allow_odd), "refused": ""}
     except pricing.Refused as e:
         return {"market": None, "refused": str(e)}
 

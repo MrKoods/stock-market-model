@@ -71,3 +71,13 @@ looked at before this was written (which facts broken deals share), so a gain th
   market odds. The version with the lowest error is kept, and the old formula stays if nothing beats it. Then the new facts
   are kept only if our odds have a lower error with them than with the old facts.
 - A flat guess (the average of the earlier years) is always reported beside them.
+
+**2027-01-01, second change, approved by the owner, before scoring.** Two more facts are tried, one at a time and together, on top of
+the six kept above. The list may therefore grow to eight.
+- **Listed buyer:** the buyer has its own US ticker. It stands in for "another company" as opposed to a private equity firm or
+  other private buyer. The reader doesn't record which of those a private buyer is.
+- **Buyer's fee:** the fee the buyer pays if it walks away, divided by the fee the target pays, between 0 and 4. It is 0 if
+  the filing names none. Both readings must agree on both fees (within 0.5%), or it also counts as 0.
+- **Compared as before:** year by year, 2009 to 2016, by the error of our odds. A fact is kept only if the list with it has the
+  lowest error. A tie keeps the shorter list.
+- How often broken deals had each of these had already been counted when this was written, so a gain is a hint, not a result.

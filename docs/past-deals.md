@@ -53,6 +53,8 @@ be luck.
 | + both | 0.0243 | |
 | Ours with the old facts | 0.0279 | |
 | Ours with the new facts | 0.0243 | Yes |
+| Ours with the new facts + listed buyer | 0.0243 | Yes, by less than 0.0001 |
+| Ours with the new facts + buyer's walk-away fee | 0.0244 | No |
 
 **Our odds are less wrong than before, but still show no skill:** they match the corrected market, and a flat guess did slightly
 better than either. The sections above describe the odds before this change.
