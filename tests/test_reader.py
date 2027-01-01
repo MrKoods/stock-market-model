@@ -198,3 +198,26 @@ def test_a_ratio_that_moves_with_the_share_price_is_refused():
     assert reader.read("G", "DEFM14A", text, runner=answers(fixed, fixed))["status"] == "verified"
     r = reader.read("G", "DEFM14A", text, runner=answers(fixed, fixed | {"ratio_moves": True}))
     assert r["status"] == "disputed" and "moves" in r["problems"][0]
+
+
+VOTE = "Birch stockholders must approve the issuance of Birch common stock before the merger can close."
+
+
+@pytest.mark.parametrize(
+    "answers,want",
+    [
+        ([(True, VOTE), (True, None)], True),
+        ([(True, "Birch holders love this deal a lot"), (True, None)], None),  # a yes needs a real quote
+        ([(False, None), (False, None)], False),
+        ([(True, VOTE), (False, None), (True, VOTE)], True),  # the third model settles it
+        ([(True, VOTE), (None, None), (False, None)], None),
+    ],
+)
+def test_the_buyers_vote(answers, want):
+    replies = iter(answers)
+
+    def runner(*_):
+        value, quote = next(replies)
+        return {"result": json.dumps({"buyer_vote": value, "quote": quote})}
+
+    assert reader.buyer_vote(f"Merger. {VOTE} More.", "Birch Inc.", runner=runner) is want

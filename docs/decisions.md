@@ -23,6 +23,11 @@ Newest last. A changed decision gets a new entry, not an edit.
 | 17 | 2026-12-29 | The past-deals test stays sealed | It has 24 broken deals and the rules ask for 30 | No answer yet on whether our odds beat the market |
 | 18 | 2026-12-29 | Live paper forecasts start, with odds fitted on 2005 to 2016 only | Forecasts made before the outcome are the cleanest test there is | These odds are close to a copy of the market's, so little is learned about an edge |
 | 19 | 2026-12-29 | A paper trade needs our odds to beat the market's by 2 points | Our odds barely differ from the market's, and a tiny gap is noise | With today's odds model there may be no suggestions at all |
+| 20 | 2027-01-01 | If a deal breaks, the stock is assumed to return to its old price plus the market's move since | On past deals, year by year, it cut the corrected market's error from 0.0249 to 0.0243. That is within luck. It also makes the loss in a trade more realistic | Assumes every stock moves one for one with the S&P 500 |
+| 21 | 2027-01-01 | Interest is left out of the odds | The rule written beforehand was to keep only what lowered the error, and it didn't. The wait is usually about 44 days | Rates were near zero in most of those years, so the test could hardly see it. Worth another look with newer deals |
+| 22 | 2027-01-01 | A new list of six facts replaces the old one | Error 0.0243 against 0.0279 for the old facts | Still no better than the corrected market, or than a flat guess (0.0234) |
+| 23 | 2027-01-01 | The pre-deal price must match the stock's own price history | The most common reading mistake is a price from one day too early | Deals with an unclear history are held for a person |
+| 24 | 2027-01-01 | Live forecasts are scored only when every deal from the same month is finished | Closed deals are graded within days and broken ones after months, so an early score would flatter us | The first score comes much later |
 
 **Closest published work:** Jajal et al., [Global Merger-Arbitrage Forecasting with Language
 Models](https://arxiv.org/abs/2607.09921) (July 2026), report that their system beat corrected market odds on more than

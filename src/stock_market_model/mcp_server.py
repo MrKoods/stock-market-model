@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from . import ledger, trace
+from . import ledger, scoring, trace
 
 
 def forecasts(ticker: str = "", status: str = "", limit: int = 20) -> list[dict[str, Any]]:
@@ -22,7 +22,8 @@ def record_status() -> dict[str, Any]:
     """How many forecasts are open, void and graded, and whether the record is intact."""
     rows, bad = ledger.forecasts(), ledger.verify()
     counts = {s: sum(f["status"] == s for f in rows) for s in ("open", "void", "graded")}
-    return {"forecasts": len(rows), **counts, "intact": not bad, "problems": bad}
+    return {"forecasts": len(rows), **counts, "intact": not bad, "problems": bad,
+            "by_month": scoring.progress(rows)}  # fmt: skip
 
 
 def ai_costs() -> dict[str, Any]:

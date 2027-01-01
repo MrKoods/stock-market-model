@@ -10,12 +10,16 @@ market saw as nearly certain looked like a 10% chance (docs/mistakes.md).
 from __future__ import annotations
 
 from collections.abc import Mapping
+from datetime import date, timedelta
 from typing import Any
+
+from .market import Conditions
 
 KINDS = ("cash", "stock", "cash_and_stock", "election")
 MIN_PREMIUM = 0.05  # below this the formula divides by almost nothing and noise swings the odds
 MAX_SPREAD = 0.20  # a wider gap is far more often a misread offer than a real one
 MIN_ODDS = 0.60  # same reason
+USUAL_WAIT = 44 / 365  # years from the filing to the close: the median of past deals (research/past_deals/RULES.md)
 
 
 class Refused(ValueError):
@@ -41,6 +45,34 @@ def before_price(terms: Mapping[str, Any]) -> float | None:
     if premium is None or premium <= -100 or not cash or terms.get("consideration") != "cash":
         return None
     return round(cash / (1 + premium / 100), 4)
+
+
+def wrong_before(terms: Mapping[str, Any], closes: list[tuple[date, float]]) -> str:
+    """Why the pre-deal price doesn't fit the stock's own price history, or "" if it does.
+
+    The reader's most common mistake is a price from one day too early. The announcement shows up as a jump, and
+    the right price is the close just before it.
+    """
+    before, signed = before_price(terms), date.fromisoformat(str(terms["signed_date"]))
+    if not before:
+        return "no pre-deal price"
+
+    def fits(close: float) -> bool:
+        return abs(close - before) <= 0.006 * before  # a premium rounded to half a point moves the price this much
+
+    if number(terms.get("unaffected_price")):
+        # The day of a leak isn't recorded, so it only has to be a real close from before the signing.
+        found = any(fits(c) for d, c in closes if d <= signed)
+        return "" if found else f"pre-deal price {before:.2f} is not a closing price from the year before the deal"
+    week = timedelta(days=6)
+    near = [(a[1], b[1]) for a, b in zip(closes, closes[1:], strict=False) if signed <= b[0] <= signed + week]
+    if not near:
+        return "no price history around the announcement"
+    last, after = max(near, key=lambda pair: abs(pair[1] / pair[0] - 1))
+    if abs(after / last - 1) < 0.03:  # no clear jump, so the day can't be told
+        found = any(fits(c) for d, c in closes if signed - week <= d <= signed + week)
+        return "" if found else f"pre-deal price {before:.2f} is not a closing price from around the announcement"
+    return "" if fits(last) else f"pre-deal price {before:.2f}, but the stock closed at {last:.2f} before it jumped"
 
 
 def offer_value(terms: Mapping[str, Any], buyer_price: float | None = None) -> float:
@@ -91,6 +123,34 @@ def implied_odds(price: float, offer: float, before: float) -> float:
     if price < before - 0.02 * offer:
         raise Refused(f"price {price:.2f} is below the pre-deal price {before:.2f}")
     return min(0.99, max(0.01, (price - before) / (offer - before)))
+
+
+def fair_odds(
+    price: float,
+    offer: float,
+    before: float,
+    years_left: float,
+    c: Conditions,
+    interest: bool = False,
+    moved: bool = True,
+) -> float:
+    """The same formula with two corrections, each of which can be switched off to measure it.
+
+    `interest`: the offer is paid later, so it is worth a little less today. Off: on past deals it changed nothing.
+    `moved`: if the deal breaks, the stock goes back to its old price plus whatever the market has done since.
+    """
+    worth, floor = offer, before
+    if interest:
+        worth = offer / (1 + c.bill_rate * min(USUAL_WAIT, max(years_left, 0.0)))
+    if moved:
+        floor = break_price(offer, before, c)
+    return min(0.99, max(0.01, (price - floor) / (worth - floor)))
+
+
+def break_price(offer: float, before: float, c: Conditions) -> float:
+    """What the stock is likely worth if the deal breaks. Unchanged if the result is too close to the offer to use."""
+    moved = before * c.index_move
+    return moved if offer - moved >= MIN_PREMIUM * offer else before
 
 
 def market_odds(terms: Mapping[str, Any], price: float, buyer_price: float | None = None) -> dict[str, float]:

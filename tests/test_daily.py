@@ -5,14 +5,15 @@ from datetime import date, timedelta
 import numpy as np
 import pytest
 
-from stock_market_model import alerts, daily, ledger, llm, odds, prices, sec, trade
+from stock_market_model import alerts, daily, ledger, llm, market, odds, prices, sec, trade
 from stock_market_model.cli import main
 from stock_market_model.sec import Filing
 
 TODAY = date(2027, 1, 4)
 TERMS = {
     "is_target": True, "consideration": "cash", "cash_per_share": 50, "stock_ratio": 0, "price_before_announcement": 40,
-    "outside_date": "2027-07-01", "acquirer_name": "Birch Holdings", "financing_condition": False,
+    "outside_date": "2027-07-01", "acquirer_name": "Birch Holdings", "signed_date": "2026-11-16",
+    "financing_condition": False,
 }  # fmt: skip
 
 
@@ -30,6 +31,9 @@ def world(monkeypatch):
     monkeypatch.setattr(sec, "get", lambda url: type("R", (), {"content": b"text"})())
     monkeypatch.setattr(sec, "filings", lambda *a: [])
     monkeypatch.setattr(prices, "last_close", lambda t: 48.0)
+    past = [(date(2026, 11, 13), 39.5), (date(2026, 11, 16), 40.0), (date(2026, 11, 17), 47.5)]
+    monkeypatch.setattr(prices, "closes", lambda *a: past)
+    monkeypatch.setattr(market, "conditions", lambda signed, on: market.Conditions(0.04, 1.0, 1.6))
     monkeypatch.setattr(
         daily.pipeline.reader, "read",
         lambda *a, **k: {"status": "verified", "problems": [], "terms": TERMS, "check": TERMS, "sources": {}},
@@ -209,3 +213,21 @@ def test_a_person_can_settle_an_unclear_deal(world):
     key = go()["waiting"][0]["id"]
     assert main(["settle", key, "broke", "https://www.sec.gov/x"]) == 0
     assert ledger.forecasts()[0]["outcome"] == 0 and ledger.verify() == []
+
+
+def test_a_pre_deal_price_from_the_wrong_day_stops_the_forecast(world, monkeypatch):
+    shifted = [(date(2026, 11, 13), 40.0), (date(2026, 11, 16), 42.0), (date(2026, 11, 17), 47.5)]
+    monkeypatch.setattr(prices, "closes", lambda *a: shifted)
+    report = go()
+    assert ledger.forecasts() == [] and "closed at 42.00" in report["today"][0]["why"]
+
+
+def test_a_stock_deal_gets_the_vote_question(world, monkeypatch):
+    terms = TERMS | {"consideration": "stock", "cash_per_share": 0, "stock_ratio": 1, "stock_issuer": "acquirer",
+                     "acquirer_ticker": "BRCH"}  # fmt: skip
+    monkeypatch.setattr(prices, "last_close", lambda t: 50.0 if t == "BRCH" else 48.0)
+    got = {"status": "verified", "problems": [], "check": terms, "sources": {}}
+    monkeypatch.setattr(daily.reader, "read", lambda *a, **k: got | {"terms": dict(terms)})
+    monkeypatch.setattr(daily.reader, "buyer_vote", lambda text, buyer: None)
+    report = go()
+    assert ledger.forecasts() == [] and report["problems"] == [] and "must vote" in report["today"][0]["why"]

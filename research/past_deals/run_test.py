@@ -15,16 +15,21 @@ from typing import Any
 import judge
 import outcomes
 import read_deals
+import read_votes
 
-from stock_market_model import odds, reader
+from stock_market_model import market, odds, reader
 from stock_market_model.pricing import Refused
 
 FIRST_TEST_DAY = "2017-01-01"
 RESULT = outcomes.Path(__file__).with_name("result.json")
 
 
-def usable(d: dict[str, Any]) -> tuple[list[float] | None, str]:
-    """The deal's facts, or why it drops out."""
+VOTES = read_votes.saved()
+Parts = tuple[dict[str, Any], float, float | None, date, market.Conditions]
+
+
+def parts(d: dict[str, Any]) -> tuple[Parts | None, str]:
+    """What the odds are worked out from (terms, price, buyer's price, day, market), or why the deal drops out."""
     saved = outcomes.OUT / reader.VERSION / f"{d['cik']}-{d['filed']}.json"
     if not saved.exists():
         return None, "not read"
@@ -41,9 +46,21 @@ def usable(d: dict[str, Any]) -> tuple[list[float] | None, str]:
         filed = date.fromisoformat(d["filed"])
         if not 0 <= (filed - on).days <= 60:
             return None, "the current price isn't recent"
-        return odds.facts(r["terms"], snap["price"], snap["buyer_price"], on), "usable"
+        terms = r["terms"] | {"buyer_vote": VOTES.get(read_votes.key(d))}
+        signed = str(terms.get("signed_date"))
+        # Without a signing date the old price can't be moved with the market, so it stays as printed.
+        c = market.conditions(date.fromisoformat(signed) if signed[:2] in ("19", "20") else on, on)
+        got = (terms, snap["price"], snap["buyer_price"], on, c)
+        odds.facts(*got)
+        return got, "usable"
     except (Refused, ValueError) as e:
         return None, f"no odds: {str(e).split(':')[0][:60]}"
+
+
+def usable(d: dict[str, Any]) -> tuple[list[float] | None, str]:
+    """The deal's facts, in the order of odds.FACTS."""
+    got, why = parts(d)
+    return (odds.facts(*got) if got else None), why
 
 
 def main() -> None:

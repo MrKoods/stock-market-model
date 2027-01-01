@@ -8,7 +8,7 @@ judgment: investigating an odd deal, the weekly review and suggesting improvemen
 | Find the filing | `sec.py` | Using a news story instead of the source |
 | Read it twice | `reader.py`, `llm.py` | One model's slip. Two different models get the same question, and a third settles disputes |
 | Check the readings | `reader.py` | Invented numbers. An exact quote must back each key fact, and "both found nothing" is a dispute |
-| Get prices | `prices.py` | |
+| Get prices | `prices.py`, `market.py` | A pre-deal price from the wrong day. It must match the stock's own history |
 | Work out the market's odds | `pricing.py` | Wrong math. There is one formula per kind of deal, and anything else is refused |
 | Record | `ledger.py` | Quiet edits, late forecasts and repeats |
 | Grade | `outcomes.py` | Grading on an unrelated filing. It must name the buyer and say what happened to the merger |
@@ -29,8 +29,8 @@ deal long past its deadline, or a closing notice that doesn't name the buyer. `s
     odds = (price now - price before the deal) / (offer - price before the deal)
 
 If the stock was at $40 before the deal, the offer is $50 and it now trades at $48, the market's odds are 80%. This is a
-rough number: it ignores interest and assumes a broken deal sends the stock back to its old price. The past-deals test
-will therefore correct these odds for known bias before comparing anything with them.
+rough number. Before it is used, the old price is moved with the S&P 500 since the deal was signed, and the result is corrected
+for the bias seen in past deals. Interest is ignored: on past deals, counting it changed nothing.
 
 ## Where trust ends
 

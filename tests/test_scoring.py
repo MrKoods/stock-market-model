@@ -30,7 +30,8 @@ def test_a_deal_forecast_every_month_counts_once():
 
 
 def graded(ticker, p_model, p_market, outcome, status="graded", **more):
-    return {"ticker": ticker, "p_model": p_model, "p_market": p_market, "outcome": outcome, "status": status, **more}
+    return {"ticker": ticker, "p_model": p_model, "p_market": p_market, "outcome": outcome, "status": status,
+            "made_utc": "2026-12-29T23:41:16Z"} | more  # fmt: skip
 
 
 def test_an_old_and_a_new_forecast_of_one_deal_count_once():
@@ -39,7 +40,6 @@ def test_an_old_and_a_new_forecast_of_one_deal_count_once():
         graded("PAG", "0.9600", "0.9900", 1, id="588d75aa93d24218"),
         graded("PAG", 0.9858, 0.9857, 1, id="000114036126049638", cik=1019849),
         graded("INSM", 0.9654, 0.9658, 1),
-        graded("SLAB", 0.9, 0.93, None, status="open"),
         graded("PTC", 0.86, 0.87, None, status="void"),
     ])  # fmt: skip
     assert c.deals == 2
@@ -47,6 +47,16 @@ def test_an_old_and_a_new_forecast_of_one_deal_count_once():
 
 def test_nothing_graded_means_no_score():
     assert scoring.live([graded("SLAB", 0.9, 0.93, None, status="open")]) is None
+
+
+def test_early_grades_wait_for_the_rest_of_their_month():
+    """Deals that close are graded first, so scoring them at once would flatter us."""
+    january = [graded("AAA", 0.97, 0.95, 1, made_utc="2027-01-05T00:00:00Z"),
+               graded("BBB", 0.97, 0.95, None, "open", made_utc="2027-01-06T00:00:00Z")]  # fmt: skip
+    february = [graded("CCC", 0.97, 0.95, 0, made_utc="2027-02-05T00:00:00Z")]
+    assert scoring.live(january) is None
+    assert scoring.live(january + february).deals == 1
+    assert scoring.progress(january)[0] == {"month": "2027-01", "open": 1, "graded": 1, "void": 0}
 
 
 def test_calibration():

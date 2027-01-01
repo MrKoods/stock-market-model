@@ -51,3 +51,23 @@ deals, so they stay sealed.
   deal that lacks a printed price, broken or not. If that gives 30 or more, the test is opened, once.
 - Until then, live paper forecasts use odds fitted on the training years only (`fit_live.py`). They are a forward test, not
   proof of anything.
+
+**2027-01-01, approved by the owner, before any of the new odds were scored.** Only training years are used below. The test
+years stay sealed, and the verdict rules and the 30-deal minimum don't change. The facts of the training years had been
+looked at before this was written (which facts broken deals share), so a gain there is a hint, not a result.
+- **Interest.** The offer is paid later, so it is discounted at the 13-week Treasury bill rate. The wait is 44 days, the
+  median in the training years from the price date to delisting, or the time to the deadline if that is shorter.
+- **Break price.** If a deal breaks, the stock is assumed to go back to its old price times the S&P 500's move since the
+  agreement was signed. If that leaves less than 5% between it and the offer, the old price is used unchanged.
+- **Which deals count** is still decided on the printed prices, so old and new odds are compared on the same deals.
+- **Buyer's vote.** The reader never collected this fact, so it was 0 for every deal. It gets its own question, asked only when
+  the deal pays in stock. Cash deals count as no vote.
+- **New facts.** One new list of six replaces the old six: days to the deadline, a financing condition, a foreign or security
+  review, the buyer's vote, whether the stock trades above the offer, and the gap between Baa corporate and 10-year
+  Treasury yields on the price date.
+- **How they are compared.** Year by year: fit on every earlier year, predict the next, for 2009 to 2016. Random splits let
+  later deals help predict earlier ones.
+- **What is kept.** Interest and the break price, each on its own and both together, are judged by the error of the corrected
+  market odds. The version with the lowest error is kept, and the old formula stays if nothing beats it. Then the new facts
+  are kept only if our odds have a lower error with them than with the old facts.
+- A flat guess (the average of the earlier years) is always reported beside them.
